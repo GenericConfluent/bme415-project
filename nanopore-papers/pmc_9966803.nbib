@@ -1,0 +1,78 @@
+PMID- 36838159
+OWN - NLM
+STAT- PubMed-not-MEDLINE
+LR  - 20240923
+IS  - 2072-666X (Print)
+IS  - 2072-666X (Electronic)
+IS  - 2072-666X (Linking)
+VI  - 14
+IP  - 2
+DP  - 2023 Feb 16
+TI  - An Introduction to Nanopore Sequencing: Past, Present, and Future Considerations.
+LID - 10.3390/mi14020459 [doi]
+LID - 459
+AB  - There has been significant progress made in the field of nanopore biosensor 
+      development and sequencing applications, which address previous limitations that 
+      restricted widespread nanopore use. These innovations, paired with the 
+      large-scale commercialization of biological nanopore sequencing by Oxford 
+      Nanopore Technologies, are making the platforms a mainstay in contemporary 
+      research laboratories. Equipped with the ability to provide long- and short read 
+      sequencing information, with quick turn-around times and simple sample 
+      preparation, nanopore sequencers are rapidly improving our understanding of 
+      unsolved genetic, transcriptomic, and epigenetic problems. However, there remain 
+      some key obstacles that have yet to be improved. In this review, we provide a 
+      general introduction to nanopore sequencing principles, discussing biological and 
+      solid-state nanopore developments, obstacles to single-base detection, and 
+      library preparation considerations. We present examples of important clinical 
+      applications to give perspective on the potential future of nanopore sequencing 
+      in the field of molecular diagnostics.
+FAU - MacKenzie, Morgan
+AU  - MacKenzie M
+AD  - Department of Internal Medicine, Division of Nephrology, School of Medicine, 
+      University of New Mexico, Albuquerque, NM 87131, USA.
+FAU - Argyropoulos, Christos
+AU  - Argyropoulos C
+AUID- ORCID: 0000-0002-9679-7805
+AD  - Department of Internal Medicine, Division of Nephrology, School of Medicine, 
+      University of New Mexico, Albuquerque, NM 87131, USA.
+AD  - Clinical & Translational Science Center, Department of Internal Medicine, 
+      Division of Nephrology, School of Medicine, University of New Mexico, 
+      Albuquerque, NM 87131, USA.
+LA  - eng
+GR  - P41 GM103311/GM/NIGMS NIH HHS/United States
+GR  - UL1 TR001449/TR/NCATS NIH HHS/United States
+GR  - UL1TR001449/TR/NCATS NIH HHS/United States
+PT  - Journal Article
+PT  - Review
+DEP - 20230216
+PL  - Switzerland
+TA  - Micromachines (Basel)
+JT  - Micromachines
+JID - 101640903
+PMC - PMC9966803
+OTO - NOTNLM
+OT  - biosensors
+OT  - epigenetics
+OT  - genetics
+OT  - molecular diagnostics
+OT  - nanopore sequencing
+OT  - next-generation sequencing
+OT  - single-molecule analysis
+OT  - transcriptomics
+COIS- The authors declare no conflict of interest.
+EDAT- 2023/02/26 06:00
+MHDA- 2023/02/26 06:01
+PMCR- 2023/02/16
+CRDT- 2023/02/25 03:44
+PHST- 2023/01/17 00:00 [received]
+PHST- 2023/02/12 00:00 [revised]
+PHST- 2023/02/14 00:00 [accepted]
+PHST- 2023/02/25 03:44 [entrez]
+PHST- 2023/02/26 06:00 [pubmed]
+PHST- 2023/02/26 06:01 [medline]
+PHST- 2023/02/16 00:00 [pmc-release]
+AID - mi14020459 [pii]
+AID - micromachines-14-00459 [pii]
+AID - 10.3390/mi14020459 [doi]
+PST - epublish
+SO  - Micromachines (Basel). 2023 Feb 16;14(2):459. doi: 10.3390/mi14020459.

@@ -1,0 +1,22 @@
+TY  - EJOUR
+AU  - Singh, Swarn L. 
+AU  - Chauhan, Keerti 
+AU  - Bharadwaj, Atul S. 
+AU  - Kishore, Vimal 
+AU  - Laux, Peter 
+AU  - Luch, Andreas 
+AU  - Singh, Ajay V. 
+TI  - Polymer Translocation and Nanopore Sequencing: A Review of Advances and Challenges
+T2  - International Journal of Molecular Sciences
+PY  - 2023
+VL  - 24
+IS  - 7
+SN  - 1422-0067
+SP  - 6153
+AB  - Various biological processes involve the translocation of macromolecules across nanopores; these pores are basically protein channels embedded in membranes. Understanding the mechanism of translocation is crucial to a range of technological applications, including DNA sequencing, single molecule detection, and controlled drug delivery. In this spirit, numerous efforts have been made to develop polymer translocation-based sequencing devices, these efforts include findings and insights from theoretical modeling, simulations, and experimental studies. As much as the past and ongoing studies have added to the knowledge, the practical realization of low-cost, high-throughput sequencing devices, however, has still not been realized. There are challenges, the foremost of which is controlling the speed of translocation at the single monomer level, which remain to be addressed in order to use polymer translocation-based methods for sensing applications. In this article, we review the recent studies aimed at developing control over the dynamics of polymer translocation through nanopores.
+KW  - polymer translocation
+KW  - nanopore sequencing
+KW  - translocation dynamics
+KW  - nanopores
+DO  - 10.3390/ijms24076153
+ER  -

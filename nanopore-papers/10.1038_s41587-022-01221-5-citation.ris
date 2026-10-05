@@ -1,0 +1,44 @@
+TY  - JOUR
+AU  - Goenka, Sneha D.
+AU  - Gorzynski, John E.
+AU  - Shafin, Kishwar
+AU  - Fisk, Dianna G.
+AU  - Pesout, Trevor
+AU  - Jensen, Tanner D.
+AU  - Monlong, Jean
+AU  - Chang, Pi-Chuan
+AU  - Baid, Gunjan
+AU  - Bernstein, Jonathan A.
+AU  - Christle, Jeffrey W.
+AU  - Dalton, Karen P.
+AU  - Garalde, Daniel R.
+AU  - Grove, Megan E.
+AU  - Guillory, Joseph
+AU  - Kolesnikov, Alexey
+AU  - Nattestad, Maria
+AU  - Ruzhnikov, Maura R. Z.
+AU  - Samadi, Mehrzad
+AU  - Sethia, Ankit
+AU  - Spiteri, Elizabeth
+AU  - Wright, Christopher J.
+AU  - Xiong, Katherine
+AU  - Zhu, Tong
+AU  - Jain, Miten
+AU  - Sedlazeck, Fritz J.
+AU  - Carroll, Andrew
+AU  - Paten, Benedict
+AU  - Ashley, Euan A.
+PY  - 2022
+DA  - 2022/07/01
+TI  - Accelerated identification of disease-causing variants with ultra-rapid nanopore genome sequencing
+JO  - Nature Biotechnology
+SP  - 1035
+EP  - 1041
+VL  - 40
+IS  - 7
+AB  - Whole-genome sequencing (WGS) can identify variants that cause genetic disease, but the time required for sequencing and analysis has been a barrier to its use in acutely ill patients. In the present study, we develop an approach for ultra-rapid nanopore WGS that combines an optimized sample preparation protocol, distributing sequencing over 48 flow cells, near real-time base calling and alignment, accelerated variant calling and fast variant filtration for efficient manual review. Application to two example clinical cases identified a candidate variant in <8 h from sample preparation to variant identification. We show that this framework provides accurate variant calls and efficient prioritization, and accelerates diagnostic clinical genome sequencing twofold compared with previous approaches.
+SN  - 1546-1696
+UR  - https://doi.org/10.1038/s41587-022-01221-5
+DO  - 10.1038/s41587-022-01221-5
+ID  - Goenka2022
+ER  - 

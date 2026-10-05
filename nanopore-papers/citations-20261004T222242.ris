@@ -1,0 +1,47 @@
+Provider: Silverchair
+Database: AmericanChemicalSociety
+Content: text/plain; charset="UTF-8"
+
+TY  - JOUR
+AU  - Fragasso, Alessio
+AU  - Schmid, Sonja
+AU  - Dekker, Cees
+T1  - Comparing
+Current Noise in Biological and Solid-State
+Nanopores
+PY  - 2020
+Y1  - 2020/02/25
+DO  - 10.1021/acsnano.9b09353
+JO  - ACS Nano
+JA  - ACS Nano
+VL  - 14
+IS  - 2
+SP  - 1338
+EP  - 1349
+SN  - 1936-0851
+AB  - Nanopores bear great
+potential as single-molecule tools for bioanalytical
+sensing and sequencing, due to their exceptional sensing capabilities,
+high-throughput, and low cost. The detection principle relies on detecting
+small differences in the ionic current as biomolecules traverse the
+nanopore. A major bottleneck for the further progress of this technology
+is the noise that is present in the ionic current recordings, because
+it limits the signal-to-noise ratio (SNR) and thereby the effective
+time resolution of the experiment. Here, we review the main types
+of noise at low and high frequencies and discuss the underlying physics.
+Moreover, we compare biological and solid-state nanopores in terms
+of the SNR, the important figure of merit, by measuring translocations
+of a short ssDNA through a selected set of nanopores under typical
+experimental conditions. We find that SiNx solid-state nanopores provide the highest SNR, due to the large
+currents at which they can be operated and the relatively low noise
+at high frequencies. However, the real game-changer for many applications
+is a controlled slowdown of the translocation speed, which for MspA
+was shown to increase the SNR &gt; 160-fold. Finally, we discuss practical
+approaches for lowering the noise for optimal experimental performance
+and further development of the nanopore technology.
+Y2  - 10/4/2026
+UR  - https://doi.org/10.1021/acsnano.9b09353
+ER  - 
+
+
+
