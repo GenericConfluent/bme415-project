@@ -26,14 +26,12 @@ The other reason is that basecalling models are trained to basecall for a fixed 
  
 *Scope/Deliverability*. A results table and graphic showing if/how computation scales with translocation speed (impact of bp/s on FLOPs for the basecalling model).
 
-*Course Relevance.* Very intimately connected to module 1. There is unfortunately not much relation to the other modules though.
+*Course Relevance.* Very intimately connected to module 1 and weakly to module 2 (in that we are investigating a post processing computational step to DNA/RNA sequencing). There is unfortunately not much relation to the other modules though.
 
 *Potential Finding/Outcome.* I'm heavily inclined to think translocation speed will be independent of compute required to resolve the bases in particular for the ML heavy architectures which should run in constant time or only scale with sequence length which should be dictated by the sampling rate. But who knows? Maybe we'll be surprised.
 
 = C. Literature Check
 #bibliography("nanopore.bib", full: true)
-
-The most directly relevant papers are @singh2023polymer which breifly touches on the relationship between translocation speed and accuracy: "the foremost challenge in sequencing a polymer at the level of individual monomers accurately is the rapid rate of translocation. In order to obtain reliable sequencing, this speed has been slowed down by approximately three orders of magnitude." But again, this project is instead intrested in the impact of translocation speed on compute operations with accuracy held constant.
 
 #table(
   columns: 5, 
@@ -57,20 +55,29 @@ The most directly relevant papers are @singh2023polymer which breifly touches on
   // =====================
   [3], [@singh2023polymer in 2023], 
   [Reviewed existing research on controlling translocation speed through the nanopore.], 
-  [We are doing an experimental study to measure impacts of varying translocation speed whereas this paper is more concerned with how we can fix trasnlocation speed],
+  [We are doing an experimental study to measure impacts of varying translocation speed whereas this paper is more concerned with how we can fix trasnlocation speed.],
   [This paper provides a review of the existing research on controlling translocation speed, which does not address our specified gap.],
   // =====================
-  [4], [], 
-  [], [], [],
+  [4], [@delahaye2021sequencing in 2021], 
+  [Evaluated the accuracy of ONT's MinION across various sequences of prokaryotic and eukaryotic organisms and identified biases in the sequencer.], 
+  [Again we are concerned with how computation scales rather than accuracy, though this paper briefly does mention how they found that the "raw electrical signal associated to deletion of at least 5 bases showed that the
+translocation rate was at least twice as fast on deleted parts."], 
+  [Yet another paper which is principally concerned with accuracy rather than compute (though focusing on the bias aspect)],
   // =====================
-  [5], [], 
-  [], [], [],
+  [5], [@spealman2020inverted in 2020], 
+  [Describes how DNA sequences of a particular form (inverted duplicated DNA) tank accuracy of basecalling by increasing translocation speed through the pore.], 
+  [We focus on computation and are focused on translocation speed as a variable rather than a confounder.], 
+  [Does not address our gap but again accuracy is directly adjacent to computation],
   // =====================
-  [6], [], 
-  [], [], [],
+  [6], [@noakes2019increasing in 2019], 
+  [Designs a technique to increase accuracy by varying the voltage across the nanopore.], 
+  [Computation. Everybody is focused on improving accuracy to make the long read sequencing more practically useful. We are interested in how compute scales.], 
+  [This tecnhique does impact translocation speed but again this is not directly relevant to our gap.],
   // =====================
-  [7], [], 
-  [], [], [],
+  [7], [@luan2012slowing in 2012], 
+  [Reviewed methods to slow down translocation speed to that sensors could take more samples per kmer.], 
+  [Same thing as above.], 
+  [This paper is concerned with the physical aspects of slowing translocation, we again, are interested in computational implcations of a given choice of translocation speed.],
 )
 
 = D. Data & Method Plan
