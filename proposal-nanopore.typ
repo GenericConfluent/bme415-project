@@ -1,3 +1,5 @@
+
+
 = A. Core Project Idea
 
 *Proposed Research Question.* How does compute to basecall for a single base at a particular level of accuracy scale with translocation speed (bp/s).
