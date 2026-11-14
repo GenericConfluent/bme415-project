@@ -17,3 +17,7 @@ htmlcov/
 .idea/
 *.swp
 .DS_Store
+
+# Local Data
+*.rar
+data/
