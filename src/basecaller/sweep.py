@@ -24,12 +24,10 @@ import numpy as np
 import torch
 
 from basecaller import model as build_model
-from basecaller import model_for_budget
 from basecaller.data import (
     DATA_ROOT,
     PAF_ROOT,
     Chunks,
-    build_chunks,
     chunks_from_alignment,
     load_reads,
     load_reads_paf,
@@ -37,7 +35,7 @@ from basecaller.data import (
     split,
 )
 from basecaller.encoder import DISTRIBUTIONS, get_distribution, spec_for_budget
-from basecaller.train import bootstrap, evaluate, train_on_chunks
+from basecaller.train import evaluate, train_on_chunks
 
 # --------------------------------------------------------------------------
 # Data preparation (cached per speed)
@@ -61,36 +59,11 @@ def prepare(bps: int, args) -> tuple[Chunks, list, float]:
     )
     if os.path.exists(chunk_path):
         chunks = Chunks.load(chunk_path)
-    elif args.data == "paf":
+    else:
+        # Must have PAF
         chunks, info = chunks_from_alignment(train_reads, chunk_len=args.chunk_len)
         chunks.save(chunk_path)
         print(f"[{bps} bps] chunks {info}", flush=True)
-    else:
-        boot_path = os.path.join(cache, "bootstrap.pt")
-        boot = model_for_budget(
-            300_000, get_distribution("uniform", 5), state_len=args.state_len
-        )
-        if os.path.exists(boot_path):
-            boot.load_state_dict(torch.load(boot_path))
-        else:
-            print(
-                f"[{bps} bps] training bootstrap labeller on whole reads ...",
-                flush=True,
-            )
-            info = bootstrap(boot, [r for r in train_reads if len(r.seq) <= 4000])
-            ev = evaluate(boot, valid)
-            print(f"[{bps} bps] bootstrap {info['stage2']} valid {ev}", flush=True)
-            if ev["accuracy"] < 0.5:
-                raise RuntimeError(
-                    f"[{bps} bps] bootstrap labeller failed to train (stuck on CTC plateau?)"
-                )
-            os.makedirs(cache, exist_ok=True)
-            torch.save(boot.state_dict(), boot_path)
-        chunks, info = build_chunks(train_reads, boot, chunk_len=args.chunk_len)
-        chunks.save(chunk_path)
-        print(f"[{bps} bps] chunks {info}", flush=True)
-        del boot
-        torch.cuda.empty_cache()
     print(
         f"[{bps} bps] {len(chunks)} train chunks, {len(valid)} validation reads, "
         f"{spb:.2f} samples/base",
@@ -102,8 +75,6 @@ def prepare(bps: int, args) -> tuple[Chunks, list, float]:
 # --------------------------------------------------------------------------
 # One trial
 # --------------------------------------------------------------------------
-
-
 def trial_key(bps, dist, budget, seed, args) -> str:
     cfg = dict(
         bps=bps,
@@ -204,6 +175,8 @@ def run_trial(bps, dist, budget, chunks, valid, spb, args, results, out_path) ->
 # --------------------------------------------------------------------------
 
 
+# NOTE: Binary search here is very speed critical.
+# Testing the accuracy for a particular budget-speed tuple is expensive.
 def search(bps, dist, chunks, valid, spb, args, results, out_path) -> dict | None:
     """Smallest budget reaching the target, assuming accuracy rises with budget."""
     lo, hi, hi_row = None, None, None
@@ -279,7 +252,10 @@ def main(argv=None):
     )
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=2e-3)
-    p.add_argument("--seeds", type=int, default=1, help="seeds averaged per budget")
+
+    # NOTE: After our initial round of results we had problems
+    # with the number of
+    p.add_argument("--seeds", type=int, default=7, help="seeds averaged per budget")
     p.add_argument("--chunk-len", type=int, default=4000)
     p.add_argument("--n-valid", type=int, default=40)
     p.add_argument("--max-eval-bases", type=int, default=8000)
