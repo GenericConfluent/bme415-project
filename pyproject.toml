@@ -9,7 +9,10 @@ description = "Systematic measurement of compute required for generic basecaller
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "ont-bonito>=1.1.0"
+    "ont-bonito>=1.1.0",
+    "pyslow5>=1.5.0",
+    "seaborn>=0.13.2",
+    "numpy>=2.5.5"
 ]
 
 [dependency-groups]

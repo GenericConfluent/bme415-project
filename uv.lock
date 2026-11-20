@@ -20,6 +20,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "ont-bonito" },
+    { name = "pyslow5" },
 ]
 
 [package.dev-dependencies]
@@ -33,7 +34,10 @@ test = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ont-bonito", specifier = ">=1.1.0" }]
+requires-dist = [
+    { name = "ont-bonito", specifier = ">=1.1.0" },
+    { name = "pyslow5", specifier = ">=1.5.0" },
+]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2019,6 +2023,24 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f8/10/43d5b23c54eb83649fffae04112914a033a849bb14b46a8517e097faf1b6/pysam-0.24.1-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7a22778002a2a401374733dc5698bc3552ff0a6c43d27aeaf37976048bd3d867", size = 4002990, upload-time = "2026-09-07T09:08:28.529Z" },
     { url = "https://files.pythonhosted.org/packages/70/b7/d92607e8d302d4665a4e5eefe0a9bef8b18279f34d18e0c2e6c86614c326/pysam-0.24.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:15dca5345f67b622dfb303ed5328e13799ffc13df12407a6d4542caab5a6ffb1", size = 3881168, upload-time = "2026-09-07T09:08:30.401Z" },
     { url = "https://files.pythonhosted.org/packages/21/21/975bdd2e09ed82f27c5adbbf985360fc4cf637998fc6840b6b30585cea43/pysam-0.24.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:b64fb7c97f8ad78fd5b8cd16f0d8b931d89f0c30b48a061625280ce8b2145782", size = 4052777, upload-time = "2026-09-07T09:08:32.067Z" },
+]
+
+[[package]]
+name = "pyslow5"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/45/bf/0f90c08d521a050a7f8a589efdf9aeab030293cec534068229eb6f3a86dd/pyslow5-1.5.0.tar.gz", hash = "sha256:efae49a8fe93da52e894bb70ec9e4c526067c8576d04c121651d2c681895e84f", size = 725574, upload-time = "2026-08-24T11:33:04.645Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cf/92/b088a99386186702343e3f6ad7c39b0b95a5f2d682ad991a20edfaee7e43/pyslow5-1.5.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3624e229936f43c771f46825ae6fae16e2d5a9b57973e26318d6decf2e7fd7a5", size = 1960934, upload-time = "2026-08-24T12:25:00.758Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/30/7d7f53b126be249adfe57c038221d20bb3d0bfdde39e4bf000184755b63d/pyslow5-1.5.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:436d0e840c60f11953ac4f035e2195cd9b529109be1e498bce6ec23d2ba81d4c", size = 2052865, upload-time = "2026-08-24T12:25:04.75Z" },
+    { url = "https://files.pythonhosted.org/packages/80/d3/39fc152615fac28c24a452e6c8e5ab16abd6a7543dc2ec077313a5b63d6f/pyslow5-1.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a837fabdb96fec8195654c7988dee235a49e2d4576e5f7cf4062c508a17c8317", size = 2187307, upload-time = "2026-08-26T03:33:20.198Z" },
+    { url = "https://files.pythonhosted.org/packages/54/51/4aa302034d2547a78b9312145a1ec1c9d7e00f5748a6f51d067be07d1beb/pyslow5-1.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fa0586ab044e04e860c844977d5ebfa80bf45dc3aa7691ad98c79a786c829fa0", size = 2236431, upload-time = "2026-08-26T03:33:23.266Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/d4/88840d7aab7b0b0cc77114aa22565ac43bd4ee7a36543400b3e43210cf5f/pyslow5-1.5.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:17e94d0242758e3b6dda5b1a5c89218bbe55163d5c02c83fd3893bb940dcecfc", size = 2198677, upload-time = "2026-08-26T03:33:26.257Z" },
 ]
 
 [[package]]
