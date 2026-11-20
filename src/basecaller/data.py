@@ -30,11 +30,15 @@ class Read:
     read_id: str
     signal: np.ndarray  # normalised float32
     seq: str
-    dwell: np.ndarray | None = None  # samples per base, read order (from the PAF; see load_reads_paf)
+    dwell: np.ndarray | None = (
+        None  # samples per base, read order (from the PAF; see load_reads_paf)
+    )
 
     @property
     def target(self) -> np.ndarray:
-        return np.fromiter((BASE_TO_INT[b] for b in self.seq), dtype=np.int64, count=len(self.seq))
+        return np.fromiter(
+            (BASE_TO_INT[b] for b in self.seq), dtype=np.int64, count=len(self.seq)
+        )
 
 
 def read_fasta(path: str) -> dict[str, str]:
@@ -63,11 +67,15 @@ def dataset_paths(bps: int, root: str = DATA_ROOT) -> tuple[str, str]:
     pod5_path = glob.glob(os.path.join(root, "signals", "pod5", f"*_{bps}bps_*.pod5"))
     fasta = glob.glob(os.path.join(root, "truth*", f"*_{bps}bps_*.fasta"))
     if len(pod5_path) != 1 or len(fasta) != 1:
-        raise FileNotFoundError(f"expected one pod5 and one fasta for {bps} bps under {root}")
+        raise FileNotFoundError(
+            f"expected one pod5 and one fasta for {bps} bps under {root}"
+        )
     return pod5_path[0], fasta[0]
 
 
-def load_reads(bps: int, root: str = DATA_ROOT, min_bases: int = 500, max_bases: int = 4000) -> list[Read]:
+def load_reads(
+    bps: int, root: str = DATA_ROOT, min_bases: int = 500, max_bases: int = 4000
+) -> list[Read]:
     import pod5
 
     pod5_path, fasta_path = dataset_paths(bps, root)
@@ -77,7 +85,11 @@ def load_reads(bps: int, root: str = DATA_ROOT, min_bases: int = 500, max_bases:
         for rec in reader.reads():
             rid = str(rec.read_id)
             seq = truth.get(rid)
-            if seq is None or not (min_bases <= len(seq) <= max_bases) or set(seq) - set("ACGT"):
+            if (
+                seq is None
+                or not (min_bases <= len(seq) <= max_bases)
+                or set(seq) - set("ACGT")
+            ):
                 continue
             reads.append(Read(rid, med_mad_normalise(rec.signal_pa), seq))
     return reads
@@ -97,8 +109,9 @@ def read_paf_dwells(path: str) -> dict[str, np.ndarray]:
     return out
 
 
-def load_reads_paf(bps: int, root: str = PAF_ROOT, min_bases: int = 500,
-                   max_bases: int = 4000) -> list[Read]:
+def load_reads_paf(
+    bps: int, root: str = PAF_ROOT, min_bases: int = 500, max_bases: int = 4000
+) -> list[Read]:
     import pyslow5
 
     stem = os.path.join(root, f"ecoli_{bps}bps")
@@ -108,8 +121,12 @@ def load_reads_paf(bps: int, root: str = PAF_ROOT, min_bases: int = 500,
     for rec in pyslow5.Open(stem + ".blow5", "r").seq_reads(pA=True):
         rid = rec["read_id"]
         seq, dwell = truth.get(rid), dwells.get(rid)
-        if seq is None or dwell is None or not (min_bases <= len(seq) <= max_bases) \
-                or set(seq) - set("ACGT"):
+        if (
+            seq is None
+            or dwell is None
+            or not (min_bases <= len(seq) <= max_bases)
+            or set(seq) - set("ACGT")
+        ):
             continue
         sig = np.asarray(rec["signal"], dtype=np.float32)
         k = len(seq) - len(dwell) + 1
@@ -117,12 +134,14 @@ def load_reads_paf(bps: int, root: str = PAF_ROOT, min_bases: int = 500,
             raise ValueError(f"PAF dwell does not match read {rid} (k={k})")
         # give each k-mer's samples to its centre base; the k-1 edge bases get none
         per_base = np.zeros(len(seq), dtype=np.int64)
-        per_base[k // 2: k // 2 + len(dwell)] = dwell
+        per_base[k // 2 : k // 2 + len(dwell)] = dwell
         reads.append(Read(rid, med_mad_normalise(sig), seq, per_base))
     return reads
 
 
-def split(reads: list[Read], n_valid: int, seed: int = 0) -> tuple[list[Read], list[Read]]:
+def split(
+    reads: list[Read], n_valid: int, seed: int = 0
+) -> tuple[list[Read], list[Read]]:
     idx = np.random.default_rng(seed).permutation(len(reads))
     valid = [reads[i] for i in idx[:n_valid]]
     train = [reads[i] for i in idx[n_valid:]]
@@ -133,7 +152,9 @@ def samples_per_base(reads: list[Read]) -> float:
     return float(sum(len(r.signal) for r in reads) / sum(len(r.seq) for r in reads))
 
 
-def make_batches(reads: list[Read], max_cells: float, stride: int, rng: np.random.Generator):
+def make_batches(
+    reads: list[Read], max_cells: float, stride: int, rng: np.random.Generator
+):
     """Group reads of similar length into batches.
 
     The CTC-CRF loss on a whole read builds a (frames x bases) lattice, so memory
@@ -156,7 +177,9 @@ def make_batches(reads: list[Read], max_cells: float, stride: int, rng: np.rando
     return [[reads[i] for i in b] for b in batches]
 
 
-def collate(batch: list[Read], stride: int, device) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+def collate(
+    batch: list[Read], stride: int, device
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     # pad the signal to a multiple of the stride so frames line up
     t = max(len(r.signal) for r in batch)
     t = -(-t // stride) * stride
@@ -174,12 +197,6 @@ def collate(batch: list[Read], stride: int, device) -> tuple[torch.Tensor, torch
 # --------------------------------------------------------------------------
 # Fixed-size labelled chunks, bonito-style
 # --------------------------------------------------------------------------
-#
-# A bootstrap model basecalls each `chunk_len`-sample window of a read. We find
-# that call in the read's truth sequence (edlib infix alignment near where we
-# expect it, about chunk_start / samples_per_base), then use the matched truth
-# span as the chunk's label. Truth bases are exact; only the span edges come
-# from the bootstrap model, and chunks whose call matches poorly are dropped.
 
 
 @dataclass
@@ -199,43 +216,6 @@ class Chunks:
     def load(cls, path: str) -> Chunks:
         z = np.load(path)
         return cls(z["signal"], z["targets"], z["lengths"])
-
-
-def build_chunks(reads: list[Read], model, chunk_len: int = 4000, batch_size: int = 64,
-                 max_err: float = 0.3, device: str = "cuda") -> tuple[Chunks, dict]:
-    import edlib
-
-    spb = samples_per_base(reads)
-    windows = [(r, s) for r in reads for s in range(0, len(r.signal) - chunk_len + 1, chunk_len)]
-    sigs, labels, n_drop = [], [], 0
-    model.to(device).eval()
-    for i in range(0, len(windows), batch_size):
-        part = windows[i:i + batch_size]
-        x = torch.from_numpy(np.stack([r.signal[s:s + chunk_len] for r, s in part]))[:, None].to(device)
-        with torch.no_grad():
-            scores = model(x)
-        with torch.enable_grad():
-            calls = model.decode_batch(scores.float())
-        for (r, s), call in zip(part, calls):
-            margin = int(100 + chunk_len / spb / 4)
-            lo = max(0, int(s / spb) - margin)
-            hi = min(len(r.seq), int((s + chunk_len) / spb) + margin)
-            if len(call) < 0.5 * chunk_len / spb:
-                n_drop += 1
-                continue
-            aln = edlib.align(call, r.seq[lo:hi], mode="HW", task="locations")
-            if aln["editDistance"] < 0 or aln["editDistance"] > max_err * len(call):
-                n_drop += 1
-                continue
-            a, b = aln["locations"][0]
-            labels.append(r.seq[lo + a: lo + b + 1])
-            sigs.append(r.signal[s:s + chunk_len])
-    lmax = max(len(l) for l in labels)
-    targets = np.zeros((len(labels), lmax), dtype=np.int64)
-    for j, l in enumerate(labels):
-        targets[j, :len(l)] = [BASE_TO_INT[c] for c in l]
-    chunks = Chunks(np.stack(sigs), targets, np.array([len(l) for l in labels], dtype=np.int64))
-    return chunks, {"windows": len(windows), "kept": len(labels), "dropped": n_drop}
 
 
 def chunks_from_alignment(reads: list[Read], chunk_len: int = 4000) -> tuple[Chunks, dict]:
