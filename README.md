@@ -10,6 +10,10 @@ uv pip install -e .
 
 # Training
 
+```
+python scripts/
+```
+
 # Squigulator Gen
 
 The essential pieces are:

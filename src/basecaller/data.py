@@ -1,25 +1,20 @@
 # CITE: AI
-"""Load squigulator reads (POD5) and their truth sequences (FASTA).
+"""Load squigulator reads (BLOW5), their truth sequences (FASTA) and per-base
+dwells (PAF), and cut them into fixed-size labelled chunks for training.
 
-Squigulator writes no signal-to-base alignment, so we can't cut reads into
-labelled fixed-size chunks. Instead we train on *whole reads*. The CTC-CRF loss
-only needs the read's full label sequence. Reads are capped at ``max_bases`` to
-bound GPU memory, then grouped into batches of similar length to keep padding
-low.
+Squigulator's PAF (`-c`) gives the number of signal samples for every k-mer, so
+each chunk's label is exactly the bases whose signal falls inside it.
 """
 
 from __future__ import annotations
 
-import glob
 import os
 from dataclasses import dataclass
 
 import numpy as np
-import torch
 
-DATA_ROOT = "data/matthew_handoff_final"
-# Same squigulator 0.5.0 command and seed as DATA_ROOT, plus `-c <paf>` for the
-# per-base dwell (signal samples per base). Read from BLOW5; see flake.nix.
+# squigulator 0.5.0 (see flake.nix) with `-c <paf>` for the per-base dwell
+# (signal samples per base). Read from BLOW5.
 PAF_ROOT = "data/squigulator_paf"
 KMER = 6  # squigulator dna-r9-prom pore model
 BASE_TO_INT = {b: i + 1 for i, b in enumerate("ACGT")}  # 0 is the CTC blank / padding
@@ -30,15 +25,7 @@ class Read:
     read_id: str
     signal: np.ndarray  # normalised float32
     seq: str
-    dwell: np.ndarray | None = (
-        None  # samples per base, read order (from the PAF; see load_reads_paf)
-    )
-
-    @property
-    def target(self) -> np.ndarray:
-        return np.fromiter(
-            (BASE_TO_INT[b] for b in self.seq), dtype=np.int64, count=len(self.seq)
-        )
+    dwell: np.ndarray  # samples per base, read order (from the PAF; see load_reads_paf)
 
 
 def read_fasta(path: str) -> dict[str, str]:
@@ -61,38 +48,6 @@ def med_mad_normalise(pa: np.ndarray) -> np.ndarray:
     med = np.median(pa)
     mad = np.median(np.abs(pa - med)) * 1.4826
     return ((pa - med) / max(mad, 1e-6)).astype(np.float32)
-
-
-def dataset_paths(bps: int, root: str = DATA_ROOT) -> tuple[str, str]:
-    pod5_path = glob.glob(os.path.join(root, "signals", "pod5", f"*_{bps}bps_*.pod5"))
-    fasta = glob.glob(os.path.join(root, "truth*", f"*_{bps}bps_*.fasta"))
-    if len(pod5_path) != 1 or len(fasta) != 1:
-        raise FileNotFoundError(
-            f"expected one pod5 and one fasta for {bps} bps under {root}"
-        )
-    return pod5_path[0], fasta[0]
-
-
-def load_reads(
-    bps: int, root: str = DATA_ROOT, min_bases: int = 500, max_bases: int = 4000
-) -> list[Read]:
-    import pod5
-
-    pod5_path, fasta_path = dataset_paths(bps, root)
-    truth = read_fasta(fasta_path)
-    reads = []
-    with pod5.Reader(pod5_path) as reader:
-        for rec in reader.reads():
-            rid = str(rec.read_id)
-            seq = truth.get(rid)
-            if (
-                seq is None
-                or not (min_bases <= len(seq) <= max_bases)
-                or set(seq) - set("ACGT")
-            ):
-                continue
-            reads.append(Read(rid, med_mad_normalise(rec.signal_pa), seq))
-    return reads
 
 
 def read_paf_dwells(path: str) -> dict[str, np.ndarray]:
@@ -150,48 +105,6 @@ def split(
 
 def samples_per_base(reads: list[Read]) -> float:
     return float(sum(len(r.signal) for r in reads) / sum(len(r.seq) for r in reads))
-
-
-def make_batches(
-    reads: list[Read], max_cells: float, stride: int, rng: np.random.Generator
-):
-    """Group reads of similar length into batches.
-
-    The CTC-CRF loss on a whole read builds a (frames x bases) lattice, so memory
-    goes like batch * T_frames * L_bases. We cap that product at ``max_cells``.
-    """
-    order = sorted(range(len(reads)), key=lambda i: len(reads[i].signal))
-    batches, cur, t_max, l_max = [], [], 0, 0
-    for i in order:
-        t = len(reads[i].signal) / stride
-        l = len(reads[i].seq)
-        nt, nl = max(t_max, t), max(l_max, l)
-        if cur and (len(cur) + 1) * nt * nl > max_cells:
-            batches.append(cur)
-            cur, nt, nl = [], t, l
-        cur.append(i)
-        t_max, l_max = nt, nl
-    if cur:
-        batches.append(cur)
-    rng.shuffle(batches)
-    return [[reads[i] for i in b] for b in batches]
-
-
-def collate(
-    batch: list[Read], stride: int, device
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    # pad the signal to a multiple of the stride so frames line up
-    t = max(len(r.signal) for r in batch)
-    t = -(-t // stride) * stride
-    x = torch.zeros(len(batch), 1, t)
-    lmax = max(len(r.seq) for r in batch)
-    y = torch.zeros(len(batch), lmax, dtype=torch.int64)
-    lens = torch.zeros(len(batch), dtype=torch.int64)
-    for i, r in enumerate(batch):
-        x[i, 0, : len(r.signal)] = torch.from_numpy(r.signal)
-        y[i, : len(r.seq)] = torch.from_numpy(r.target)
-        lens[i] = len(r.seq)
-    return x.to(device), y.to(device), lens.to(device)
 
 
 # --------------------------------------------------------------------------

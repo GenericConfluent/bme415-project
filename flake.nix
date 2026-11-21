@@ -31,7 +31,7 @@
         default = squigulator;
       };
       devShells.${system}.default = pkgs.mkShell {
-        packages = [ squigulator ];
+        packages = [ squigulator pkgs.tinymist ];
       };
     };
 }

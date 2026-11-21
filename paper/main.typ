@@ -55,14 +55,39 @@ efficient manner that needed to be accounted for: the search and the model.
 Consider the model a blackbox for the moment, and assume we have a way to
 construct a model from a scalar size input and then compute some arbitrary
 accuracy metric for it using our data. For a model of a given size each
-accuracy point we sample is going to be expensive so a linear search over
-model size is not desireable. To address this we can take advantage of a
-nice property of model size: increasing the model size will not reduce the
-accuracy you can hit. (Technically in the classical regime this is not
-exactly true since once you hit a certain point the model will overfit the
-data, but in the overparameterized regime as long as you keep training and
-can get past the hump a higher accuracy will be achievable on the evaluation
-set.)
+accuracy point we sample is going to be expensive so a linear search over model
+size is not desireable. To address this we can take advantage of a nice
+property of model size: increasing the model size will not reduce the accuracy
+achievable on the model. (Technically in the classical regime this is not
+exactly true since once you hit a certain point in training the model will
+overfit the data, but in the overparameterized regime as long as you keep
+training and can get past the hump a higher accuracy will be achievable on the
+evaluation set.) This property means we leverage the bisection method (binary
+search in continuous domain) to find the model size which achieves a particular
+accuracy. Of course to initialize a bisection two bounds on the continuous
+domain are required. Its easy to find a lower bound parameter budget that
+cannot achieve the target accuracy, we can then take that and grow iteratively
+grow it by some factor (exponentially) to quickly find a model size that is
+able to overshoot the target accuracy. Then once this initial bracketing is
+done we can perform the bisection search stopping when the sampled accuracy is
+within some tolerance (we went within 0.01 percentage points) of the target.
+
+Now some care needs to be taken when working with these accuracies because the
+accuracy for a particular model is a random variable because each training run
+the model is randomly initialized with a different set of parameters. Hence
+when measuring for a single model size it is necessary to retrain the model
+multiple times to deal with the stochasticity. Additionally it can be a
+complicating factor for the bracketing and bisection (e.g. it is possible that
+in the bracketing stage a model could get unlucky and sample an unusually high
+accuracy which a model of that particular size would not on average be able to
+achieve causing many bisection iterations to be run.) The method we use to
+mitigate this issue is to compute a 95% confidence interval over our multiple
+accuracy samples ensure that when terminating bracketing or the bisection that
+the target accuracy lies outside of the confidence interval. In fact this
+approach also gives us a nice way to sample a variable number of accuracies
+when searching. (The intuition for this being that if the model size yields an
+accuracy of 40% and the target is 90%, one could be confident the target is not
+achievable by the model size in question.)
 
 he core experiment defined a convolutional seqdist model composed of an
 encoder and seqdist piece. 

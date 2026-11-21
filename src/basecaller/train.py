@@ -9,7 +9,7 @@ import time
 import numpy as np
 import torch
 
-from basecaller.data import Chunks, Read, collate, make_batches
+from basecaller.data import Chunks, Read
 
 
 def _cosine_schedule(opt, total_steps: int, warmup: int):
