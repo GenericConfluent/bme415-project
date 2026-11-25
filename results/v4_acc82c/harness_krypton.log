@@ -1,0 +1,133 @@
+2026-11-25 10:34:34 INFO    registered as krypton-f41fed (device cuda)
+2026-11-25 10:36:34 INFO    job 4a61d9c091043b8c: 450 bps, linear_neg_last3, budget 23459, seed 3
+2026-11-25 10:36:34 INFO    [450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+2026-11-25 10:37:09 INFO      step 500/3000 loss 1.355 (35s, ~176s left)
+2026-11-25 10:37:43 INFO      step 1000/3000 loss 1.220 (69s, ~138s left)
+2026-11-25 10:38:18 INFO      step 1500/3000 loss 0.952 (103s, ~103s left)
+2026-11-25 10:38:52 INFO      step 2000/3000 loss 0.820 (137s, ~69s left)
+2026-11-25 10:39:25 INFO      step 2500/3000 loss 0.764 (171s, ~34s left)
+2026-11-25 10:39:59 INFO      step 3000/3000 loss 0.755 (205s, ~0s left)
+2026-11-25 10:40:04 INFO    job 4a61d9c091043b8c done: acc 0.6772, train 205s, total 210s
+2026-11-25 10:40:04 INFO    job ed22162700f12048: 450 bps, linear_neg_last3, budget 23459, seed 5
+2026-11-25 10:40:38 INFO      step 500/3000 loss 1.291 (34s, ~170s left)
+2026-11-25 10:41:12 INFO      step 1000/3000 loss 0.718 (68s, ~136s left)
+2026-11-25 10:41:46 INFO      step 1500/3000 loss 0.503 (102s, ~102s left)
+2026-11-25 10:42:21 INFO      step 2000/3000 loss 0.413 (137s, ~69s left)
+2026-11-25 10:42:56 INFO      step 2500/3000 loss 0.381 (172s, ~34s left)
+2026-11-25 10:43:30 INFO      step 3000/3000 loss 0.374 (206s, ~0s left)
+2026-11-25 10:43:35 INFO    job ed22162700f12048 done: acc 0.8450, train 206s, total 211s
+2026-11-25 10:43:35 INFO    job 36d66d26a2fa3c4f: 450 bps, linear_neg_last3, budget 23459, seed 7
+2026-11-25 10:44:09 INFO      step 500/3000 loss 1.290 (34s, ~170s left)
+2026-11-25 10:44:43 INFO      step 1000/3000 loss 0.777 (68s, ~136s left)
+2026-11-25 10:45:17 INFO      step 1500/3000 loss 0.560 (102s, ~102s left)
+2026-11-25 10:45:52 INFO      step 2000/3000 loss 0.471 (136s, ~68s left)
+2026-11-25 10:46:26 INFO      step 2500/3000 loss 0.441 (171s, ~34s left)
+2026-11-25 10:47:05 INFO      step 3000/3000 loss 0.433 (210s, ~0s left)
+2026-11-25 10:47:13 INFO    job 36d66d26a2fa3c4f done: acc 0.8195, train 210s, total 218s
+2026-11-25 10:47:13 INFO    job b8a4691bf320c05c: 450 bps, linear_neg_last3, budget 23459, seed 9
+2026-11-25 10:47:13 ERROR   job b8a4691bf320c05c failed:
+Traceback (most recent call last):
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 170, in run
+    round(job.budget), job.seed)
+     ^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 147, in train
+    el, el / step * (args.steps - step))
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 183, in train_seed
+    tr = train_on_chunks(
+         ^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 69, in train_on_chunks
+    losses.append(_step(model, opt, sched, x, y, lens.to(device)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 31, in _step
+    loss.backward()
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/function.py", line 452, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/koi/ctc.py", line 271, in backward
+    Ms_grad = S.dsum(Ms_grad.reshape(T, N, -1), dim=2).reshape(T, N, C, NZ)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 7.66 GiB of which 144.50 MiB is free. Process 3569 has 17.03 MiB memory in use. Process 3572 has 33.53 MiB memory in use. Process 4093 has 65.16 MiB memory in use. Including non-PyTorch memory, this process has 3.16 GiB memory in use. Process 115843 has 3.62 GiB memory in use. Process 115844 has 132.00 MiB memory in use. Of the allocated memory 2.59 GiB is allocated by PyTorch, and 405.92 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+2026-11-25 10:47:13 INFO    job b8a4691bf320c05c: 450 bps, linear_neg_last3, budget 23459, seed 9
+2026-11-25 10:47:13 ERROR   job b8a4691bf320c05c failed:
+Traceback (most recent call last):
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 170, in run
+    round(job.budget), job.seed)
+     ^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 147, in train
+    el, el / step * (args.steps - step))
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 183, in train_seed
+    tr = train_on_chunks(
+         ^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 69, in train_on_chunks
+    losses.append(_step(model, opt, sched, x, y, lens.to(device)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 31, in _step
+    loss.backward()
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 7.66 GiB of which 144.50 MiB is free. Process 3569 has 17.03 MiB memory in use. Process 3572 has 33.53 MiB memory in use. Process 4093 has 65.16 MiB memory in use. Including non-PyTorch memory, this process has 3.16 GiB memory in use. Process 115843 has 3.62 GiB memory in use. Process 115844 has 132.00 MiB memory in use. Of the allocated memory 2.58 GiB is allocated by PyTorch, and 416.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+2026-11-25 10:47:13 INFO    job b8a4691bf320c05c: 450 bps, linear_neg_last3, budget 23459, seed 9
+2026-11-25 10:47:13 ERROR   job b8a4691bf320c05c failed:
+Traceback (most recent call last):
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 170, in run
+    round(job.budget), job.seed)
+     ^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 147, in train
+    el, el / step * (args.steps - step))
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 183, in train_seed
+    tr = train_on_chunks(
+         ^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 69, in train_on_chunks
+    losses.append(_step(model, opt, sched, x, y, lens.to(device)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 31, in _step
+    loss.backward()
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 7.66 GiB of which 144.50 MiB is free. Process 3569 has 17.03 MiB memory in use. Process 3572 has 33.53 MiB memory in use. Process 4093 has 65.16 MiB memory in use. Including non-PyTorch memory, this process has 3.16 GiB memory in use. Process 115843 has 3.62 GiB memory in use. Process 115844 has 132.00 MiB memory in use. Of the allocated memory 2.58 GiB is allocated by PyTorch, and 416.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+2026-11-25 10:47:13 INFO    job 9b01d9e92e3c6a1b: 450 bps, linear_neg_last3, budget 23459, seed 10
+2026-11-25 10:47:13 ERROR   job 9b01d9e92e3c6a1b failed:
+Traceback (most recent call last):
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 170, in run
+    round(job.budget), job.seed)
+     ^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/scripts/harness.py", line 147, in train
+    el, el / step * (args.steps - step))
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 183, in train_seed
+    tr = train_on_chunks(
+         ^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 69, in train_on_chunks
+    losses.append(_step(model, opt, sched, x, y, lens.to(device)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/train.py", line 31, in _step
+    loss.backward()
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/home/generic/git/generic/school/bme415-project/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 7.66 GiB of which 144.50 MiB is free. Process 3569 has 17.03 MiB memory in use. Process 3572 has 33.53 MiB memory in use. Process 4093 has 65.16 MiB memory in use. Including non-PyTorch memory, this process has 3.16 GiB memory in use. Process 115843 has 3.62 GiB memory in use. Process 115844 has 132.00 MiB memory in use. Of the allocated memory 2.58 GiB is allocated by PyTorch, and 415.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+2026-11-25 10:47:13 INFO    orchestrator says exit: sweep finished

@@ -1,0 +1,8 @@
+[350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+[350 bps] searching 'linear_neg_last8' for accuracy >= 0.93
+  linear_neg_last8 budget     7000  widths [18, 16, 13, 10, 8]        params    53237  FLOPs/base   2.26e+05  acc 0.9390 sem 0.0010 ci [0.9371, 0.9409] n=3  above  cov 0.997
+  linear_neg_last8 budget     5385  widths [16, 14, 11, 8, 8]         params    51499  FLOPs/base   2.18e+05  acc 0.9343 sem 0.0012 ci [0.9319, 0.9366] n=3  above  cov 0.997
+
+Compute to reach 0.9300 ± 0.005 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  350  linear_neg_last8        5419     51499    2.18e+05   0.9343  0.0012   3  [16, 14, 11, 8, 8]

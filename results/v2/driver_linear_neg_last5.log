@@ -1,0 +1,3 @@
+=== sweep --bps 250 --target 0.93 --distributions linear_neg_last5 --min-budget 3500 --min-seeds 3 --max-seeds 12 --z 1.96 --tol 0.001 --growth 1.3 --out results/v2/sweep.jsonl --bracket  (log: results/v2/250bps_t93_linear_neg_last5.log)
+[250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+[250 bps] searching 'linear_neg_last5' for accuracy >= 0.93

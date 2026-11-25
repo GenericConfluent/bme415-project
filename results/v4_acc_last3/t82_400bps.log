@@ -1,0 +1,6 @@
+2026-11-25 02:50:18 [400 bps] searching 'linear_neg_last3' for accuracy >= 0.82 (start 7000, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:50:18   queued budget 7000 seeds [0, 1, 2]
+2026-11-25 03:11:46   queued budget 7000 seeds [3, 4]
+2026-11-25 03:26:57   queued budget 7000 seeds [5, 6]
+2026-11-25 03:42:08   queued budget 7000 seeds [7, 8]
+2026-11-25 03:57:32   queued budget 7000 seeds [9, 10]

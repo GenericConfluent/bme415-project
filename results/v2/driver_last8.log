@@ -1,0 +1,57 @@
+=== sweep --bps 250 --target 0.93 --distributions linear_neg_last8 --min-budget 4500 --min-seeds 3 --max-seeds 12 --z 1.96 --tol 0.005 --growth 1.3 --out results/v2/sweep.jsonl  (log: results/v2/250bps_t93_linear_neg_last8.log)
+[250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+[250 bps] searching 'linear_neg_last8' for accuracy >= 0.93
+  linear_neg_last8 budget     4500  widths [14, 12, 10, 8, 8]         params    50482  FLOPs/base    3.1e+05  acc 0.9439 sem 0.0034 ci [0.9371, 0.9507] n=3  above  cov 0.997
+  linear_neg_last8 budget     3462  widths [12, 11, 9, 6, 8]          params    49495  FLOPs/base   3.03e+05  acc 0.9516 sem 0.0010 ci [0.9496, 0.9535] n=3  above  cov 0.997
+  linear_neg_last8 budget     2663  widths [10, 9, 8, 6, 8]           params    48713  FLOPs/base   2.98e+05  acc 0.9335 sem 0.0042 ci [0.9253, 0.9417] n=12 unresolved  cov 0.997
+
+Compute to reach 0.9300 ± 0.005 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  250  linear_neg_last8        2633     48713   2.975e+05   0.9335  0.0042  12  [10, 9, 8, 6, 8]
+=== sweep --bps 300 --target 0.93 --distributions linear_neg_last8 --min-budget 4500 --min-seeds 3 --max-seeds 12 --z 1.96 --tol 0.005 --growth 1.3 --out results/v2/sweep.jsonl  (log: results/v2/300bps_t93_linear_neg_last8.log)
+[300 bps] 31811 train chunks, 40 validation reads, 13.00 samples/base
+[300 bps] searching 'linear_neg_last8' for accuracy >= 0.93
+  linear_neg_last8 budget     4500  widths [14, 12, 10, 8, 8]         params    50482  FLOPs/base   2.52e+05  acc 0.9463 sem 0.0023 ci [0.9419, 0.9507] n=3  above  cov 0.997
+  linear_neg_last8 budget     3462  widths [12, 11, 9, 6, 8]          params    49495  FLOPs/base   2.46e+05  acc 0.9479 sem 0.0016 ci [0.9447, 0.9510] n=3  above  cov 0.997
+  linear_neg_last8 budget     2663  widths [10, 9, 8, 6, 8]           params    48713  FLOPs/base   2.42e+05  acc 0.9365 sem 0.0032 ci [0.9302, 0.9427] n=7  above  cov 0.997
+  linear_neg_last8 budget     2048  widths [9, 8, 7, 5, 8]            params    48169  FLOPs/base   2.39e+05  acc 0.9324 sem 0.0022 ci [0.9280, 0.9367] n=12 unresolved  cov 0.997
+
+Compute to reach 0.9300 ± 0.005 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  300  linear_neg_last8        2089     48169   2.388e+05   0.9324  0.0022  12  [9, 8, 7, 5, 8]
+=== sweep --bps 350 --target 0.93 --distributions linear_neg_last8 --min-budget 7000 --min-seeds 3 --max-seeds 12 --z 1.96 --tol 0.005 --growth 1.3 --out results/v2/sweep.jsonl  (log: results/v2/350bps_t93_linear_neg_last8.log)
+[350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+[350 bps] searching 'linear_neg_last8' for accuracy >= 0.93
+  linear_neg_last8 budget     7000  widths [18, 16, 13, 10, 8]        params    53237  FLOPs/base   2.26e+05  acc 0.9390 sem 0.0010 ci [0.9371, 0.9409] n=3  above  cov 0.997
+  linear_neg_last8 budget     5385  widths [16, 14, 11, 8, 8]         params    51499  FLOPs/base   2.18e+05  acc 0.9343 sem 0.0012 ci [0.9319, 0.9366] n=3  above  cov 0.997
+
+Compute to reach 0.9300 ± 0.005 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  350  linear_neg_last8        5419     51499    2.18e+05   0.9343  0.0012   3  [16, 14, 11, 8, 8]
+=== sweep --bps 400 --target 0.93 --distributions linear_neg_last8 --min-budget 12000 --min-seeds 3 --max-seeds 12 --z 1.96 --tol 0.005 --growth 1.3 --out results/v2/sweep.jsonl  (log: results/v2/400bps_t93_linear_neg_last8.log)
+[400 bps] 24374 train chunks, 40 validation reads, 10.02 samples/base
+[400 bps] searching 'linear_neg_last8' for accuracy >= 0.93
+  linear_neg_last8 budget    12000  widths [24, 21, 17, 13, 8]        params    58061  FLOPs/base   2.26e+05  acc 0.9358 sem 0.0027 ci [0.9305, 0.9411] n=4  above  cov 0.998
+  linear_neg_last8 budget     9231  widths [21, 18, 15, 11, 8]        params    55207  FLOPs/base   2.14e+05  acc 0.9271 sem 0.0014 ci [0.9244, 0.9299] n=4  below  cov 0.998
+
+Compute to reach 0.9300 ± 0.005 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  400  linear_neg_last8        9127     55207   2.141e+05   0.9271  0.0014   4  [21, 18, 15, 11, 8]
+=== sweep --bps 450 --target 0.93 --distributions linear_neg_last8 --min-budget 22000 --min-seeds 3 --max-seeds 12 --z 1.96 --tol 0.005 --growth 1.3 --out results/v2/sweep.jsonl  (log: results/v2/450bps_t93_linear_neg_last8.log)
+[450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+[450 bps] searching 'linear_neg_last8' for accuracy >= 0.93
+  linear_neg_last8 budget    22000  widths [33, 28, 24, 18, 8]        params    67884  FLOPs/base   2.41e+05  acc 0.9235 sem 0.0002 ci [0.9231, 0.9239] n=3  below  cov 0.997
+  linear_neg_last8 budget    28600  widths [38, 33, 27, 20, 8]        params    74661  FLOPs/base   2.66e+05  acc 0.9295 sem 0.0008 ci [0.9280, 0.9310] n=12 unresolved  cov 0.997
+
+Compute to reach 0.9300 ± 0.005 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  450  linear_neg_last8       28581     74661   2.659e+05   0.9295  0.0008  12  [38, 33, 27, 20, 8]
+=== summary written to results/v2/summary_linear_neg_last8_t93.csv
+bps,distribution,budget,conv_params,params,samples_per_base,flops_per_base,accuracy,accuracy_sem,n_seeds,verdict,converged,bracket_lo,bracket_hi,widths
+250,linear_neg_last8,2663,2633,48713,15.992080510233775,297532.65789289935,0.9335421785474031,0.00418106345789789,12,unresolved,True,,3462,10 9 8 6 8
+300,linear_neg_last8,2048,2089,48169,12.995512144159456,238766.54462464168,0.9323712228785729,0.0022126324908073986,12,unresolved,True,,2663,9 8 7 5 8
+350,linear_neg_last8,5385,5419,51499,11.00578546572144,217995.99503373087,0.9342724132704885,0.0012077052373432764,3,above,True,,7000,16 14 11 8 8
+400,linear_neg_last8,9231,9127,55207,10.019499082752535,214050.56670447552,0.9271293430195229,0.0013888254368445532,4,below,True,,12000,21 18 15 11 8
+450,linear_neg_last8,28600,28581,74661,9.04554833744387,265873.9931728202,0.9295324342347593,0.0007627301164004688,12,unresolved,True,22000,,38 33 27 20 8
+
+=== DONE

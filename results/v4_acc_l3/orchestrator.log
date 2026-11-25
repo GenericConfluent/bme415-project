@@ -1,0 +1,173 @@
+2026-11-25 02:10:29 INFO    orch       orchestrator starting: --run-dir results/v4_acc_l3 --port 8415 --distributions linear_neg_last5 --targets 0.87 0.82 --layers 3 --tol 0.001 --bracket --interpolate --min-seeds 3 --max-seeds 12 --z 1.96 --growth 1.3 --start 87@250=1500,87@300=1700,87@350=2500,87@400=3500,87@450=6000,82@250=600,82@300=700,82@350=1000,82@400=1400,82@450=2500 --reuse results/v4_acc/sweep.jsonl results/v3/sweep.jsonl results/v2/sweep.jsonl
+2026-11-25 02:10:29 INFO    orch       loaded 998 cached results (998 from --reuse, 0 from results/v4_acc_l3/sweep.jsonl)
+2026-11-25 02:10:29 INFO    search.87@250 [250 bps] searching 'linear_neg_last5' for accuracy >= 0.87 (start 1500, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.87@300 [300 bps] searching 'linear_neg_last5' for accuracy >= 0.87 (start 1700, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.87@300   queued budget 1700 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.87@250   queued budget 1500 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.87@350 [350 bps] searching 'linear_neg_last5' for accuracy >= 0.87 (start 2500, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.87@400 [400 bps] searching 'linear_neg_last5' for accuracy >= 0.87 (start 3500, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.87@350   queued budget 2500 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.87@450 [450 bps] searching 'linear_neg_last5' for accuracy >= 0.87 (start 6000, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.87@450   queued budget 6000 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.87@400   queued budget 3500 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.82@250 [250 bps] searching 'linear_neg_last5' for accuracy >= 0.82 (start 600, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.82@250   queued budget 600 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.82@300 [300 bps] searching 'linear_neg_last5' for accuracy >= 0.82 (start 700, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.82@350 [350 bps] searching 'linear_neg_last5' for accuracy >= 0.82 (start 1000, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.82@400 [400 bps] searching 'linear_neg_last5' for accuracy >= 0.82 (start 1400, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.82@300   queued budget 700 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.82@350   queued budget 1000 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.82@450 [450 bps] searching 'linear_neg_last5' for accuracy >= 0.82 (start 2500, tol 0.001, bracket True, interpolate True)
+2026-11-25 02:10:29 INFO    search.82@400   queued budget 1400 seeds [0, 1, 2]
+2026-11-25 02:10:29 INFO    search.82@450   queued budget 2500 seeds [0, 1, 2]
+2026-11-25 02:10:37 INFO    orch       worker argon-ebf53a registered (host argon, device mps)
+2026-11-25 02:10:37 INFO    orch       result 0329852c647f03a1 from argon-ebf53a for a job from before the restart; cached
+2026-11-25 02:10:37 INFO    orch       dispatch cfc5ab2df8c74904 -> argon-ebf53a: 250 bps budget 1500 seed 0 (attempt 1, 29 queued)
+2026-11-25 02:10:46 INFO    orch       worker vast3-c538f6 registered (host 0c0507ebe383, device cuda)
+2026-11-25 02:10:46 INFO    orch       worker vast2-960069 registered (host 0c0507ebe383, device cuda)
+2026-11-25 02:10:46 INFO    orch       worker vast1-b3d89b registered (host 0c0507ebe383, device cuda)
+2026-11-25 02:10:48 INFO    orch       worker krypton-44c04e registered (host krypton, device cuda)
+2026-11-25 02:11:55 INFO    orch       result c7e6bfc3e6d1cc21 from vast2-960069 for a job from before the restart; cached
+2026-11-25 02:11:55 INFO    orch       dispatch af774a23fb849004 -> vast2-960069: 250 bps budget 1500 seed 1 (attempt 1, 28 queued)
+2026-11-25 02:12:07 INFO    orch       result f1dc28f76e8c7352 from vast1-b3d89b for a job from before the restart; cached
+2026-11-25 02:12:07 INFO    orch       dispatch f98e27cb2c574efe -> vast1-b3d89b: 250 bps budget 1500 seed 2 (attempt 1, 27 queued)
+2026-11-25 02:12:07 INFO    orch       result fcdb3d017d29af95 from vast3-c538f6 for a job from before the restart; cached
+2026-11-25 02:12:07 INFO    orch       dispatch 9199e84c9634aedb -> vast3-c538f6: 300 bps budget 1700 seed 0 (attempt 1, 26 queued)
+2026-11-25 02:12:39 INFO    orch       result 3ad2760c51c0f17d from krypton-44c04e for a job from before the restart; cached
+2026-11-25 02:12:39 INFO    orch       dispatch 1c19220e7862e0ed -> krypton-44c04e: 300 bps budget 1700 seed 1 (attempt 1, 25 queued)
+2026-11-25 02:14:52 INFO    orch       result af774a23fb849004 from vast2-960069: 250 bps budget 1500 seed 1 acc 0.9451 (train 169s on cuda)
+2026-11-25 02:14:52 INFO    orch       dispatch b2098f3f7ad32fe7 -> vast2-960069: 300 bps budget 1700 seed 2 (attempt 1, 24 queued)
+2026-11-25 02:15:06 INFO    orch       result 9199e84c9634aedb from vast3-c538f6: 300 bps budget 1700 seed 0 acc 0.9347 (train 171s on cuda)
+2026-11-25 02:15:06 INFO    orch       result f98e27cb2c574efe from vast1-b3d89b: 250 bps budget 1500 seed 2 acc 0.9452 (train 171s on cuda)
+2026-11-25 02:15:06 INFO    orch       dispatch af94fbb1ebabc8f5 -> vast3-c538f6: 350 bps budget 2500 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:15:06 INFO    orch       dispatch caf03edc5ea655ac -> vast1-b3d89b: 350 bps budget 2500 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:15:29 INFO    orch       STATUS jobs {'running': 5, 'done': 3, 'pending': 22} queued 22 | argon-ebf53a[mps] 250bps b1500 s0 step 1050/3000 done=1 ~14.7min/model; vast3-c538f6[cuda] 350bps b2500 s0 step 200/3000 done=2 ~2.9min/model; vast2-960069[cuda] 300bps b1700 s2 step 500/3000 done=2 ~2.8min/model; vast1-b3d89b[cuda] 350bps b2500 s1 step 200/3000 done=2 ~2.9min/model; krypton-44c04e[cuda] 300bps b1700 s1 step 2500/3000 done=1 ~3.2min/model | searches 87@250:runn/0b 87@300:runn/0b 87@350:runn/0b 87@400:runn/0b 87@450:runn/0b 82@250:runn/0b 82@300:runn/0b 82@350:runn/0b 82@400:runn/0b 82@450:runn/0b
+2026-11-25 02:15:54 INFO    orch       result 1c19220e7862e0ed from krypton-44c04e: 300 bps budget 1700 seed 1 acc 0.9309 (train 189s on cuda)
+2026-11-25 02:15:54 INFO    orch       dispatch 7c439d8bbe86b3cd -> krypton-44c04e: 350 bps budget 2500 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:17:52 INFO    orch       result b2098f3f7ad32fe7 from vast2-960069: 300 bps budget 1700 seed 2 acc 0.9294 (train 172s on cuda)
+2026-11-25 02:17:52 INFO    search.87@300   linear_neg_last5 budget     1700  widths [12, 9, 5]                 params    32447  FLOPs/base   1.58e+05  acc 0.9317 sem 0.0016 ci [0.9286, 0.9347] n=3  above  cov 0.998
+2026-11-25 02:17:52 INFO    search.87@300   queued budget 1308 seeds [0, 1, 2]
+2026-11-25 02:17:52 INFO    orch       dispatch 13bf6c1703af3106 -> vast2-960069: 400 bps budget 3500 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:18:08 INFO    orch       result af94fbb1ebabc8f5 from vast3-c538f6: 350 bps budget 2500 seed 0 acc 0.9141 (train 175s on cuda)
+2026-11-25 02:18:08 INFO    orch       dispatch c00a752b87567aaa -> vast3-c538f6: 400 bps budget 3500 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:18:08 INFO    orch       result caf03edc5ea655ac from vast1-b3d89b: 350 bps budget 2500 seed 1 acc 0.9205 (train 175s on cuda)
+2026-11-25 02:18:08 INFO    orch       dispatch d0c9c5f65fd1cace -> vast1-b3d89b: 400 bps budget 3500 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:19:13 INFO    orch       result 7c439d8bbe86b3cd from krypton-44c04e: 350 bps budget 2500 seed 2 acc 0.9138 (train 194s on cuda)
+2026-11-25 02:19:13 INFO    search.87@350   linear_neg_last5 budget     2500  widths [15, 11, 5]                params    33196  FLOPs/base   1.37e+05  acc 0.9161 sem 0.0022 ci [0.9119, 0.9204] n=3  above  cov 0.998
+2026-11-25 02:19:13 INFO    search.87@350   queued budget 1923 seeds [0, 1, 2]
+2026-11-25 02:19:13 INFO    orch       dispatch d7a68b932eeb3156 -> krypton-44c04e: 450 bps budget 6000 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:20:29 INFO    orch       STATUS jobs {'running': 5, 'done': 8, 'pending': 23} queued 23 | argon-ebf53a[mps] 250bps b1500 s0 step 2250/3000 done=1 ~14.7min/model; vast3-c538f6[cuda] 400bps b3500 s1 step 2250/3000 done=3 ~2.9min/model; vast2-960069[cuda] 400bps b3500 s0 step 2600/3000 done=3 ~2.8min/model; vast1-b3d89b[cuda] 400bps b3500 s2 step 2250/3000 done=3 ~2.9min/model; krypton-44c04e[cuda] 450bps b6000 s0 step 900/3000 done=3 ~3.2min/model | searches 87@250:runn/0b 87@300:runn/1b 87@350:runn/1b 87@400:runn/0b 87@450:runn/0b 82@250:runn/0b 82@300:runn/0b 82@350:runn/0b 82@400:runn/0b 82@450:runn/0b
+2026-11-25 02:20:53 INFO    orch       result 13bf6c1703af3106 from vast2-960069: 400 bps budget 3500 seed 0 acc 0.8977 (train 174s on cuda)
+2026-11-25 02:20:54 INFO    orch       dispatch 62a9ab9f3013934c -> vast2-960069: 450 bps budget 6000 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:21:13 INFO    orch       result c00a752b87567aaa from vast3-c538f6: 400 bps budget 3500 seed 1 acc 0.8857 (train 178s on cuda)
+2026-11-25 02:21:13 INFO    orch       dispatch 5d1c5fbb6f3f5f6a -> vast3-c538f6: 450 bps budget 6000 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:21:13 INFO    orch       result d0c9c5f65fd1cace from vast1-b3d89b: 400 bps budget 3500 seed 2 acc 0.9121 (train 178s on cuda)
+2026-11-25 02:21:13 INFO    search.87@400   linear_neg_last5 budget     3500  widths [19, 13, 5]                params    34230  FLOPs/base    1.3e+05  acc 0.8985 sem 0.0076 ci [0.8835, 0.9135] n=3  above  cov 0.998
+2026-11-25 02:21:13 INFO    search.87@400   queued budget 2692 seeds [0, 1, 2]
+2026-11-25 02:21:13 INFO    orch       dispatch e30945542059e0a7 -> vast1-b3d89b: 250 bps budget 600 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:22:41 INFO    orch       result d7a68b932eeb3156 from krypton-44c04e: 450 bps budget 6000 seed 0 acc 0.8952 (train 202s on cuda)
+2026-11-25 02:22:41 INFO    orch       dispatch 4ce0e053520ce893 -> krypton-44c04e: 250 bps budget 600 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:23:34 INFO    orch       result cfc5ab2df8c74904 from argon-ebf53a: 250 bps budget 1500 seed 0 acc 0.9498 (train 765s on mps)
+2026-11-25 02:23:34 INFO    search.87@250   linear_neg_last5 budget     1500  widths [11, 8, 5]                 params    32171  FLOPs/base   1.92e+05  acc 0.9467 sem 0.0015 ci [0.9437, 0.9497] n=3  above  cov 0.998
+2026-11-25 02:23:34 INFO    search.87@250   queued budget 1154 seeds [0, 1, 2]
+2026-11-25 02:23:34 INFO    orch       dispatch fda078bf39e7c3b4 -> argon-ebf53a: 250 bps budget 600 seed 2 (attempt 1, 24 queued)
+2026-11-25 02:23:44 INFO    orch       result 62a9ab9f3013934c from vast2-960069: 450 bps budget 6000 seed 1 acc 0.8832 (train 164s on cuda)
+2026-11-25 02:23:45 INFO    orch       dispatch 40495232428c0701 -> vast2-960069: 300 bps budget 700 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:24:07 INFO    orch       result 5d1c5fbb6f3f5f6a from vast3-c538f6: 450 bps budget 6000 seed 2 acc 0.8861 (train 167s on cuda)
+2026-11-25 02:24:07 INFO    search.87@450   linear_neg_last5 budget     6000  widths [25, 18, 5]                params    36753  FLOPs/base   1.27e+05  acc 0.8882 sem 0.0036 ci [0.8811, 0.8953] n=3  above  cov 0.998
+2026-11-25 02:24:07 INFO    search.87@450   queued budget 4615 seeds [0, 1, 2]
+2026-11-25 02:24:07 INFO    orch       dispatch d0c272400af03006 -> vast3-c538f6: 300 bps budget 700 seed 1 (attempt 1, 25 queued)
+2026-11-25 02:24:20 INFO    orch       result e30945542059e0a7 from vast1-b3d89b: 250 bps budget 600 seed 0 acc 0.9206 (train 179s on cuda)
+2026-11-25 02:24:20 INFO    orch       dispatch 76f30f49b9cb5179 -> vast1-b3d89b: 300 bps budget 700 seed 2 (attempt 1, 24 queued)
+2026-11-25 02:25:29 INFO    orch       STATUS jobs {'done': 16, 'running': 5, 'pending': 24} queued 24 | argon-ebf53a[mps] 250bps b600 s2 step 400/3000 done=2 ~13.8min/model; vast3-c538f6[cuda] 300bps b700 s1 step 1350/3000 done=5 ~2.9min/model; vast2-960069[cuda] 300bps b700 s0 step 1750/3000 done=5 ~2.8min/model; vast1-b3d89b[cuda] 300bps b700 s2 step 1100/3000 done=5 ~2.9min/model; krypton-44c04e[cuda] 250bps b600 s1 step 2550/3000 done=4 ~3.2min/model | searches 87@250:runn/1b 87@300:runn/1b 87@350:runn/1b 87@400:runn/1b 87@450:runn/1b 82@250:runn/0b 82@300:runn/0b 82@350:runn/0b 82@400:runn/0b 82@450:runn/0b
+2026-11-25 02:25:51 INFO    orch       result 4ce0e053520ce893 from krypton-44c04e: 250 bps budget 600 seed 1 acc 0.9298 (train 183s on cuda)
+2026-11-25 02:25:51 INFO    orch       dispatch ebee7052b6005613 -> krypton-44c04e: 350 bps budget 1000 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:26:44 INFO    orch       result 40495232428c0701 from vast2-960069: 300 bps budget 700 seed 0 acc 0.9125 (train 171s on cuda)
+2026-11-25 02:26:44 INFO    orch       dispatch c26f905b5da8fa87 -> vast2-960069: 350 bps budget 1000 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:27:06 INFO    orch       result d0c272400af03006 from vast3-c538f6: 300 bps budget 700 seed 1 acc 0.9236 (train 172s on cuda)
+2026-11-25 02:27:06 INFO    orch       dispatch 225571f152103091 -> vast3-c538f6: 350 bps budget 1000 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:27:20 INFO    orch       result 76f30f49b9cb5179 from vast1-b3d89b: 300 bps budget 700 seed 2 acc 0.9243 (train 172s on cuda)
+2026-11-25 02:27:20 INFO    search.82@300   linear_neg_last5 budget      700  widths [7, 5, 5]                  params    31410  FLOPs/base   1.51e+05  acc 0.9201 sem 0.0038 ci [0.9126, 0.9276] n=3  above  cov 0.997
+2026-11-25 02:27:20 INFO    search.82@300   queued budget 538 seeds [0, 1, 2]
+2026-11-25 02:27:20 INFO    orch       dispatch af9d8e41b6c1e14b -> vast1-b3d89b: 400 bps budget 1400 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:29:10 INFO    orch       result ebee7052b6005613 from krypton-44c04e: 350 bps budget 1000 seed 0 acc 0.8940 (train 194s on cuda)
+2026-11-25 02:29:10 INFO    orch       dispatch 1524f52903eb676f -> krypton-44c04e: 400 bps budget 1400 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:29:46 INFO    orch       result c26f905b5da8fa87 from vast2-960069: 350 bps budget 1000 seed 1 acc 0.9203 (train 175s on cuda)
+2026-11-25 02:29:46 INFO    orch       dispatch 58020fd26deb4b7d -> vast2-960069: 400 bps budget 1400 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:30:09 INFO    orch       result 225571f152103091 from vast3-c538f6: 350 bps budget 1000 seed 2 acc 0.8897 (train 175s on cuda)
+2026-11-25 02:30:09 INFO    search.82@350   linear_neg_last5 budget     1000  widths [9, 6, 5]                  params    31685  FLOPs/base    1.3e+05  acc 0.9013 sem 0.0096 ci [0.8826, 0.9201] n=3  above  cov 0.997
+2026-11-25 02:30:09 INFO    search.82@350   queued budget 769 seeds [0, 1, 2]
+2026-11-25 02:30:09 INFO    orch       dispatch a9499ceb7405cfcc -> vast3-c538f6: 450 bps budget 2500 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:30:23 INFO    orch       result af9d8e41b6c1e14b from vast1-b3d89b: 400 bps budget 1400 seed 0 acc 0.8949 (train 175s on cuda)
+2026-11-25 02:30:23 INFO    orch       dispatch 1f8b5c89a7e95c80 -> vast1-b3d89b: 450 bps budget 2500 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:30:29 INFO    orch       STATUS jobs {'done': 24, 'running': 5, 'pending': 22} queued 22 | argon-ebf53a[mps] 250bps b600 s2 step 1550/3000 done=2 ~13.8min/model; vast3-c538f6[cuda] 450bps b2500 s0 step 0/3000 done=7 ~2.9min/model; vast2-960069[cuda] 400bps b1400 s2 step 200/3000 done=7 ~2.9min/model; vast1-b3d89b[cuda] 450bps b2500 s1 step 50/3000 done=7 ~2.9min/model; krypton-44c04e[cuda] 400bps b1400 s1 step 1000/3000 done=6 ~3.2min/model | searches 87@250:runn/1b 87@300:runn/1b 87@350:runn/1b 87@400:runn/1b 87@450:runn/1b 82@250:runn/0b 82@300:runn/1b 82@350:runn/1b 82@400:runn/0b 82@450:runn/0b
+2026-11-25 02:32:34 INFO    orch       result 1524f52903eb676f from krypton-44c04e: 400 bps budget 1400 seed 1 acc 0.8883 (train 198s on cuda)
+2026-11-25 02:32:34 INFO    orch       dispatch 4655677068fb66e8 -> krypton-44c04e: 450 bps budget 2500 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:32:51 INFO    orch       result 58020fd26deb4b7d from vast2-960069: 400 bps budget 1400 seed 2 acc 0.8915 (train 177s on cuda)
+2026-11-25 02:32:51 INFO    search.82@400   linear_neg_last5 budget     1400  widths [10, 8, 5]                 params    32073  FLOPs/base    1.2e+05  acc 0.8915 sem 0.0019 ci [0.8878, 0.8953] n=3  above  cov 0.998
+2026-11-25 02:32:51 INFO    search.82@400   queued budget 1077 seeds [0, 1, 2]
+2026-11-25 02:32:51 INFO    orch       dispatch 26d55e8c94706a42 -> vast2-960069: 300 bps budget 1308 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:33:13 INFO    orch       result a9499ceb7405cfcc from vast3-c538f6: 450 bps budget 2500 seed 0 acc 0.8896 (train 177s on cuda)
+2026-11-25 02:33:13 INFO    orch       dispatch e9665545c3b62df5 -> vast3-c538f6: 300 bps budget 1308 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:33:27 INFO    orch       result 1f8b5c89a7e95c80 from vast1-b3d89b: 450 bps budget 2500 seed 1 acc 0.8805 (train 177s on cuda)
+2026-11-25 02:33:27 INFO    orch       dispatch d22729314d159a5c -> vast1-b3d89b: 300 bps budget 1308 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:35:29 INFO    orch       STATUS jobs {'done': 28, 'running': 5, 'pending': 21} queued 21 | argon-ebf53a[mps] 250bps b600 s2 step 2750/3000 done=2 ~13.8min/model; vast3-c538f6[cuda] 300bps b1308 s1 step 1850/3000 done=8 ~2.9min/model; vast2-960069[cuda] 300bps b1308 s0 step 2250/3000 done=8 ~2.9min/model; vast1-b3d89b[cuda] 300bps b1308 s2 step 1550/3000 done=8 ~2.9min/model; krypton-44c04e[cuda] 450bps b2500 s2 step 2400/3000 done=7 ~3.2min/model | searches 87@250:runn/1b 87@300:runn/1b 87@350:runn/1b 87@400:runn/1b 87@450:runn/1b 82@250:runn/0b 82@300:runn/1b 82@350:runn/1b 82@400:runn/1b 82@450:runn/0b
+2026-11-25 02:35:51 INFO    orch       result 26d55e8c94706a42 from vast2-960069: 300 bps budget 1308 seed 0 acc 0.9209 (train 172s on cuda)
+2026-11-25 02:35:51 INFO    orch       dispatch 7385e5d4573f8ca1 -> vast2-960069: 350 bps budget 1923 seed 0 (attempt 1, 20 queued)
+2026-11-25 02:36:00 INFO    orch       result 4655677068fb66e8 from krypton-44c04e: 450 bps budget 2500 seed 2 acc 0.8769 (train 201s on cuda)
+2026-11-25 02:36:00 INFO    search.82@450   linear_neg_last5 budget     2500  widths [15, 11, 5]                params    33196  FLOPs/base   1.13e+05  acc 0.8823 sem 0.0038 ci [0.8749, 0.8897] n=3  above  cov 0.998
+2026-11-25 02:36:00 INFO    search.82@450   queued budget 1923 seeds [0, 1, 2]
+2026-11-25 02:36:00 INFO    orch       dispatch a84dbfc448856299 -> krypton-44c04e: 350 bps budget 1923 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:36:13 INFO    orch       result e9665545c3b62df5 from vast3-c538f6: 300 bps budget 1308 seed 1 acc 0.9325 (train 172s on cuda)
+2026-11-25 02:36:13 INFO    orch       dispatch 295221c7787f3d96 -> vast3-c538f6: 350 bps budget 1923 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:36:27 INFO    orch       result d22729314d159a5c from vast1-b3d89b: 300 bps budget 1308 seed 2 acc 0.9100 (train 172s on cuda)
+2026-11-25 02:36:27 INFO    search.87@300   linear_neg_last5 budget     1308  widths [10, 8, 5]                 params    32073  FLOPs/base   1.55e+05  acc 0.9211 sem 0.0065 ci [0.9084, 0.9339] n=3  above  cov 0.997
+2026-11-25 02:36:27 INFO    search.87@300   queued budget 1006 seeds [0, 1, 2]
+2026-11-25 02:36:27 INFO    orch       dispatch 0d2fa51bd0f20532 -> vast1-b3d89b: 400 bps budget 2692 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:36:28 INFO    orch       result fda078bf39e7c3b4 from argon-ebf53a: 250 bps budget 600 seed 2 acc 0.9275 (train 765s on mps)
+2026-11-25 02:36:28 INFO    search.82@250   linear_neg_last5 budget      600  widths [6, 5, 5]                  params    31345  FLOPs/base   1.86e+05  acc 0.9260 sem 0.0028 ci [0.9206, 0.9314] n=3  above  cov 0.998
+2026-11-25 02:36:28 INFO    search.82@250   queued budget 462 seeds [0, 1, 2]
+2026-11-25 02:36:28 INFO    orch       dispatch 6cea5a1d78230dc0 -> argon-ebf53a: 400 bps budget 2692 seed 1 (attempt 1, 25 queued)
+2026-11-25 02:38:53 INFO    orch       result 7385e5d4573f8ca1 from vast2-960069: 350 bps budget 1923 seed 0 acc 0.9074 (train 175s on cuda)
+2026-11-25 02:38:53 INFO    orch       dispatch 28d6cf006ee497b0 -> vast2-960069: 400 bps budget 2692 seed 2 (attempt 1, 24 queued)
+2026-11-25 02:39:16 INFO    orch       result 295221c7787f3d96 from vast3-c538f6: 350 bps budget 1923 seed 2 acc 0.9208 (train 175s on cuda)
+2026-11-25 02:39:16 INFO    orch       dispatch 0fe1ed58e036a8c9 -> vast3-c538f6: 250 bps budget 1154 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:39:20 INFO    orch       result a84dbfc448856299 from krypton-44c04e: 350 bps budget 1923 seed 1 acc 0.9104 (train 194s on cuda)
+2026-11-25 02:39:20 INFO    search.87@350   linear_neg_last5 budget     1923  widths [13, 9, 5]                 params    32556  FLOPs/base   1.34e+05  acc 0.9129 sem 0.0040 ci [0.9049, 0.9208] n=3  above  cov 0.997
+2026-11-25 02:39:20 INFO    search.87@350   queued budget 1479 seeds [0, 1, 2]
+2026-11-25 02:39:20 INFO    orch       dispatch 0d302413d849cf2f -> krypton-44c04e: 250 bps budget 1154 seed 1 (attempt 1, 25 queued)
+2026-11-25 02:39:30 INFO    orch       result 0d2fa51bd0f20532 from vast1-b3d89b: 400 bps budget 2692 seed 0 acc 0.9103 (train 175s on cuda)
+2026-11-25 02:39:30 INFO    orch       dispatch 0d0ab740166e963c -> vast1-b3d89b: 250 bps budget 1154 seed 2 (attempt 1, 24 queued)
+2026-11-25 02:40:29 INFO    orch       STATUS jobs {'done': 37, 'running': 5, 'pending': 24} queued 24 | argon-ebf53a[mps] 400bps b2692 s1 step 750/3000 done=3 ~13.4min/model; vast3-c538f6[cuda] 250bps b1154 s0 step 850/3000 done=10 ~2.9min/model; vast2-960069[cuda] 400bps b2692 s2 step 1250/3000 done=10 ~2.9min/model; vast1-b3d89b[cuda] 250bps b1154 s2 step 550/3000 done=10 ~2.9min/model; krypton-44c04e[cuda] 250bps b1154 s1 step 900/3000 done=9 ~3.2min/model | searches 87@250:runn/1b 87@300:runn/2b 87@350:runn/2b 87@400:runn/1b 87@450:runn/1b 82@250:runn/1b 82@300:runn/1b 82@350:runn/1b 82@400:runn/1b 82@450:runn/1b
+2026-11-25 02:41:52 INFO    orch       result 28d6cf006ee497b0 from vast2-960069: 400 bps budget 2692 seed 2 acc 0.9035 (train 171s on cuda)
+2026-11-25 02:41:52 INFO    orch       dispatch 61b59019a0301cd1 -> vast2-960069: 450 bps budget 4615 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:42:15 INFO    orch       result 0fe1ed58e036a8c9 from vast3-c538f6: 250 bps budget 1154 seed 0 acc 0.9354 (train 170s on cuda)
+2026-11-25 02:42:15 INFO    orch       dispatch 94c3be15ea9ed01d -> vast3-c538f6: 450 bps budget 4615 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:42:30 INFO    orch       result 0d0ab740166e963c from vast1-b3d89b: 250 bps budget 1154 seed 2 acc 0.9191 (train 171s on cuda)
+2026-11-25 02:42:30 INFO    orch       dispatch 81d0f31167eb06d0 -> vast1-b3d89b: 450 bps budget 4615 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:42:30 INFO    orch       result 0d302413d849cf2f from krypton-44c04e: 250 bps budget 1154 seed 1 acc 0.9197 (train 184s on cuda)
+2026-11-25 02:42:30 INFO    search.87@250   linear_neg_last5 budget     1154  widths [10, 7, 5]                 params    31917  FLOPs/base    1.9e+05  acc 0.9247 sem 0.0053 ci [0.9143, 0.9352] n=3  above  cov 0.997
+2026-11-25 02:42:30 INFO    orch       dispatch 8c7fc418e9ff366a -> krypton-44c04e: 300 bps budget 538 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:42:30 INFO    search.87@250   queued budget 888 seeds [0, 1, 2]
+2026-11-25 02:44:57 INFO    orch       result 61b59019a0301cd1 from vast2-960069: 450 bps budget 4615 seed 0 acc 0.9004 (train 178s on cuda)
+2026-11-25 02:44:57 INFO    orch       dispatch aa7a822bf61cbbc9 -> vast2-960069: 300 bps budget 538 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:45:20 INFO    orch       result 94c3be15ea9ed01d from vast3-c538f6: 450 bps budget 4615 seed 1 acc 0.8892 (train 178s on cuda)
+2026-11-25 02:45:20 INFO    orch       dispatch 5469d75d1fc8050a -> vast3-c538f6: 300 bps budget 538 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:45:29 INFO    orch       STATUS jobs {'done': 43, 'running': 5, 'pending': 21} queued 21 | argon-ebf53a[mps] 400bps b2692 s1 step 1800/3000 done=3 ~13.4min/model; vast3-c538f6[cuda] 300bps b538 s2 step 0/3000 done=12 ~2.9min/model; vast2-960069[cuda] 300bps b538 s1 step 150/3000 done=12 ~2.9min/model; vast1-b3d89b[cuda] 450bps b4615 s2 step 2550/3000 done=11 ~2.9min/model; krypton-44c04e[cuda] 300bps b538 s0 step 2650/3000 done=10 ~3.2min/model | searches 87@250:runn/2b 87@300:runn/2b 87@350:runn/2b 87@400:runn/1b 87@450:runn/1b 82@250:runn/1b 82@300:runn/1b 82@350:runn/1b 82@400:runn/1b 82@450:runn/1b
+2026-11-25 02:45:34 INFO    orch       result 81d0f31167eb06d0 from vast1-b3d89b: 450 bps budget 4615 seed 2 acc 0.8988 (train 177s on cuda)
+2026-11-25 02:45:34 INFO    search.87@450   linear_neg_last5 budget     4615  widths [21, 16, 5]                params    35367  FLOPs/base   1.22e+05  acc 0.8961 sem 0.0035 ci [0.8893, 0.9029] n=3  above  cov 0.998
+2026-11-25 02:45:34 INFO    search.87@450   queued budget 3550 seeds [0, 1, 2]
+2026-11-25 02:45:34 INFO    orch       dispatch b4b6e1c347bc9077 -> vast1-b3d89b: 350 bps budget 769 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:45:44 INFO    orch       result 8c7fc418e9ff366a from krypton-44c04e: 300 bps budget 538 seed 0 acc 0.9150 (train 188s on cuda)
+2026-11-25 02:45:44 INFO    orch       dispatch ddc6241bc9a0ec20 -> krypton-44c04e: 350 bps budget 769 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:47:57 INFO    orch       result aa7a822bf61cbbc9 from vast2-960069: 300 bps budget 538 seed 1 acc 0.9057 (train 172s on cuda)
+2026-11-25 02:47:57 INFO    orch       dispatch 66a156334c41025f -> vast2-960069: 350 bps budget 769 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:48:21 INFO    orch       result 5469d75d1fc8050a from vast3-c538f6: 300 bps budget 538 seed 2 acc 0.9160 (train 172s on cuda)
+2026-11-25 02:48:21 INFO    search.82@300   linear_neg_last5 budget      538  widths [6, 4, 5]                  params    31233  FLOPs/base    1.5e+05  acc 0.9122 sem 0.0033 ci [0.9058, 0.9186] n=3  above  cov 0.997
+2026-11-25 02:48:21 INFO    search.82@300   queued budget 414 seeds [0, 1, 2]
+2026-11-25 02:48:21 INFO    orch       dispatch d7ac6fa77d8f1dfb -> vast3-c538f6: 400 bps budget 1077 seed 0 (attempt 1, 23 queued)
+2026-11-25 02:48:34 INFO    orch       result b4b6e1c347bc9077 from vast1-b3d89b: 350 bps budget 769 seed 0 acc 0.9089 (train 173s on cuda)
+2026-11-25 02:48:34 INFO    orch       dispatch af6c0acd4a1d513c -> vast1-b3d89b: 400 bps budget 1077 seed 1 (attempt 1, 22 queued)
+2026-11-25 02:49:04 INFO    orch       result ddc6241bc9a0ec20 from krypton-44c04e: 350 bps budget 769 seed 1 acc 0.9032 (train 194s on cuda)
+2026-11-25 02:49:04 INFO    orch       dispatch 37395f67b2ac47b6 -> krypton-44c04e: 400 bps budget 1077 seed 2 (attempt 1, 21 queued)
+2026-11-25 02:49:59 WARNING orch       requeued 37395f67b2ac47b6 (cancelled by krypton-44c04e)

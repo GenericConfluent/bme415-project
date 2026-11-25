@@ -1,0 +1,7 @@
+2026-11-25 10:33:00 INFO    registered as krypton-a4ba72 (device cuda)
+2026-11-25 10:33:00 INFO    job d31aa13e1ecedc49: 300 bps, linear_neg_last3, budget 3500, seed 6
+2026-11-25 10:33:00 INFO    [300 bps] 31811 train chunks, 40 validation reads, 13.00 samples/base
+2026-11-25 10:33:33 INFO      step 500/3000 loss 1.362 (33s, ~164s left)
+2026-11-25 10:34:05 INFO      step 1000/3000 loss 1.145 (65s, ~130s left)
+2026-11-25 10:34:15 INFO    signal 15: stopping
+2026-11-25 10:34:15 INFO    handed job d31aa13e1ecedc49 back to the orchestrator

@@ -1,0 +1,15 @@
+[450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+[450 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget    27877  widths [37, 32, 27, 20, 9]        params    78938  FLOPs/base   2.81e+05  acc 0.9315 sem 0.0005 ci [0.9305, 0.9325] n=3  above  cov 0.997
+  linear_neg  budget    13938  widths [26, 23, 19, 14, 6]        params    49823  FLOPs/base   1.74e+05  acc 0.9089 sem 0.0015 ci [0.9060, 0.9117] n=3  below  cov 0.998
+  linear_neg  budget    19712  widths [31, 27, 23, 17, 7]        params    60730  FLOPs/base   2.15e+05  acc 0.9188 sem 0.0015 ci [0.9159, 0.9217] n=3  below  cov 0.998
+  linear_neg  budget    23442  widths [34, 30, 24, 18, 8]        params    69384  FLOPs/base   2.46e+05  acc 0.9249 sem 0.0016 ci [0.9218, 0.9280] n=3  below  cov 0.998
+  linear_neg  budget    25563  widths [35, 31, 26, 19, 8]        params    71517  FLOPs/base   2.54e+05  acc 0.9259 sem 0.0009 ci [0.9240, 0.9277] n=3  below  cov 0.997
+  linear_neg  budget    26695  widths [36, 32, 26, 20, 8]        params    72806  FLOPs/base   2.59e+05  acc 0.9282 sem 0.0009 ci [0.9265, 0.9299] n=9  below  cov 0.998
+  linear_neg  budget    27280  widths [37, 32, 26, 20, 8]        params    73168  FLOPs/base    2.6e+05  acc 0.9272 sem 0.0012 ci [0.9249, 0.9295] n=4  below  cov 0.998
+  linear_neg  budget    27577  widths [37, 32, 27, 20, 8]        params    73637  FLOPs/base   2.62e+05  acc 0.9276 sem 0.0011 ci [0.9256, 0.9297] n=9  below  cov 0.997
+  linear_neg: no distinct model left between budgets 27577 and 27877; tolerance 0.0001 not reached
+
+Compute to reach 0.9300 ± 0.0001 identity (3000 steps x 32 chunks, 3-12 seeds per budget, CI z=1.96)
+  bps  distribution conv params    params  FLOPs/base accuracy     sem   n  widths
+  450  linear_neg         27738     78938   2.812e+05   0.9315  0.0005   3  [37, 32, 27, 20, 9]  (outside tolerance)

@@ -1,0 +1,10 @@
+2026-11-25 11:03:41 [350 bps] searching 'linear_neg_last5' for accuracy >= 0.93 (platform dna-r10-prom, start 5000, tol 0.001, bracket True, interpolate True)
+2026-11-25 11:03:41   queued budget 5000 seeds [0, 1, 2]
+2026-11-25 11:56:10 [350 bps] searching 'linear_neg_last5' for accuracy >= 0.93 (platform dna-r10-prom, start 5000, tol 0.001, bracket True, interpolate True)
+2026-11-25 11:56:10   queued budget 5000 seeds [0, 1, 2]
+2026-11-25 12:09:26   linear_neg_last5 budget     5000  widths [15, 14, 11, 8, 5]         params    35756  FLOPs/base   1.89e+05  acc 0.8358 sem 0.0049 ci [0.8262, 0.8454] n=3  below  cov 0.996
+2026-11-25 12:09:26   queued budget 6500 seeds [0, 1, 2]
+2026-11-25 12:41:27   linear_neg_last5 budget     6500  widths [18, 15, 13, 10, 5]        params    37288  FLOPs/base   1.98e+05  acc 0.8260 sem 0.0056 ci [0.8151, 0.8369] n=3  below  cov 0.996
+2026-11-25 12:41:27   queued budget 8450 seeds [0, 1, 2]
+2026-11-25 13:19:19   linear_neg_last5 budget     8450  widths [20, 18, 15, 11, 5]        params    39339  FLOPs/base    2.1e+05  acc 0.8422 sem 0.0014 ci [0.8395, 0.8450] n=3  below  cov 0.996
+2026-11-25 13:19:19   queued budget 10985 seeds [0, 1, 2]

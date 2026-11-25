@@ -1,0 +1,5 @@
+2026-11-25 01:29:07 [350 bps] searching 'linear_neg_last5' for accuracy >= 0.87 (start 2500, tol 0.001, bracket True, interpolate True)
+2026-11-25 01:29:07   queued budget 2500 seeds [0, 1, 2]
+2026-11-25 01:35:49   linear_neg_last5 budget     2500  widths [10, 9, 8, 6, 5]           params    33188  FLOPs/base   1.36e+05  acc 0.8788 sem 0.0010 ci [0.8769, 0.8807] n=3  above  cov 0.997
+2026-11-25 01:35:49   queued budget 1923 seeds [0, 1, 2]
+2026-11-25 01:56:51   queued budget 1923 seeds [3, 4]

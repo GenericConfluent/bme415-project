@@ -1,0 +1,24 @@
+2026-11-25 11:03:41 [450 bps] searching 'linear_neg_last4' for accuracy >= 0.87 (platform dna-r9-prom, start 10000, tol 0.001, bracket True, interpolate True)
+2026-11-25 11:03:41   queued budget 10000 seeds [0, 1, 2]
+2026-11-25 11:56:10 [450 bps] searching 'linear_neg_last4' for accuracy >= 0.87 (platform dna-r9-prom, start 10000, tol 0.001, bracket True, interpolate True)
+2026-11-25 11:56:10   queued budget 10000 seeds [0, 1, 2]
+2026-11-25 12:02:30   queued budget 10000 seeds [3, 4]
+2026-11-25 12:29:29   queued budget 10000 seeds [5, 6]
+2026-11-25 12:59:31   queued budget 10000 seeds [7, 8]
+2026-11-25 13:26:18   linear_neg_last4 budget    10000  widths [22, 20, 16, 12, 4]        params    35752  FLOPs/base   1.23e+05  acc 0.8615 sem 0.0040 ci [0.8537, 0.8693] n=8  below  cov 0.997
+2026-11-25 13:26:18   queued budget 13000 seeds [0, 1, 2]
+2026-11-25 13:28:20 [450 bps] searching 'linear_neg_last4' for accuracy >= 0.87 (platform dna-r9-prom, start 10000, tol 0.001, bracket True, interpolate True)
+2026-11-25 13:28:20   linear_neg_last4 budget    10000  widths [22, 20, 16, 12, 4]        params    35752  FLOPs/base   1.23e+05  acc 0.8615 sem 0.0040 ci [0.8537, 0.8693] n=8  below  cov 0.997
+2026-11-25 13:28:20   queued budget 13000 seeds [0, 1, 2]
+2026-11-25 13:49:54   linear_neg_last4 budget    13000  widths [26, 22, 18, 14, 4]        params    38546  FLOPs/base   1.34e+05  acc 0.8855 sem 0.0059 ci [0.8740, 0.8970] n=3  above  cov 0.998
+2026-11-25 13:49:54   queued budget 11402 seeds [0, 1, 2]
+2026-11-25 14:19:19   queued budget 11402 seeds [3, 4]
+2026-11-25 14:36:06   queued budget 11402 seeds [5, 6]
+2026-11-25 14:57:40   queued budget 11402 seeds [7, 8]
+2026-11-25 15:10:18   queued budget 11402 seeds [9, 10]
+2026-11-25 15:29:50   queued budget 11402 seeds [11]
+2026-11-25 15:41:04   linear_neg_last4 budget    11402  widths [24, 21, 17, 13, 4]        params    37109  FLOPs/base   1.28e+05  acc 0.8718 sem 0.0035 ci [0.8650, 0.8787] n=12 unresolved  cov 0.997
+2026-11-25 15:41:04   queued budget 10678 seeds [0, 1, 2]
+2026-11-25 15:52:25   queued budget 10678 seeds [3, 4]
+2026-11-25 16:04:33   queued budget 10678 seeds [5, 6]
+2026-11-25 16:16:42   queued budget 10678 seeds [7, 8]

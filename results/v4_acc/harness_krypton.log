@@ -1,0 +1,245 @@
+2026-11-25 01:29:17 INFO    registered as krypton-efb432 (device cuda)
+2026-11-25 01:29:17 INFO    job 53d7ad4e491e3973: 250 bps, linear_neg_last5, budget 1600, seed 1
+2026-11-25 01:29:18 INFO    [250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+2026-11-25 01:29:49 INFO      step 500/3000 loss 1.367 (32s, ~158s left)
+2026-11-25 01:30:20 INFO      step 1000/3000 loss 1.161 (62s, ~125s left)
+2026-11-25 01:30:51 INFO      step 1500/3000 loss 0.458 (93s, ~93s left)
+2026-11-25 01:31:21 INFO      step 2000/3000 loss 0.329 (124s, ~62s left)
+2026-11-25 01:31:52 INFO      step 2500/3000 loss 0.292 (154s, ~31s left)
+2026-11-25 01:32:23 INFO      step 3000/3000 loss 0.290 (185s, ~0s left)
+2026-11-25 01:32:29 INFO    job 53d7ad4e491e3973 done: acc 0.9020, train 185s, total 192s
+2026-11-25 01:32:29 INFO    job 5d93d60207781647: 350 bps, linear_neg_last5, budget 2500, seed 2
+2026-11-25 01:32:29 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 01:33:02 INFO      step 500/3000 loss 1.356 (33s, ~163s left)
+2026-11-25 01:33:34 INFO      step 1000/3000 loss 0.879 (65s, ~130s left)
+2026-11-25 01:34:07 INFO      step 1500/3000 loss 0.449 (98s, ~98s left)
+2026-11-25 01:34:39 INFO      step 2000/3000 loss 0.347 (130s, ~65s left)
+2026-11-25 01:35:12 INFO      step 2500/3000 loss 0.319 (163s, ~33s left)
+2026-11-25 01:35:44 INFO      step 3000/3000 loss 0.313 (195s, ~0s left)
+2026-11-25 01:35:49 INFO    job 5d93d60207781647 done: acc 0.8807, train 195s, total 200s
+2026-11-25 01:35:49 INFO    job c2d37760101be736: 450 bps, linear_neg_last5, budget 6000, seed 0
+2026-11-25 01:35:49 INFO    dropping cached data for 250 bps
+2026-11-25 01:35:50 INFO    [450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+2026-11-25 01:36:24 INFO      step 500/3000 loss 1.220 (34s, ~170s left)
+2026-11-25 01:36:58 INFO      step 1000/3000 loss 0.526 (68s, ~136s left)
+2026-11-25 01:37:32 INFO      step 1500/3000 loss 0.383 (102s, ~102s left)
+2026-11-25 01:38:06 INFO      step 2000/3000 loss 0.336 (136s, ~68s left)
+2026-11-25 01:38:40 INFO      step 2500/3000 loss 0.316 (170s, ~34s left)
+2026-11-25 01:39:14 INFO      step 3000/3000 loss 0.314 (204s, ~0s left)
+2026-11-25 01:39:19 INFO    job c2d37760101be736 done: acc 0.8676, train 204s, total 209s
+2026-11-25 01:39:19 INFO    job 1471bd85f0777375: 250 bps, linear_neg_last5, budget 800, seed 1
+2026-11-25 01:39:19 INFO    dropping cached data for 350 bps
+2026-11-25 01:39:19 INFO    [250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+2026-11-25 01:39:50 INFO      step 500/3000 loss 1.370 (31s, ~153s left)
+2026-11-25 01:40:21 INFO      step 1000/3000 loss 1.366 (61s, ~123s left)
+2026-11-25 01:40:51 INFO      step 1500/3000 loss 1.230 (92s, ~92s left)
+2026-11-25 01:41:22 INFO      step 2000/3000 loss 0.838 (123s, ~61s left)
+2026-11-25 01:41:53 INFO      step 2500/3000 loss 0.677 (153s, ~31s left)
+2026-11-25 01:42:23 INFO      step 3000/3000 loss 0.659 (184s, ~0s left)
+2026-11-25 01:42:29 INFO    job 1471bd85f0777375 done: acc 0.7215, train 184s, total 190s
+2026-11-25 01:42:29 INFO    job 36f9e8bfcd786b00: 350 bps, linear_neg_last5, budget 1200, seed 0
+2026-11-25 01:42:29 INFO    dropping cached data for 450 bps
+2026-11-25 01:42:29 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 01:43:02 INFO      step 500/3000 loss 1.357 (32s, ~162s left)
+2026-11-25 01:43:34 INFO      step 1000/3000 loss 0.757 (65s, ~130s left)
+2026-11-25 01:44:07 INFO      step 1500/3000 loss 0.438 (97s, ~97s left)
+2026-11-25 01:44:39 INFO      step 2000/3000 loss 0.346 (130s, ~65s left)
+2026-11-25 01:45:12 INFO      step 2500/3000 loss 0.318 (162s, ~32s left)
+2026-11-25 01:45:44 INFO      step 3000/3000 loss 0.312 (195s, ~0s left)
+2026-11-25 01:45:49 INFO    job 36f9e8bfcd786b00 done: acc 0.8800, train 195s, total 200s
+2026-11-25 01:45:49 INFO    job bcf4675a3d699ad2: 400 bps, linear_neg_last5, budget 1800, seed 1
+2026-11-25 01:45:49 INFO    dropping cached data for 250 bps
+2026-11-25 01:45:50 INFO    [400 bps] 24374 train chunks, 40 validation reads, 10.02 samples/base
+2026-11-25 01:46:23 INFO      step 500/3000 loss 1.142 (33s, ~165s left)
+2026-11-25 01:46:56 INFO      step 1000/3000 loss 0.549 (66s, ~132s left)
+2026-11-25 01:47:29 INFO      step 1500/3000 loss 0.399 (99s, ~99s left)
+2026-11-25 01:48:02 INFO      step 2000/3000 loss 0.346 (132s, ~66s left)
+2026-11-25 01:48:35 INFO      step 2500/3000 loss 0.331 (165s, ~33s left)
+2026-11-25 01:49:08 INFO      step 3000/3000 loss 0.329 (198s, ~0s left)
+2026-11-25 01:49:13 INFO    job bcf4675a3d699ad2 done: acc 0.8706, train 198s, total 204s
+2026-11-25 01:49:13 INFO    job 4ca5639b95f23adf: 450 bps, linear_neg_last5, budget 3000, seed 2
+2026-11-25 01:49:13 INFO    dropping cached data for 350 bps
+2026-11-25 01:49:14 INFO    [450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+2026-11-25 01:49:47 INFO      step 500/3000 loss 1.239 (34s, ~169s left)
+2026-11-25 01:50:21 INFO      step 1000/3000 loss 0.631 (67s, ~135s left)
+2026-11-25 01:50:55 INFO      step 1500/3000 loss 0.449 (101s, ~101s left)
+2026-11-25 01:51:28 INFO      step 2000/3000 loss 0.381 (135s, ~67s left)
+2026-11-25 01:52:02 INFO      step 2500/3000 loss 0.359 (169s, ~34s left)
+2026-11-25 01:52:36 INFO      step 3000/3000 loss 0.355 (202s, ~0s left)
+2026-11-25 01:52:41 INFO    job 4ca5639b95f23adf done: acc 0.8540, train 202s, total 208s
+2026-11-25 01:52:41 INFO    job 1903f187fc1e1bf7: 350 bps, linear_neg_last5, budget 1923, seed 0
+2026-11-25 01:52:41 INFO    dropping cached data for 400 bps
+2026-11-25 01:52:41 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 01:53:14 INFO      step 500/3000 loss 1.311 (32s, ~162s left)
+2026-11-25 01:53:46 INFO      step 1000/3000 loss 0.597 (65s, ~130s left)
+2026-11-25 01:54:19 INFO      step 1500/3000 loss 0.401 (97s, ~97s left)
+2026-11-25 01:54:51 INFO      step 2000/3000 loss 0.346 (130s, ~65s left)
+2026-11-25 01:55:24 INFO      step 2500/3000 loss 0.327 (162s, ~32s left)
+2026-11-25 01:55:56 INFO      step 3000/3000 loss 0.322 (195s, ~0s left)
+2026-11-25 01:56:01 INFO    job 1903f187fc1e1bf7 done: acc 0.8737, train 195s, total 200s
+2026-11-25 01:56:01 INFO    job 5424bdfa0b9f19ad: 400 bps, linear_neg_last5, budget 2692, seed 2
+2026-11-25 01:56:01 INFO    dropping cached data for 450 bps
+2026-11-25 01:56:01 INFO    [400 bps] 24374 train chunks, 40 validation reads, 10.02 samples/base
+2026-11-25 01:56:34 INFO      step 500/3000 loss 1.337 (33s, ~166s left)
+2026-11-25 01:57:08 INFO      step 1000/3000 loss 0.582 (66s, ~133s left)
+2026-11-25 01:57:41 INFO      step 1500/3000 loss 0.352 (99s, ~99s left)
+2026-11-25 01:58:14 INFO      step 2000/3000 loss 0.294 (133s, ~66s left)
+2026-11-25 01:58:47 INFO      step 2500/3000 loss 0.275 (166s, ~33s left)
+2026-11-25 01:59:20 INFO      step 3000/3000 loss 0.271 (199s, ~0s left)
+2026-11-25 01:59:25 INFO    job 5424bdfa0b9f19ad done: acc 0.8903, train 199s, total 204s
+2026-11-25 01:59:25 INFO    job 92dca530c325bc0c: 250 bps, linear_neg_last5, budget 1600, seed 4
+2026-11-25 01:59:25 INFO    dropping cached data for 350 bps
+2026-11-25 01:59:26 INFO    [250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+2026-11-25 01:59:57 INFO      step 500/3000 loss 1.367 (31s, ~154s left)
+2026-11-25 02:00:27 INFO      step 1000/3000 loss 1.079 (61s, ~123s left)
+2026-11-25 02:00:58 INFO      step 1500/3000 loss 0.466 (92s, ~92s left)
+2026-11-25 02:01:29 INFO      step 2000/3000 loss 0.331 (123s, ~61s left)
+2026-11-25 02:01:59 INFO      step 2500/3000 loss 0.299 (154s, ~31s left)
+2026-11-25 02:02:30 INFO      step 3000/3000 loss 0.290 (184s, ~0s left)
+2026-11-25 02:02:36 INFO    job 92dca530c325bc0c done: acc 0.9007, train 184s, total 191s
+2026-11-25 02:02:36 INFO    job 22981b93ac726075: 350 bps, linear_neg_last5, budget 923, seed 1
+2026-11-25 02:02:36 INFO    dropping cached data for 400 bps
+2026-11-25 02:02:37 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 02:03:09 INFO      step 500/3000 loss 1.358 (32s, ~162s left)
+2026-11-25 02:03:41 INFO      step 1000/3000 loss 1.122 (65s, ~130s left)
+2026-11-25 02:04:14 INFO      step 1500/3000 loss 0.716 (97s, ~97s left)
+2026-11-25 02:04:46 INFO      step 2000/3000 loss 0.574 (130s, ~65s left)
+2026-11-25 02:05:19 INFO      step 2500/3000 loss 0.527 (162s, ~32s left)
+2026-11-25 02:05:51 INFO      step 3000/3000 loss 0.522 (195s, ~0s left)
+2026-11-25 02:05:56 INFO    job 22981b93ac726075 done: acc 0.7850, train 195s, total 200s
+2026-11-25 02:05:56 INFO    job 4c31b098349c5846: 450 bps, linear_neg_last5, budget 2308, seed 0
+2026-11-25 02:05:56 INFO    dropping cached data for 250 bps
+2026-11-25 02:05:56 INFO    [450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+2026-11-25 02:06:30 INFO      step 500/3000 loss 1.283 (34s, ~168s left)
+2026-11-25 02:07:04 INFO      step 1000/3000 loss 0.612 (67s, ~135s left)
+2026-11-25 02:07:37 INFO      step 1500/3000 loss 0.449 (101s, ~101s left)
+2026-11-25 02:08:11 INFO      step 2000/3000 loss 0.392 (135s, ~67s left)
+2026-11-25 02:08:45 INFO      step 2500/3000 loss 0.372 (168s, ~34s left)
+2026-11-25 02:09:18 INFO      step 3000/3000 loss 0.369 (202s, ~0s left)
+2026-11-25 02:09:23 INFO    job 4c31b098349c5846 done: acc 0.8417, train 202s, total 207s
+2026-11-25 02:09:23 INFO    job 3ad2760c51c0f17d: 300 bps, linear_neg_last5, budget 692, seed 1
+2026-11-25 02:09:23 INFO    dropping cached data for 350 bps
+2026-11-25 02:09:24 INFO    [300 bps] 31811 train chunks, 40 validation reads, 13.00 samples/base
+2026-11-25 02:09:55 INFO      step 500/3000 loss 1.360 (32s, ~158s left)
+2026-11-25 02:10:27 INFO      step 1000/3000 loss 0.808 (63s, ~126s left)
+2026-11-25 02:10:48 WARNING orchestrator does not know this worker; re-registering
+2026-11-25 02:10:48 INFO    registered as krypton-44c04e (device cuda)
+2026-11-25 02:10:59 INFO      step 1500/3000 loss 0.510 (95s, ~95s left)
+2026-11-25 02:11:30 INFO      step 2000/3000 loss 0.417 (126s, ~63s left)
+2026-11-25 02:12:02 INFO      step 2500/3000 loss 0.388 (158s, ~32s left)
+2026-11-25 02:12:33 INFO      step 3000/3000 loss 0.380 (190s, ~0s left)
+2026-11-25 02:12:39 INFO    job 3ad2760c51c0f17d done: acc 0.8644, train 190s, total 196s
+2026-11-25 02:12:39 INFO    job 1c19220e7862e0ed: 300 bps, linear_neg_last5, budget 1700, seed 1
+2026-11-25 02:13:10 INFO      step 500/3000 loss 1.320 (32s, ~158s left)
+2026-11-25 02:13:42 INFO      step 1000/3000 loss 0.505 (63s, ~126s left)
+2026-11-25 02:14:13 INFO      step 1500/3000 loss 0.296 (95s, ~95s left)
+2026-11-25 02:14:45 INFO      step 2000/3000 loss 0.235 (126s, ~63s left)
+2026-11-25 02:15:16 INFO      step 2500/3000 loss 0.221 (157s, ~31s left)
+2026-11-25 02:15:48 INFO      step 3000/3000 loss 0.215 (189s, ~0s left)
+2026-11-25 02:15:54 INFO    job 1c19220e7862e0ed done: acc 0.9309, train 189s, total 195s
+2026-11-25 02:15:54 INFO    job 7c439d8bbe86b3cd: 350 bps, linear_neg_last5, budget 2500, seed 2
+2026-11-25 02:15:54 INFO    dropping cached data for 450 bps
+2026-11-25 02:15:54 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 02:16:26 INFO      step 500/3000 loss 1.004 (32s, ~162s left)
+2026-11-25 02:16:59 INFO      step 1000/3000 loss 0.414 (65s, ~130s left)
+2026-11-25 02:17:31 INFO      step 1500/3000 loss 0.297 (97s, ~97s left)
+2026-11-25 02:18:04 INFO      step 2000/3000 loss 0.258 (130s, ~65s left)
+2026-11-25 02:18:36 INFO      step 2500/3000 loss 0.247 (162s, ~32s left)
+2026-11-25 02:19:08 INFO      step 3000/3000 loss 0.244 (194s, ~0s left)
+2026-11-25 02:19:13 INFO    job 7c439d8bbe86b3cd done: acc 0.9138, train 194s, total 200s
+2026-11-25 02:19:13 INFO    job d7a68b932eeb3156: 450 bps, linear_neg_last5, budget 6000, seed 0
+2026-11-25 02:19:13 INFO    dropping cached data for 300 bps
+2026-11-25 02:19:14 INFO    [450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+2026-11-25 02:19:47 INFO      step 500/3000 loss 0.923 (34s, ~169s left)
+2026-11-25 02:20:21 INFO      step 1000/3000 loss 0.445 (67s, ~135s left)
+2026-11-25 02:20:55 INFO      step 1500/3000 loss 0.317 (101s, ~101s left)
+2026-11-25 02:21:29 INFO      step 2000/3000 loss 0.276 (135s, ~67s left)
+2026-11-25 02:22:02 INFO      step 2500/3000 loss 0.262 (169s, ~34s left)
+2026-11-25 02:22:36 INFO      step 3000/3000 loss 0.260 (202s, ~0s left)
+2026-11-25 02:22:41 INFO    job d7a68b932eeb3156 done: acc 0.8952, train 202s, total 208s
+2026-11-25 02:22:41 INFO    job 4ce0e053520ce893: 250 bps, linear_neg_last5, budget 600, seed 1
+2026-11-25 02:22:41 INFO    dropping cached data for 350 bps
+2026-11-25 02:22:42 INFO    [250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+2026-11-25 02:23:12 INFO      step 500/3000 loss 1.366 (31s, ~153s left)
+2026-11-25 02:23:43 INFO      step 1000/3000 loss 0.897 (61s, ~122s left)
+2026-11-25 02:24:13 INFO      step 1500/3000 loss 0.357 (92s, ~92s left)
+2026-11-25 02:24:44 INFO      step 2000/3000 loss 0.276 (122s, ~61s left)
+2026-11-25 02:25:14 INFO      step 2500/3000 loss 0.251 (153s, ~31s left)
+2026-11-25 02:25:45 INFO      step 3000/3000 loss 0.246 (183s, ~0s left)
+2026-11-25 02:25:51 INFO    job 4ce0e053520ce893 done: acc 0.9298, train 183s, total 190s
+2026-11-25 02:25:51 INFO    job ebee7052b6005613: 350 bps, linear_neg_last5, budget 1000, seed 0
+2026-11-25 02:25:51 INFO    dropping cached data for 450 bps
+2026-11-25 02:25:51 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 02:26:24 INFO      step 500/3000 loss 1.296 (32s, ~162s left)
+2026-11-25 02:26:56 INFO      step 1000/3000 loss 0.543 (65s, ~129s left)
+2026-11-25 02:27:28 INFO      step 1500/3000 loss 0.365 (97s, ~97s left)
+2026-11-25 02:28:01 INFO      step 2000/3000 loss 0.316 (129s, ~65s left)
+2026-11-25 02:28:33 INFO      step 2500/3000 loss 0.300 (162s, ~32s left)
+2026-11-25 02:29:05 INFO      step 3000/3000 loss 0.296 (194s, ~0s left)
+2026-11-25 02:29:10 INFO    job ebee7052b6005613 done: acc 0.8940, train 194s, total 199s
+2026-11-25 02:29:10 INFO    job 1524f52903eb676f: 400 bps, linear_neg_last5, budget 1400, seed 1
+2026-11-25 02:29:10 INFO    dropping cached data for 250 bps
+2026-11-25 02:29:11 INFO    [400 bps] 24374 train chunks, 40 validation reads, 10.02 samples/base
+2026-11-25 02:29:44 INFO      step 500/3000 loss 1.018 (33s, ~165s left)
+2026-11-25 02:30:16 INFO      step 1000/3000 loss 0.478 (66s, ~132s left)
+2026-11-25 02:30:49 INFO      step 1500/3000 loss 0.350 (99s, ~99s left)
+2026-11-25 02:31:22 INFO      step 2000/3000 loss 0.306 (132s, ~66s left)
+2026-11-25 02:31:55 INFO      step 2500/3000 loss 0.291 (165s, ~33s left)
+2026-11-25 02:32:28 INFO      step 3000/3000 loss 0.289 (198s, ~0s left)
+2026-11-25 02:32:34 INFO    job 1524f52903eb676f done: acc 0.8883, train 198s, total 203s
+2026-11-25 02:32:34 INFO    job 4655677068fb66e8: 450 bps, linear_neg_last5, budget 2500, seed 2
+2026-11-25 02:32:34 INFO    dropping cached data for 350 bps
+2026-11-25 02:32:34 INFO    [450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+2026-11-25 02:33:07 INFO      step 500/3000 loss 0.901 (34s, ~168s left)
+2026-11-25 02:33:41 INFO      step 1000/3000 loss 0.466 (67s, ~134s left)
+2026-11-25 02:34:15 INFO      step 1500/3000 loss 0.362 (101s, ~101s left)
+2026-11-25 02:34:48 INFO      step 2000/3000 loss 0.325 (134s, ~67s left)
+2026-11-25 02:35:22 INFO      step 2500/3000 loss 0.310 (168s, ~34s left)
+2026-11-25 02:35:55 INFO      step 3000/3000 loss 0.308 (201s, ~0s left)
+2026-11-25 02:36:00 INFO    job 4655677068fb66e8 done: acc 0.8769, train 201s, total 207s
+2026-11-25 02:36:00 INFO    job a84dbfc448856299: 350 bps, linear_neg_last5, budget 1923, seed 1
+2026-11-25 02:36:00 INFO    dropping cached data for 400 bps
+2026-11-25 02:36:01 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 02:36:33 INFO      step 500/3000 loss 1.268 (32s, ~162s left)
+2026-11-25 02:37:05 INFO      step 1000/3000 loss 0.485 (65s, ~130s left)
+2026-11-25 02:37:38 INFO      step 1500/3000 loss 0.321 (97s, ~97s left)
+2026-11-25 02:38:10 INFO      step 2000/3000 loss 0.270 (129s, ~65s left)
+2026-11-25 02:38:42 INFO      step 2500/3000 loss 0.252 (162s, ~32s left)
+2026-11-25 02:39:15 INFO      step 3000/3000 loss 0.252 (194s, ~0s left)
+2026-11-25 02:39:20 INFO    job a84dbfc448856299 done: acc 0.9104, train 194s, total 200s
+2026-11-25 02:39:20 INFO    job 0d302413d849cf2f: 250 bps, linear_neg_last5, budget 1154, seed 1
+2026-11-25 02:39:20 INFO    dropping cached data for 450 bps
+2026-11-25 02:39:20 INFO    [250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+2026-11-25 02:39:51 INFO      step 500/3000 loss 1.368 (31s, ~153s left)
+2026-11-25 02:40:22 INFO      step 1000/3000 loss 1.299 (61s, ~122s left)
+2026-11-25 02:40:52 INFO      step 1500/3000 loss 0.449 (92s, ~92s left)
+2026-11-25 02:41:23 INFO      step 2000/3000 loss 0.310 (122s, ~61s left)
+2026-11-25 02:41:53 INFO      step 2500/3000 loss 0.279 (153s, ~31s left)
+2026-11-25 02:42:24 INFO      step 3000/3000 loss 0.278 (184s, ~0s left)
+2026-11-25 02:42:30 INFO    job 0d302413d849cf2f done: acc 0.9197, train 184s, total 190s
+2026-11-25 02:42:30 INFO    job 8c7fc418e9ff366a: 300 bps, linear_neg_last5, budget 538, seed 0
+2026-11-25 02:42:30 INFO    dropping cached data for 350 bps
+2026-11-25 02:42:30 INFO    [300 bps] 31811 train chunks, 40 validation reads, 13.00 samples/base
+2026-11-25 02:43:02 INFO      step 500/3000 loss 1.339 (31s, ~157s left)
+2026-11-25 02:43:33 INFO      step 1000/3000 loss 0.595 (63s, ~125s left)
+2026-11-25 02:44:05 INFO      step 1500/3000 loss 0.345 (94s, ~94s left)
+2026-11-25 02:44:36 INFO      step 2000/3000 loss 0.287 (126s, ~63s left)
+2026-11-25 02:45:07 INFO      step 2500/3000 loss 0.268 (157s, ~31s left)
+2026-11-25 02:45:39 INFO      step 3000/3000 loss 0.265 (188s, ~0s left)
+2026-11-25 02:45:44 INFO    job 8c7fc418e9ff366a done: acc 0.9150, train 188s, total 194s
+2026-11-25 02:45:44 INFO    job ddc6241bc9a0ec20: 350 bps, linear_neg_last5, budget 769, seed 1
+2026-11-25 02:45:44 INFO    dropping cached data for 250 bps
+2026-11-25 02:45:45 INFO    [350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+2026-11-25 02:46:17 INFO      step 500/3000 loss 1.328 (32s, ~162s left)
+2026-11-25 02:46:49 INFO      step 1000/3000 loss 0.510 (65s, ~129s left)
+2026-11-25 02:47:22 INFO      step 1500/3000 loss 0.332 (97s, ~97s left)
+2026-11-25 02:47:54 INFO      step 2000/3000 loss 0.278 (129s, ~65s left)
+2026-11-25 02:48:26 INFO      step 2500/3000 loss 0.262 (162s, ~32s left)
+2026-11-25 02:48:59 INFO      step 3000/3000 loss 0.262 (194s, ~0s left)
+2026-11-25 02:49:04 INFO    job ddc6241bc9a0ec20 done: acc 0.9032, train 194s, total 199s
+2026-11-25 02:49:04 INFO    job 37395f67b2ac47b6: 400 bps, linear_neg_last5, budget 1077, seed 2
+2026-11-25 02:49:04 INFO    dropping cached data for 300 bps
+2026-11-25 02:49:04 INFO    [400 bps] 24374 train chunks, 40 validation reads, 10.02 samples/base
+2026-11-25 02:49:37 INFO      step 500/3000 loss 1.147 (33s, ~165s left)
+2026-11-25 02:49:59 INFO    signal 15: stopping
+2026-11-25 02:49:59 INFO    handed job 37395f67b2ac47b6 back to the orchestrator

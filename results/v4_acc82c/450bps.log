@@ -1,0 +1,38 @@
+2026-11-25 10:34:24 [450 bps] searching 'linear_neg_last3' for accuracy >= 0.82 (start 10000, tol 0.001, bracket True, interpolate True)
+2026-11-25 10:34:24   linear_neg_last3 budget    10000  widths [22, 20, 16, 12, 3]        params    30523  FLOPs/base   1.04e+05  acc 0.8150 sem 0.0062 ci [0.8029, 0.8272] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    13000  widths [26, 22, 19, 14, 3]        params    33624  FLOPs/base   1.16e+05  acc 0.8156 sem 0.0063 ci [0.8033, 0.8280] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    16900  widths [29, 26, 21, 16, 3]        params    37500  FLOPs/base    1.3e+05  acc 0.7773 sem 0.0090 ci [0.7596, 0.7949] n=3  below  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    21970  widths [34, 29, 24, 18, 3]        params    42378  FLOPs/base   1.49e+05  acc 0.8402 sem 0.0091 ci [0.8223, 0.8581] n=4  above  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    19269  widths [31, 27, 23, 17, 3]        params    39634  FLOPs/base   1.38e+05  acc 0.8013 sem 0.0144 ci [0.7731, 0.8296] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    20575  widths [32, 28, 24, 17, 3]        params    40907  FLOPs/base   1.43e+05  acc 0.7802 sem 0.0196 ci [0.7419, 0.8186] n=5  below  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    21261  widths [33, 28, 24, 18, 3]        params    41469  FLOPs/base   1.45e+05  acc 0.8301 sem 0.0048 ci [0.8207, 0.8395] n=5  above  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    20575  widths [32, 28, 24, 17, 3]        params    40907  FLOPs/base   1.43e+05  acc 0.8028 sem 0.0097 ci [0.7839, 0.8217] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    21261  widths [33, 28, 24, 18, 3]        params    41469  FLOPs/base   1.45e+05  acc 0.8195 sem 0.0049 ci [0.8098, 0.8292] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3: upper end 21261 fails at 12 seeds; moving the bracket up
+2026-11-25 10:34:24   linear_neg_last3 budget    24241  widths [35, 31, 25, 19, 3]        params    44606  FLOPs/base   1.57e+05  acc 0.8308 sem 0.0053 ci [0.8204, 0.8411] n=11 above  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget    22702  widths [34, 30, 24, 18, 3]        params    42969  FLOPs/base   1.51e+05  acc 0.8170 sem 0.0142 ci [0.7892, 0.8448] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   queued budget 23459 seeds [3]
+2026-11-25 10:40:04   queued budget 23459 seeds [5, 6]
+2026-11-25 10:43:35   queued budget 23459 seeds [7, 8]
+2026-11-25 10:47:13   queued budget 23459 seeds [9, 10]
+2026-11-25 10:47:13 [450 bps] search failed
+Traceback (most recent call last):
+  File "/home/generic/git/generic/school/bme415-project/scripts/orchestrator.py", line 268, in run_search
+    row = self.results[key]
+               ~~~~~~~^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 387, in search
+    return straddle_and_interpolate(dist, lo, hi, hi_row, run, widths, trainer, args, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 431, in straddle_and_interpolate
+    if run(mid)["accuracy"] >= args.target:
+       ^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 326, in run
+    return measure(dist, budget, trainer, args, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/src/basecaller/sweep.py", line 272, in measure
+    fetched.update(zip(want, trainer(budget, want)))
+                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/generic/git/generic/school/bme415-project/scripts/orchestrator.py", line 227, in train
+    return Job(key=trial_key(bps, dist, budget, seed, sargs), bps=bps, dist=dist,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: job b8a4691bf320c05c failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 7.66 GiB of which 144.50 MiB is free. Process 3569 has 17.03 MiB memory in use. Process 3572 has 33.53 MiB memory in use. Process 4093 has 65.16 MiB memory in use. Including non-PyTorch memory, this process has 3.16 GiB memory in use. Process 115843 has 3.62 GiB memory in use. Process 115844 has 132.00 MiB memory in use. Of the allocated memory 2.58 GiB is allocated by PyTorch, and 416.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

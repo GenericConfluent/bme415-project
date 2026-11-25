@@ -1,0 +1,34 @@
+2026-11-25 11:03:41 [300 bps] searching 'exp_neg_last5' for accuracy >= 0.93 (platform dna-r9-prom, start 3500, tol 0.001, bracket True, interpolate True)
+2026-11-25 11:03:41   queued budget 3500 seeds [0, 1, 2]
+2026-11-25 11:12:57   exp_neg_last5 budget     3500  widths [16, 11, 8, 5, 5]          params    34222  FLOPs/base   1.68e+05  acc 0.9179 sem 0.0058 ci [0.9066, 0.9293] n=3  below  cov 0.997
+2026-11-25 11:12:57   queued budget 4550 seeds [0, 1, 2]
+2026-11-25 11:21:59   queued budget 4550 seeds [3, 4]
+2026-11-25 11:29:33   queued budget 4550 seeds [5, 6]
+2026-11-25 11:35:30   queued budget 4550 seeds [7, 8]
+2026-11-25 11:41:29   queued budget 4550 seeds [9, 10]
+2026-11-25 11:47:27   queued budget 4550 seeds [11]
+2026-11-25 11:52:37   exp_neg_last5 budget     4550  widths [18, 13, 9, 6, 5]          params    35316  FLOPs/base   1.74e+05  acc 0.9247 sem 0.0031 ci [0.9186, 0.9309] n=12 unresolved  cov 0.997
+2026-11-25 11:52:37   queued budget 5915 seeds [0, 1, 2]
+2026-11-25 11:56:10 [300 bps] searching 'exp_neg_last5' for accuracy >= 0.93 (platform dna-r9-prom, start 3500, tol 0.001, bracket True, interpolate True)
+2026-11-25 11:56:10   exp_neg_last5 budget     3500  widths [16, 11, 8, 5, 5]          params    34222  FLOPs/base   1.68e+05  acc 0.9179 sem 0.0058 ci [0.9066, 0.9293] n=3  below  cov 0.997
+2026-11-25 11:56:10   exp_neg_last5 budget     4550  widths [18, 13, 9, 6, 5]          params    35316  FLOPs/base   1.74e+05  acc 0.9247 sem 0.0031 ci [0.9186, 0.9309] n=12 unresolved  cov 0.997
+2026-11-25 11:56:10   queued budget 5915 seeds [1, 2]
+2026-11-25 12:22:48   queued budget 5915 seeds [3, 4]
+2026-11-25 12:50:34   queued budget 5915 seeds [5, 6]
+2026-11-25 13:17:35   queued budget 5915 seeds [7, 8]
+2026-11-25 13:28:20 [300 bps] searching 'exp_neg_last5' for accuracy >= 0.93 (platform dna-r9-prom, start 3500, tol 0.001, bracket True, interpolate True)
+2026-11-25 13:28:20   exp_neg_last5 budget     3500  widths [16, 11, 8, 5, 5]          params    34222  FLOPs/base   1.68e+05  acc 0.9179 sem 0.0058 ci [0.9066, 0.9293] n=3  below  cov 0.997
+2026-11-25 13:28:20   exp_neg_last5 budget     4550  widths [18, 13, 9, 6, 5]          params    35316  FLOPs/base   1.74e+05  acc 0.9247 sem 0.0031 ci [0.9186, 0.9309] n=12 unresolved  cov 0.997
+2026-11-25 13:28:20   queued budget 5915 seeds [7, 8]
+2026-11-25 13:38:49   queued budget 5915 seeds [9, 10]
+2026-11-25 14:03:43   queued budget 5915 seeds [11]
+2026-11-25 14:23:59   exp_neg_last5 budget     5915  widths [21, 15, 10, 7, 5]         params    36727  FLOPs/base   1.82e+05  acc 0.9274 sem 0.0027 ci [0.9221, 0.9327] n=12 unresolved  cov 0.997
+2026-11-25 14:23:59   queued budget 7690 seeds [0, 1, 2]
+2026-11-25 14:39:41   queued budget 7690 seeds [3, 4]
+2026-11-25 15:00:39   exp_neg_last5 budget     7690  widths [24, 17, 11, 8, 5]         params    38324  FLOPs/base    1.9e+05  acc 0.9354 sem 0.0027 ci [0.9301, 0.9407] n=4  above  cov 0.997
+2026-11-25 15:00:39   queued budget 6744 seeds [0, 1, 2]
+2026-11-25 15:15:46   queued budget 6744 seeds [3, 4]
+2026-11-25 15:33:58   exp_neg_last5 budget     6744  widths [22, 16, 11, 7, 5]         params    37443  FLOPs/base   1.86e+05  acc 0.9348 sem 0.0018 ci [0.9313, 0.9384] n=4  above  cov 0.997
+2026-11-25 15:33:58   queued budget 6316 seeds [0, 1, 2]
+2026-11-25 15:55:18   queued budget 6316 seeds [3, 4]
+2026-11-25 16:10:38   queued budget 6316 seeds [5, 6]

@@ -1,0 +1,11 @@
+2026-11-25 10:34:24 [250 bps] searching 'linear_neg_last3' for accuracy >= 0.82 (start 3500, tol 0.001, bracket True, interpolate True)
+2026-11-25 10:34:24   linear_neg_last3 budget     3500  widths [13, 11, 10, 7, 3]         params    24023  FLOPs/base    1.4e+05  acc 0.8547 sem 0.0172 ci [0.8210, 0.8883] n=9  above  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget     2692  widths [11, 10, 8, 6, 3]          params    23141  FLOPs/base   1.34e+05  acc 0.8708 sem 0.0181 ci [0.8353, 0.9063] n=3  above  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget     2071  widths [10, 9, 7, 5, 3]           params    22611  FLOPs/base   1.31e+05  acc 0.8490 sem 0.0108 ci [0.8278, 0.8703] n=3  above  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget     1593  widths [9, 7, 6, 5, 3]            params    22067  FLOPs/base   1.27e+05  acc 0.7677 sem 0.0246 ci [0.7194, 0.8160] n=6  below  cov 0.996
+2026-11-25 10:34:24   linear_neg_last3 budget     1816  widths [9, 8, 7, 5, 3]            params    22339  FLOPs/base   1.29e+05  acc 0.8121 sem 0.0181 ci [0.7766, 0.8477] n=12 unresolved  cov 0.996
+2026-11-25 10:34:24   linear_neg_last3 budget     1940  widths [10, 8, 7, 5, 3]           params    22437  FLOPs/base   1.29e+05  acc 0.8323 sem 0.0147 ci [0.8036, 0.8610] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3 budget     1816  widths [9, 8, 7, 5, 3]            params    22339  FLOPs/base   1.29e+05  acc 0.8121 sem 0.0181 ci [0.7766, 0.8477] n=12 unresolved  cov 0.996
+2026-11-25 10:34:24   linear_neg_last3 budget     1940  widths [10, 8, 7, 5, 3]           params    22437  FLOPs/base   1.29e+05  acc 0.8323 sem 0.0147 ci [0.8036, 0.8610] n=12 unresolved  cov 0.997
+2026-11-25 10:34:24   linear_neg_last3: target 0.82 crossed between budgets 1816 (0.8121) and 1940 (0.8323): FLOPs/base 1.289e+05 [95% 1.286e+05, 1.295e+05]
+2026-11-25 10:34:24 [250 bps] DONE: budget 1863 widths [10, 8, 7, 5, 3] acc 0.8200 ± 0.0000 (n=24, interpolated, converged=True) FLOPs/base 1.289e+05

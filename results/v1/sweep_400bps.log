@@ -1,0 +1,34 @@
+tee: results/sweep_400bps.log: No such file or directory
+[400 bps] 23903 train chunks, 40 validation reads, 10.02 samples/base
+[400 bps] searching 'normal' for accuracy >= 0.93
+  normal      budget     2000  widths [4, 7, 10, 7, 4]           params    27488  FLOPs/base      1e+05  acc 0.8182
+  normal      budget     4000  widths [5, 11, 14, 11, 5]         params    34683  FLOPs/base   1.29e+05  acc 0.8678
+  normal      budget     8000  widths [7, 16, 20, 16, 7]         params    49089  FLOPs/base   1.87e+05  acc 0.9071
+  normal      budget    16000  widths [10, 22, 29, 22, 10]       params    72387  FLOPs/base   2.81e+05  acc 0.9342
+  normal      budget    11314  widths [9, 18, 24, 18, 9]         params    62375  FLOPs/base   2.41e+05  acc 0.9318
+  normal      budget     9514  widths [8, 17, 22, 17, 8]         params    55676  FLOPs/base   2.14e+05  acc 0.9230
+  normal      budget    10375  widths [8, 18, 23, 18, 8]         params    56559  FLOPs/base   2.17e+05  acc 0.9241
+[400 bps] searching 'linear_pos' for accuracy >= 0.93
+  linear_pos  budget     2000  widths [2, 6, 7, 9, 10]           params    58259  FLOPs/base   2.23e+05  acc 0.8916
+  linear_pos  budget     4000  widths [3, 8, 11, 13, 14]         params    80857  FLOPs/base   3.14e+05  acc 0.9149
+  linear_pos  budget     8000  widths [5, 11, 15, 18, 21]        params   120677  FLOPs/base   4.74e+05  acc 0.9360
+  linear_pos  budget     5657  widths [4, 9, 13, 15, 17]         params    97753  FLOPs/base   3.82e+05  acc 0.9253
+  linear_pos  budget     6727  widths [4, 10, 14, 17, 19]        params   109249  FLOPs/base   4.28e+05  acc 0.9288
+  linear_pos  budget     7336  widths [5, 11, 14, 17, 20]        params   114825  FLOPs/base   4.51e+05  acc 0.9289
+[400 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget     2000  widths [10, 9, 7, 5, 2]           params    17445  FLOPs/base   6.11e+04  acc 0.5566
+  linear_neg  budget     4000  widths [14, 12, 10, 8, 3]         params    24517  FLOPs/base      9e+04  acc 0.7268
+  linear_neg  budget     8000  widths [20, 17, 14, 11, 5]        params    38730  FLOPs/base   1.48e+05  acc 0.9047
+  linear_neg  budget    16000  widths [28, 25, 20, 15, 6]        params    51896  FLOPs/base   2.02e+05  acc 0.9242
+  linear_neg  budget    32000  widths [39, 35, 29, 21, 9]        params    83016  FLOPs/base   3.28e+05  acc 0.9402
+  linear_neg  budget    22627  widths [34, 29, 24, 18, 8]        params    68793  FLOPs/base    2.7e+05  acc 0.9396
+  linear_neg  budget    19027  widths [31, 27, 22, 16, 7]        params    60071  FLOPs/base   2.35e+05  acc 0.9338
+  linear_neg  budget    17448  widths [29, 26, 21, 16, 7]        params    58560  FLOPs/base   2.29e+05  acc 0.9247
+
+Minimum compute to reach 0.930 identity (3000 steps x 32 chunks, 1 seed(s))
+  bps  distribution conv params    params  FLOPs/base accuracy  widths
+  400  normal             11175     62375   2.409e+05   0.9318  [9, 18, 24, 18, 9]
+  400  linear_pos          8037    120677    4.74e+05   0.9360  [5, 11, 15, 18, 21]
+  400  linear_neg         19111     60071    2.35e+05   0.9338  [31, 27, 22, 16, 7]
+
+[exited with code 1]

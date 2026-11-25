@@ -1,0 +1,58 @@
+[250 bps] chunks {'windows': 39168, 'kept': 39168, 'dropped': 0}
+[250 bps] 39168 train chunks, 40 validation reads, 15.99 samples/base
+[250 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget     2000  widths [10, 9, 7, 5, 2]           params    17445  FLOPs/base   9.75e+04  acc 0.0000  cov 0.759
+  linear_neg  budget     4000  widths [14, 12, 10, 8, 3]         params    24517  FLOPs/base   1.44e+05  acc 0.8093  cov 1.006
+  linear_neg  budget     8000  widths [20, 17, 14, 11, 5]        params    38730  FLOPs/base   2.36e+05  acc 0.9459  cov 1.001
+  linear_neg  budget     5657  widths [17, 14, 12, 9, 4]         params    31235  FLOPs/base   1.87e+05  acc 0.9265  cov 1.002
+  linear_neg  budget     6727  widths [18, 16, 13, 10, 4]        params    32393  FLOPs/base   1.95e+05  acc 0.9037  cov 1.003
+  linear_neg  budget     7336  widths [19, 16, 14, 10, 4]        params    32814  FLOPs/base   1.98e+05  acc 0.9182  cov 1.003
+[300 bps] chunks {'windows': 31811, 'kept': 31811, 'dropped': 0}
+[300 bps] 31811 train chunks, 40 validation reads, 13.00 samples/base
+[300 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget     2000  widths [10, 9, 7, 5, 2]           params    17445  FLOPs/base   7.93e+04  acc 0.5822  cov 0.994
+  linear_neg  budget     4000  widths [14, 12, 10, 8, 3]         params    24517  FLOPs/base   1.17e+05  acc 0.8421  cov 1.008
+  linear_neg  budget     8000  widths [20, 17, 14, 11, 5]        params    38730  FLOPs/base   1.92e+05  acc 0.9394  cov 1.003
+  linear_neg  budget     5657  widths [17, 14, 12, 9, 4]         params    31235  FLOPs/base   1.52e+05  acc 0.9218  cov 1.003
+  linear_neg  budget     6727  widths [18, 16, 13, 10, 4]        params    32393  FLOPs/base   1.58e+05  acc 0.9010  cov 1.005
+  linear_neg  budget     7336  widths [19, 16, 14, 10, 4]        params    32814  FLOPs/base   1.61e+05  acc 0.9096  cov 1.004
+[350 bps] chunks {'windows': 26867, 'kept': 26867, 'dropped': 0}
+[350 bps] 26867 train chunks, 40 validation reads, 11.01 samples/base
+[350 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget     2000  widths [10, 9, 7, 5, 2]           params    17445  FLOPs/base   6.71e+04  acc 0.5876  cov 1.000
+  linear_neg  budget     4000  widths [14, 12, 10, 8, 3]         params    24517  FLOPs/base   9.89e+04  acc 0.8428  cov 1.010
+  linear_neg  budget     8000  widths [20, 17, 14, 11, 5]        params    38730  FLOPs/base   1.62e+05  acc 0.9261  cov 1.005
+  linear_neg  budget    16000  widths [28, 25, 20, 15, 6]        params    51896  FLOPs/base   2.22e+05  acc 0.9379  cov 1.004
+  linear_neg  budget    11314  widths [23, 21, 17, 13, 5]        params    42106  FLOPs/base   1.78e+05  acc 0.9227  cov 1.005
+  linear_neg  budget    13454  widths [26, 22, 19, 14, 6]        params    49365  FLOPs/base    2.1e+05  acc 0.9400  cov 1.004
+  linear_neg  budget    12338  widths [25, 21, 18, 13, 6]        params    48133  FLOPs/base   2.05e+05  acc 0.9422  cov 1.004
+[400 bps] chunks {'windows': 24374, 'kept': 24374, 'dropped': 0}
+[400 bps] 24374 train chunks, 40 validation reads, 10.02 samples/base
+[400 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget     2000  widths [10, 9, 7, 5, 2]           params    17445  FLOPs/base   6.11e+04  acc 0.5633  cov 0.993
+  linear_neg  budget     4000  widths [14, 12, 10, 8, 3]         params    24517  FLOPs/base      9e+04  acc 0.8194  cov 1.012
+  linear_neg  budget     8000  widths [20, 17, 14, 11, 5]        params    38730  FLOPs/base   1.48e+05  acc 0.9132  cov 1.007
+  linear_neg  budget    16000  widths [28, 25, 20, 15, 6]        params    51896  FLOPs/base   2.02e+05  acc 0.9294  cov 1.006
+  linear_neg  budget    32000  widths [39, 35, 29, 21, 9]        params    83016  FLOPs/base   3.28e+05  acc 0.9485  cov 1.004
+  linear_neg  budget    22627  widths [34, 29, 24, 18, 8]        params    68793  FLOPs/base    2.7e+05  acc 0.9437  cov 1.005
+  linear_neg  budget    19027  widths [31, 27, 22, 16, 7]        params    60071  FLOPs/base   2.35e+05  acc 0.9383  cov 1.005
+  linear_neg  budget    17448  widths [29, 26, 21, 16, 7]        params    58560  FLOPs/base   2.29e+05  acc 0.9293  cov 1.006
+[450 bps] chunks {'windows': 21966, 'kept': 21966, 'dropped': 0}
+[450 bps] 21966 train chunks, 40 validation reads, 9.05 samples/base
+[450 bps] searching 'linear_neg' for accuracy >= 0.93
+  linear_neg  budget     2000  widths [10, 9, 7, 5, 2]           params    17445  FLOPs/base   5.52e+04  acc 0.5423  cov 0.994
+  linear_neg  budget     4000  widths [14, 12, 10, 8, 3]         params    24517  FLOPs/base   8.13e+04  acc 0.7741  cov 1.017
+  linear_neg  budget     8000  widths [20, 17, 14, 11, 5]        params    38730  FLOPs/base   1.33e+05  acc 0.8943  cov 1.010
+  linear_neg  budget    16000  widths [28, 25, 20, 15, 6]        params    51896  FLOPs/base   1.82e+05  acc 0.9155  cov 1.009
+  linear_neg  budget    32000  widths [39, 35, 29, 21, 9]        params    83016  FLOPs/base   2.96e+05  acc 0.9355  cov 1.006
+  linear_neg  budget    22627  widths [34, 29, 24, 18, 8]        params    68793  FLOPs/base   2.44e+05  acc 0.9283  cov 1.008
+  linear_neg  budget    26909  widths [37, 32, 26, 20, 8]        params    73168  FLOPs/base    2.6e+05  acc 0.9259  cov 1.008
+  linear_neg  budget    29344  widths [38, 33, 28, 20, 9]        params    80440  FLOPs/base   2.87e+05  acc 0.9306  cov 1.007
+
+Minimum compute to reach 0.930 identity (3000 steps x 32 chunks, 1 seed(s))
+  bps  distribution conv params    params  FLOPs/base accuracy  widths
+  250  linear_neg          8010     38730    2.36e+05   0.9459  [20, 17, 14, 11, 5]
+  300  linear_neg          8010     38730   1.918e+05   0.9394  [20, 17, 14, 11, 5]
+  350  linear_neg         12293     48133   2.046e+05   0.9422  [25, 21, 18, 13, 6]
+  400  linear_neg         19111     60071    2.35e+05   0.9383  [31, 27, 22, 16, 7]
+  450  linear_neg         29240     80440   2.868e+05   0.9306  [38, 33, 28, 20, 9]
