@@ -45,32 +45,115 @@
 
 = Introduction
 
-= Methods
+= Methodology
 
-TODO: describe datagen
+In order to determine the relationship between DNA translocation speed through
+the nanopore and the compute required to resolve each base from a read we first
+need a good way to address the fundamental hurdle that is parameterizing a
+basecalling algorithm on size. Obviously there is not going to be a clean way
+to do this for discrete algorithms (name-non ML basecalling algorithms here),
+but with in neural networks we find a clean solution. Most production
+basecallers are deep-neural networks at the moments (including additionaly
+components like transformers) (insert citation, just look at the ONT lineup),
+and so both in terms of result applicability and computational efficiency
+(compared to say trying to do something with program synthesis) using a neural
+network parameterized on size is the most natural research direction. So to
+begin we have a neural network parameterized on size which we expect to yield a
+given accuracy level.
+
+Size is a scalar value, and to fully parameterize a network from a scalar we
+need to impose some additional assumptions to constrain the model in a way that
+allows us to cleanly map a single scalar to a single model topology. We solve
+this problem by adopting a fixed number of convolutional layers and then
+choosing some distribution function keept constant across all translocation
+speeds that specifies how parameters should be allocated across the model. 
+
+With that problem solved we needed to figure out what the network should output
+and how it ought to be trained. Fortunately, Oxford Nanopore Technologies
+(ONT), the company that produces the nanopores our synthetic data is generated
+for, provides a python training framework called Bonito with many utilities and
+some base models. The model is a simplified version of Bonito's provided
+models, in that it removes the sequence model (LSTM/Transformer) in the middle
+of the layer stack #footnote[More similar to the LSTM based models since the
+Transformer-based model only has a single convolutional layer]. So we end up
+with some number of convolutional layers we distribute parameters across, a
+dense layer, and at the end a CTC-CRF head. Thus the model has two pieces: an
+encoder (the convolutional stack and the dense layer), and the CTC-CRF head.
+
+Ultimately a basecaller needs to output a sequence of bases, this is what comes
+out of the CTC-CRF head. The encoder is trained as a function to map from a
+vector of chunk/window of samples to a state lattice. The original array of
+samples (the ionic current values sampled at a particular rate from the
+nanopore sequencer as the DNA strand translocates through the pore) is sliced
+up into many overlapping chunks and each of those chunks is then fed to the the
+model and becomes the weights for a layer in the state lattice describing the
+possible sequences the read could correspond to. Conceptually each state in the
+layer is bijectively mapped to a 5-mer (so we have $4^5$ states per layer), and
+each of these states has transitions (5 transitions ${N, A, T, C, G}$ where $N$
+means we emit no new base) from itself to the next layer. The encoder does not
+output probabilities for these transitions, so the CTC-CRF head runs forward
+and backwards algorithms over the state lattice to compute the marginal
+probabilities for each state. Then Viterbi is run over the lattice to find the
+most likely sequence (of transitions) which can be used to recover the DNA
+sequence.
+
+Onto data. As previously mentioned our data is synthetically generated, and
+this is done using a tool called squigulator (insert citation). We generated
+1000 reads for ONT's DNA R9.4.1 promethION sequencer (and additiona). 960 reads
+were used for training and 40 were used for validation. Now importantly, what
+we mean by accuracy in this paper. To compute the accuracy for a single read we
+first perform a local alignment using Smith-Waterman #footnote[For mostly
+correct reads it seems saner to use global alignment, but this accuracy
+function needs to work across lower accuracy models for some of the experiments
+and be fair. Consider for example a model that has a tendency to map a whole
+bunch of the initial and final transitions to being null emissions, in such a
+case we would want a local alignment done for fairest scoring.] to compare the
+sequences as fairly as possible. Once we have a local alignment of the
+reference (ground truth) and predicted sequence we can then count the number of
+matches for the read $m$ and consider the number (fixme when I figure out how I
+want to phrase this). Note that because we don't consider the unaligned ends in
+the read accuracy metric (read identity) it is possible for a basecaller
+predicting a subsequence of the reference and achieve 100% accuracy. To ensure
+this isn't happening we compute coverage (the ratio of the reference sequence
+accounted for by the predicted sequence). Our coverage for our runs was well
+into the interval $[0.95, 1.0]$ so it was non issue (NOTE: maybe this should be
+in results).
 
 There are two pieces to the computational side of the question in a time
-efficient manner that needed to be accounted for: the search and the model.
+efficient manner that needed to be accounted for: the model and the search. We
+have already accounted for the model, which gives us a framework for computing
+the FLOPs/sample for a particular model size on a set of data. It introduces a
+new problem though because we need our accuracy to be consistent across all our
+translocation speeds and our model sizes may be different from speed to speed.
+This becomes much more of a problem when considering the fact that we need
+*find* a model that hits the target accuracy, and after training a model what
+we ultimately end up with is in fact not the actual accuracy of a model for
+that size but only a sample of the accuracy. Accuracy here is a stochastic
+process of the model size, and for a different initialization of the weights we
+could have obtained different accuracy for that same size. This coupled with
+the fact training a basecaller is a relatively expensive operation (on the
+order of minutes even with GPU acceleration) our search starts to become a very
+expensive endevour. How can we go about it efficiently?
 
-Consider the model a blackbox for the moment, and assume we have a way to
-construct a model from a scalar size input and then compute some arbitrary
-accuracy metric for it using our data. For a model of a given size each
-accuracy point we sample is going to be expensive so a linear search over model
-size is not desireable. To address this we can take advantage of a nice
-property of model size: increasing the model size will not reduce the accuracy
-achievable on the model. (Technically in the classical regime this is not
-exactly true since once you hit a certain point in training the model will
-overfit the data, but in the overparameterized regime as long as you keep
-training and can get past the hump a higher accuracy will be achievable on the
-evaluation set.) This property means we leverage the bisection method (binary
-search in continuous domain) to find the model size which achieves a particular
-accuracy. Of course to initialize a bisection two bounds on the continuous
-domain are required. Its easy to find a lower bound parameter budget that
-cannot achieve the target accuracy, we can then take that and grow iteratively
-grow it by some factor (exponentially) to quickly find a model size that is
-able to overshoot the target accuracy. Then once this initial bracketing is
-done we can perform the bisection search stopping when the sampled accuracy is
-within some tolerance (we went within 0.01 percentage points) of the target.
+Consider the model a blackbox for the moment, we have a way to construct a
+model from a scalar size input and then compute accuracy for it using our data.
+For a model of a given size each accuracy we sample is going to be expensive so
+a linear search over model size is not desireable. To address this we can take
+advantage of a nice property of model size: increasing the model size will not
+reduce the accuracy achievable on the model. (Technically in the classical
+regime this is not exactly true since once you hit a certain point in training
+the model will overfit the data, but in the overparameterized regime as long as
+you keep training and can get past the hump a higher accuracy will be
+achievable on the evaluation set.) The monotonicity of accuracy as a function
+of model size means we may leverage the bisection method (binary search in
+continuous domain) to find the model size which achieves a particular accuracy.
+Of course to initialize a bisection two bounds on the continuous domain are
+required. Its easy to find a lower bound parameter budget that cannot achieve
+the target accuracy, we can then take that and grow iteratively grow it by some
+factor (exponentially) to quickly find a model size that is able to overshoot
+the target accuracy. Then once this initial bracketing is done we can perform
+the bisection search stopping when the sampled accuracy is within some
+tolerance (we went within 0.01 percentage points) of the target.
 
 Now some care needs to be taken when working with these accuracies because the
 accuracy for a particular model is a random variable because each training run
@@ -85,17 +168,40 @@ mitigate this issue is to compute a 95% confidence interval over our multiple
 accuracy samples ensure that when terminating bracketing or the bisection that
 the target accuracy lies outside of the confidence interval. In fact this
 approach also gives us a nice way to sample a variable number of accuracies
-when searching. (The intuition for this being that if the model size yields an
+when searching. #footnote[The intuition for this being that if the model size yields an
 accuracy of 40% and the target is 90%, one could be confident the target is not
-achievable by the model size in question.)
+achievable by the model size in question.]
 
-he core experiment defined a convolutional seqdist model composed of an
-encoder and seqdist piece. 
-
-The encoder is a simplified version of 
-
+There is another fundamental limitation of our search which that even when
+accuracy is a nice strictly increasing function of the model size when we are
+sampling. Consider first that $s in ZZ^+$, it adopts a finite number of values
+and must change in discrete steps. There is no guarantee that there exists an
+$s$ such that $E[A] = t$. Perhaps there are model sizes which can get
+reasonably close to the target, but ideally we don't want any error with
+regards to our estimate of the model size. To resolve this issue we can turn to
+interpolation. Rather than needing to train a model of size $s$ of accuracy
+exactly $t$ within some tolerance we can instead get reasonably close to the
+target from either side and then linearly interpolate between the two values
+#footnote[Here we could have opted to observe the curve of accuracy with
+respect to model size, but given miniscule scale over which we are operating
+any resonably smooth curve can be more than fairly approximated linearly.]
+Interpolation can also help offset the computational burden quite a bit because
+models the search doesn't need to sample as many times to get within a minicule
+tolerance of the target (though as stated this may or may not be possible).
 
 = Results
+
+Experiment. 93%, 5 layer, r9
+
+Experiemnt 87%, , r9
+
+Experiment 82%
+
+Experiemnt exp distr, r9
+
+Experiment r10
+
+Experiment. 5000kHz sample rate.
 
 = Discussion
 
