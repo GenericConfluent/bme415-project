@@ -2,7 +2,7 @@
 
 #show: acmart.with(
   format: "sigconf",
-  title: "Writing ACM papers with faithful-acmart",
+  title: "Impact of DNA Translocation Speed on Compute to Basecall a Base",
 
   // These publication details are placeholders; use the values supplied by your venue.
   acm-article: 1,
@@ -191,17 +191,99 @@ tolerance of the target (though as stated this may or may not be possible).
 
 = Results
 
-Experiment. 93%, 5 layer, r9
+== Core Experiment
+#figure(
+  image("results/v3_base/relative_growth.svg"),
+  placement: none,
+  caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
+)
+
+The results here in the core experiment seem very much to suggest 
+
+
+#figure(
+  image("results/v3_base/bracket_accuracy.svg"),
+  placement: none,
+  caption: [Accuracy Uncertainty for each translocation speed],
+)
+
 
 Experiemnt 87%, , r9
 
+#figure(
+  image("results/v7_acc87/relative_growth.svg"),
+  placement: none,
+  caption: [Relative Growth at 87%, 4000kHz, R9, mostly linear weight distribution],
+)
+
+
+#figure(
+  image("results/v7_acc87/bracket_accuracy.svg"),
+  placement: none,
+  caption: [Accuracy Uncertainty for each translocation speed],
+)
+
 Experiment 82%
+
+#figure(
+  image("results/v7_acc82/relative_growth.svg"),
+  placement: none,
+  caption: [Relative Growth at 82%, 4000kHz, R9, mostly linear weight distribution],
+)
+
+
+#figure(
+  image("results/v7_acc82/bracket_accuracy.svg"),
+  placement: none,
+  caption: [Accuracy Uncertainty for each translocation speed],
+)
 
 Experiemnt exp distr, r9
 
+#figure(
+  image("results/v7_exp/relative_growth.svg"),
+  placement: none,
+  caption: [Relative Growth at 93%, 4000kHz, R9, exp like weight distribution],
+)
+
+
+#figure(
+  image("results/v7_exp/bracket_accuracy.svg"),
+  placement: none,
+  caption: [Accuracy Uncertainty for each translocation speed],
+)
+
 Experiment r10
 
+#figure(
+  image("results/v8_r10_4k/relative_growth.svg"),
+  placement: none,
+  caption: [Relative Growth at 93%, 4000kHz, R10, mostly linear weight distribution],
+)
+
+
+#figure(
+  image("results/v8_r10_4k/bracket_accuracy.svg"),
+  placement: none,
+  caption: [Accuracy Uncertainty for each translocation speed],
+)
+
 Experiment. 5000kHz sample rate.
+
+#figure(
+  image("results/v8_r9_5k/relative_growth.svg"),
+  placement: none,
+  caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
+)
+
+
+#figure(
+  image("results/v8_r9_5k/bracket_accuracy.svg"),
+  placement: none,
+  caption: [Accuracy Uncertainty for each translocation speed],
+)
+
+
 
 = Discussion
 
