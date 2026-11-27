@@ -169,9 +169,12 @@ each of these states has transitions (5 transitions ${N, A, T, C, G}$ where $N$
 means we emit no new base) from itself to the next layer. The encoder does not
 output probabilities for these transitions, so the CTC-CRF head runs forward
 and backwards algorithms over the state lattice to compute the marginal
-probabilities for each state. Then Viterbi is run over the lattice to find the
-most likely sequence (of transitions) which can be used to recover the DNA
-sequence.
+probabilities for each state #footnote[Note that we only require the marginal
+probabilities when training the model, we can of course perform Viterbi on the
+raw scores if all we needed to do was decoding. The probabilities a part of
+the training loss for the CTC-CRF head.]. Then Viterbi is run over the lattice
+to find the most likely sequence (of transitions) which can be used to recover
+the DNA sequence.
 
 Onto data. As previously mentioned our data is synthetically generated, and
 this is done using a tool called squigulator (insert citation). We generated
@@ -284,7 +287,7 @@ claim a significant relationship.
 #figure(
   image("results/v3_base/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
+  caption: [Relative Growth at 93%, 4 kHz, R9, mostly linear weight distribution],
 )
 
 Looking at the model size as we would expect the model size we need to achieve
@@ -313,7 +316,7 @@ we sample the same number of seeds for each model.
 #figure(
   image("results/v7_acc87/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 87%, 4000kHz, R9, mostly linear weight distribution],
+  caption: [Relative Growth at 87%, 4 kHz, R9, mostly linear weight distribution],
 ) <fig_growth_moderate_acc>
 
 The non-linear relationship seems to roughly hold for a small drop in the
@@ -337,7 +340,7 @@ target than the others.
 #figure(
   image("results/v7_acc82/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 82%, 4000kHz, R9, mostly linear weight distribution across 3 conv layers],
+  caption: [Relative Growth at 82%, 4 kHz, R9, mostly linear weight distribution across 3 conv layers],
 )
 
 The relationship is practically the same as the previous two experiments.
@@ -355,7 +358,7 @@ siginificantly with translocation speed this time.
 #figure(
   image("results/v7_exp/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 4000kHz, R9, exp like weight distribution],
+  caption: [Relative Growth at 93%, 4 kHz, R9, exp like weight distribution],
 )
 
 The relationship appear the same as all the other experiments, though is most
@@ -374,7 +377,7 @@ variance as the translocation speed increases.
 #figure(
   image("results/v8_r10_4k/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 4000kHz, R10, mostly linear weight distribution],
+  caption: [Relative Growth at 93%, 4 kHz, R10, mostly linear weight distribution],
 ) <fig_growth_pore_chem>
 
 Similar results to the R9 chemistry. that little non-monotonicity of the model
@@ -387,7 +390,7 @@ size here is interesting to remark.
 )
 
 We have much lower variance in the model accuracies yielded here than for the
-original 83% run. We do see some of those mean accuracies deviating quite a
+original 82% run. We do see some of those mean accuracies deviating quite a
 bit from the target but unlike the medium accuracy experiment, here it is the
 low bracket that is straying.
 
@@ -395,14 +398,14 @@ low bracket that is straying.
 #figure(
   image("results/v8_r9_5k/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 5000kHz, R9, mostly linear weight distribution],
+  caption: [Relative Growth at 93%, 5kHz, R9, mostly linear weight distribution],
 ) <fig_growth_high_sample>
 
 Now this is very interesting. We have seen moderately small dips in the
-previous experiments in the model size as accuracy is increasing but never
-anything this dramatic. Additionally the samples per base is not monotonic
-here, which is certainly not expected. This is notably different from all the
-other graphs.
+previous experiments in the model size as translocation speed is increasing but
+never anything this dramatic. Additionally the samples per base is not
+monotonic here, which is certainly not expected. This is notably different from
+all the other graphs.
 
 #figure(
   image("results/v8_r9_5k/bracket_accuracy.svg"),
@@ -434,7 +437,7 @@ data generated for the higher sample rate because `--sample-rate` is listed as
 a developer option on the squigulator documentation and "[is] not much tested."
 @squigulator_man Remark again the sbp on @fig_growth_high_sample, we know
 theoretically that this curve should be $"Hz" / "bps"$ and our sample rate is
-constant within each experiment. $5000000/"bps"$ is a convex function but that
+constant within each experiment. $5000/"bps"$ is a convex function but that
 doesn't show up clearly in the data, and the sbp graph appears nearly linear
 here as opposed to the gentle curve it has in the other experiments.
 
@@ -465,12 +468,11 @@ translocation speed. These two facts coupled indicate "fpb" has a minimum value
 which indicates it is possible to minimize the amount of computation needed to
 call a single base.
 
-Recall the confidence interval shrinking trend throughout the accuracy plots,
-this indicates a higher variability in the model weights at lower translocation
-speeds. This is most likely due to the fact that smaller models have higher
-variance which is consistent with some previous general ML domain research.
+Recall the confidence interval shrinking trend throughout the accuracy plots.
+This is most likely due to the fact that smaller models have higher variance
+which is consistent with some previous general ML domain research.
 @neal2018modern "[found] that both bias and variance decrease with network
-width." While @bordelon2023dynamics noted both bias and variance are decreased
+width." While @bordelon2023dynamics noted both bias and variance are increased
 for smaller networks. In light of this it would have been better to adjust the
 number of seeds per sample point to get the variance down to a constant rather
 than having a constant seed cound and variable variance.

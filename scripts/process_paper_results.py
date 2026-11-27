@@ -77,12 +77,15 @@ def organize_datapoints(data):
     structured = {}
     for (bps, budget), grouped_data in groups.items():
         accs = [d["accuracy"] for d in grouped_data]
+        covs = [d["coverage"] for d in grouped_data]
         seeds = len(accs)
         structured[(bps, budget)] = {
             "bps": bps,
             "budget": budget,
             "seeds": seeds,
             "accuracy": statistics.mean(accs),
+            "min_coverage": min(covs),
+            "max_coverage": max(covs),
             "stderr": statistics.stdev(accs) / math.sqrt(seeds) if seeds > 1 else None,
             "samples_per_base": grouped_data[0]["samples_per_base"],
             "flops_per_sample": grouped_data[0]["flops_per_sample"],
@@ -149,6 +152,11 @@ def main():
                     f"{side}_{field}": config[field]
                     for side, config in (("lo", lo), ("hi", hi))
                     for field in ("budget", "accuracy", "stderr", "seeds")
+                },
+                **{
+                    f"{side}_{field}": config[field]
+                    for side, config in (("lo", lo), ("hi", hi))
+                    for field in ("min_coverage", "max_coverage")
                 },
             }
         )
