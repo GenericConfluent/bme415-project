@@ -76,7 +76,7 @@ def organize_datapoints(data):
 
     structured = {}
     for (bps, budget), grouped_data in groups.items():
-        accs = [d["accuracy"] for d in data]
+        accs = [d["accuracy"] for d in grouped_data]
         seeds = len(accs)
         structured[(bps, budget)] = {
             "bps": bps,
@@ -144,7 +144,10 @@ def main():
             }
         )
 
-    print(summary)
+    with open(argv.output_csv, "w") as file:
+        w = csv.DictWriter(file, fieldnames=list(summary[0]))
+        w.writeheader()
+        w.writerows(summary)
 
 
 if __name__ == "__main__":
