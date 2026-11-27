@@ -5,18 +5,6 @@ import seaborn as sns
 from pathlib import Path
 
 
-def relative_growth_plot(df, path: Path):
-    COLS = ["flops_per_sample", "samples_per_base", "flops_per_base"]
-    rel = df.select("bps", *[pl.col(c) / pl.col(c).first() for c in COLS]).unpivot(
-        index="bps", on=COLS, variable_name="quantity", value_name="relative"
-    )
-    fig, ax = plt.subplots()
-    sns.lineplot(
-        rel, x="bps", y="relative", hue="quantity", marker="o", ax=ax, legend=False
-    )
-    fix.savefig("")
-
-
 def input_file(arg: str) -> Path:
     """
     Enforces invariants on the input file.
@@ -46,14 +34,55 @@ def output_directory(arg: str) -> Path:
     return path
 
 
+def relative_growth_plot(df, path: Path):
+    COLS = ["flops_per_sample", "samples_per_base", "flops_per_base"]
+    rel = (
+        df.select("bps", *[pl.col(c) / pl.col(c).first() for c in COLS])
+        .unpivot(index="bps", on=COLS, variable_name="quantity", value_name="relative")
+        .with_columns(
+            pl.col("quantity").replace_strict(
+                {
+                    "flops_per_sample": "FLOPs / sample",
+                    "samples_per_base": "samples / base",
+                    "flops_per_base": "FLOPs / base",
+                }
+            )
+        )
+    )
+    fig, ax = plt.subplots()
+    sns.lineplot(
+        rel,
+        x="bps",
+        y="relative",
+        hue="quantity",
+        marker="o",
+        ax=ax,
+        lw=2,
+        legend=True,
+        errorbar=None,
+    )
+    ax.axhline(1, ls="--", lw=1, color="grey", zorder=1)
+    ax.set_xticks(df["bps"].to_list())
+    ax.set(xlabel="Translocation speed (bps)", ylabel="Change relative to 250 bps")
+    ax.set_xlim(df["bps"].min() - 15, df["bps"].max() + 15)
+    ax.legend(title=None)
+    fig.savefig(path.joinpath("relative_growth.svg"))
+
+
+def bracket_uncertainty_plot():
+    pass
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("input_csv", type=input_file)
     p.add_argument("output_dir", type=output_directory)
     args = p.parse_args()
 
-    df = pl.read_csv(path)
     sns.set_theme("paper")
+
+    df = pl.read_csv(args.input_csv)
+    relative_growth_plot(df, args.output_dir)
 
 
 if __name__ == "__main__":
