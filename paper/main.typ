@@ -284,10 +284,15 @@ claim a significant relationship.
 
 This paper consumed roughly 160 hours of compute time on a 3060 TI in total for
 all runs. About 105 hours were required just the runs that went into computing
-the final experimental results.
+the final experimental results. In total 12 seeds were sampled to estimate the
+accuracy for each of the models (i.e. we randomly initialized and re-trained 12
+times for our accuracy estimate.)
 
-Our coverage for our runs was well into the interval $[0.95, 1.0]$ so it was non
-issue (NOTE: maybe this should be in results).
+For each of the experiments we provide a graph to show the fpb breakdown by
+component (i.e. spb and fps) in addition to the 95% confidence intervals for
+the two models bracketing our target model. Then in tabular form we provide the
+coverage metric used to show that the models were not gaming the accuracy
+metric.
 
 == Core Experiment
 #figure(
@@ -295,6 +300,12 @@ issue (NOTE: maybe this should be in results).
   placement: none,
   caption: [Relative Growth at 93%, 4 kHz, R9, mostly linear weight distribution],
 )
+#let core_data = csv("results/v3_base/summary.csv")
+#table(
+  columns: core_data.first().len(),
+  ..core_data.flatten()
+)
+
 
 Looking at the model size as we would expect the model size we need to achieve
 the 93% grows, and in fact it grows at a super-linear rate with respect to the
@@ -324,6 +335,11 @@ we sample the same number of seeds for each model.
   placement: none,
   caption: [Relative Growth at 87%, 4 kHz, R9, mostly linear weight distribution],
 ) <fig_growth_moderate_acc>
+#let moderate_acc_data = csv("results/v7_acc87/summary.csv")
+#table(
+  columns: moderate_acc_data.first().len(),
+  ..moderate_acc_data.flatten()
+)
 
 The non-linear relationship seems to roughly hold for a small drop in the
 target accuracy. It is much more pronounced here that compute per base is not
@@ -348,6 +364,11 @@ target than the others.
   placement: none,
   caption: [Relative Growth at 82%, 4 kHz, R9, mostly linear weight distribution across 3 conv layers],
 )
+#let low_acc_data = csv("results/v7_acc82/summary.csv")
+#table(
+  columns: low_acc_data.first().len(),
+  ..low_acc_data.flatten()
+)
 
 The relationship is practically the same as the previous two experiments.
 
@@ -365,6 +386,11 @@ siginificantly with translocation speed this time.
   image("results/v7_exp/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 93%, 4 kHz, R9, exp like weight distribution],
+)
+#let alt_weight_data = csv("results/v7_exp/summary.csv")
+#table(
+  columns: alt_weight_data.first().len(),
+  ..alt_weight_data.flatten()
 )
 
 The relationship appear the same as all the other experiments, though is most
@@ -386,6 +412,12 @@ variance as the translocation speed increases.
   caption: [Relative Growth at 93%, 4 kHz, R10, mostly linear weight distribution],
 ) <fig_growth_pore_chem>
 
+#let pore_chem_data = csv("results/v8_r10_4k/summary.csv")
+#table(
+  columns: pore_chem_data.first().len(),
+  ..pore_chem_data.flatten()
+)
+
 Similar results to the R9 chemistry. that little non-monotonicity of the model
 size here is interesting to remark.
 
@@ -406,6 +438,11 @@ low bracket that is straying.
   placement: none,
   caption: [Relative Growth at 93%, 5kHz, R9, mostly linear weight distribution],
 ) <fig_growth_high_sample>
+#let high_sample_data = csv("results/v8_r9_5k/summary.csv")
+#table(
+  columns: high_sample_data.first().len(),
+  ..high_sample_data.flatten()
+)
 
 Now this is very interesting. We have seen moderately small dips in the
 previous experiments in the model size as translocation speed is increasing but
@@ -461,6 +498,18 @@ what causes the model grow larger middle layers in order to fully integrate all
 the information for a single base over the course of additional layers and so
 it would make sense for the model size to grow as translocation speed decreases
 for this particular parameterization strategy.
+
+Another limitation is that while we tested what a model architecture that was
+essentially the layers common to some of the internal bonito basecalling models
+we removed the sequence model. There is reason to believe the behaviour we have
+noted would apply to ONTs production basecallers but we have no cause for
+certainty in the matter.
+
+Limitation: 40 reads in the test set could be fairly called a realtively small
+test set. While there are many bases witnin each read to evaluate on it would
+have been better to generate more reads, say 10000, for a larger eval set. This
+would have perhaps also helped with the granularity of the accuracy function
+aswell.
 
 Our hypothesis was that for a fixed accuracy level the fpb would monotonically
 increase with translocation speed (which implicitly states that fps and bps are
