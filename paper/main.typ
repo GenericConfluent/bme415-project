@@ -449,43 +449,38 @@ theoretical computation). So for @fig_growth_high_sample it could also possibly
 be the case that the simultaneous hike in the sample rate at the slow 250 bps
 translocation speed spreading the information across a large number of bases is
 what causes the model grow larger middle layers in order to fully integrate all
-the information for a single base over the course of additional layers.
+the information for a single base over the course of additional layers and so
+it would make sense for the model size to grow as translocation speed decreases
+for this particular parameterization strategy.
 
+Our hypothesis was that for a fixed accuracy level the fpb would monotonically
+increase with translocation speed (which implicitly states that fps and bps are
+related to eachother). We can be certain the hypothesis was not correct in
+claiming monotonicity of fpb with respect to the translocation speed, that
+fails to take into account that $"fpb" = "fps" dot "spb"$ and we know
+theoretically $"spb"$ is sharply L-shaped in bps for a fixed sampling rate and
+able to spread arbitrarily far as bps goes to zero. We can also be reasonably
+confident that there exits a point at which model size increases with
+translocation speed. These two facts coupled indicate "fpb" has a minimum value
+which indicates it is possible to minimize the amount of computation needed to
+call a single base.
 
-The hypothesis was incorrect. Translocation speed and compute required to
-basecall a single base are related, but their relationship is non-monotonic.
-It does seem to yet be convex still. (FIXME: Justify with statistics)
+Recall the confidence interval shrinking trend throughout the accuracy plots,
+this indicates a higher variability in the model weights at lower translocation
+speeds. This is most likely due to the fact that smaller models have higher
+variance which is consistent with some previous general ML domain research.
+@neal2018modern "[found] that both bias and variance decrease with network
+width." While @bordelon2023dynamics noted both bias and variance are decreased
+for smaller networks. In light of this it would have been better to adjust the
+number of seeds per sample point to get the variance down to a constant rather
+than having a constant seed cound and variable variance.
 
-Rather than determining the particular function, we can instead just remember
-that our FLOPs per base is computed as the product of the model size and the
-samples per base. 
-
-With regards to the inconsistency of the samples/base in
-@fig_growth_high_sample compared to all the other experiments we should note
-that our samples per base are computed practically in each scenario on the
-actual data we had (i.e. we counted all of the samples and all of the bases
-and used that to measure the samples per base). It is very easy to
-theoretically derive this function, it is simply $"sample_rate" / "bps"$ and
-given that we hold sample rate constant within each experiment it makes sense
-that we see a graph. The discreptancy may be due to the fact that
-
-The FLOPs per sample (model size) metric is fully determined by the data and
-the search, and thus it is strongly related to the loss surface defined by the
-model (which is what we're trying to leverange to our advantage). One would
-expect model size to grow nicely with the translocation speed but
-@fig_growth_high_sample (and to a much lesser extent @fig_growth_pore_chem and
-@fig_growth_moderate_acc) seem to suggest that moving too slowly through the
-pore is hard for the model. Upon furthur inspection this makes sense. The
-number of kernels in a convolutional layer is not the only thing to its
-parameterization, we must also supply the kernel sizes the stride. When
-processing samples drawn from a slowly translocating DNA molecule the samples
-affected by a single base span a much larger portion of the read. For that
-reason its hard to be certain certain the model size does or doesn't
-monotonically increase with the translocation speed.
-
-While it is evident that translocation speed and compute per base are related,
-it is difficult to say what exactly that relationship is. It is difficult even
-to know wether or not 
+Our results are insufficient to determine the exact relationship between model
+size and translocation speed (though providing us the ability to conclude there
+is such a thing). Furthur work in this area could perhaps focus on producing
+better model parameterizations and taking larger seed counts per model to
+shrink the confidence intervals (and normalize) so that they don't contain the
+target accuracy.
 
 = Conclusions
 
