@@ -69,8 +69,25 @@ def relative_growth_plot(df, path: Path):
     fig.savefig(path.joinpath("relative_growth.svg"))
 
 
-def bracket_uncertainty_plot():
-    pass
+def bracket_uncertainty_plot(df, path: Path):
+    target = df["target"][0]
+    fig, ax = plt.subplots()
+    ax.axhline(
+        target, ls="--", lw=1, color="grey", zorder=1, label=f"Target {target:.0%}"
+    )
+    for side, dx, label in (("lo", -7, "Smaller Model"), ("hi", 7, "Larger Model")):
+        ax.errorbar(
+            (df["bps"] + dx).to_list(),
+            df[f"{side}_accuracy"].to_list(),
+            yerr=(1.96 * df[f"{side}_stderr"]).to_list(),
+            fmt="o",
+            label=label,
+        )
+
+    ax.set_xticks(df["bps"].to_list())
+    ax.set(xlabel="Translocation speed (bps)", ylabel="Accuracy")
+    ax.legend(title=None)
+    fig.savefig(path.joinpath("bracket_accuracy.svg"))
 
 
 def main():
@@ -83,6 +100,7 @@ def main():
 
     df = pl.read_csv(args.input_csv)
     relative_growth_plot(df, args.output_dir)
+    bracket_uncertainty_plot(df, args.output_dir)
 
 
 if __name__ == "__main__":

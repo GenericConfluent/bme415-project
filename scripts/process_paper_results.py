@@ -138,9 +138,15 @@ def main():
         summary.append(
             {
                 "bps": bps,
+                "target": argv.acc,
                 "samples_per_base": spb,
                 "flops_per_sample": fps,
                 "flops_per_base": fps * spb,
+                **{
+                    f"{side}_{field}": config[field]
+                    for side, config in (("lo", lo), ("hi", hi))
+                    for field in ("budget", "accuracy", "stderr", "seeds")
+                },
             }
         )
 
