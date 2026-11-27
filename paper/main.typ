@@ -5,11 +5,12 @@
   title: "Impact of DNA Translocation Speed on Compute to Basecall a Base",
 
   // These publication details are placeholders; use the values supplied by your venue.
-  acm-article: 1,
-  acm-year: 2026,
-  acm-month: 7,
-  doi: "10.1145/nnnnnnn.nnnnnnn",
-  copyright: "acmlicensed",
+  // acm-article: 1,
+  // acm-year: 2026,
+  // acm-month: 7,
+  // doi: "10.1145/nnnnnnn.nnnnnnn",
+  // copyright: "acmlicensed",
+  nonacm: true,
 
   authors: (
     (
@@ -189,6 +190,19 @@ Interpolation can also help offset the computational burden quite a bit because
 models the search doesn't need to sample as many times to get within a minicule
 tolerance of the target (though as stated this may or may not be possible).
 
+Finally if we were only to investigate one particular model configuration and
+setup we would have grounds to claim any consistent relationship between
+translocation speed and basecaller compute. Thus in addition to to the core
+experiment (which the previous paragraphs assumed when explaining methodology)
+we perfrom additional sweeps changing one additional parameter to verify
+wether or not we have a relationship only under particular conditions.
+Specifically we test two additional target accuracies, an alternative method
+of distributing weights throughout the conv layers (according to a normalized
+graph of $e^(-x)$), a different underlying pore chemistry, and a higher
+sampling rate. These cover both aspects of the computational model and of the
+physical hardware producing our signal data to provide us better grounds to
+claim a significant relationship.
+
 = Results
 
 == Core Experiment
@@ -225,7 +239,7 @@ we sample the same number of seeds for each model.
   image("results/v7_acc87/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 87%, 4000kHz, R9, mostly linear weight distribution],
-)
+) <fig_growth_moderate_acc>
 
 The non-linear relationship seems to roughly hold for a small drop in the
 target accuracy. It is much more pronounced here that compute per base is not
@@ -248,7 +262,7 @@ target than the others.
 #figure(
   image("results/v7_acc82/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 82%, 4000kHz, R9, mostly linear weight distribution],
+  caption: [Relative Growth at 82%, 4000kHz, R9, mostly linear weight distribution across 3 conv layers],
 )
 
 The relationship is practically the same as the previous two experiments.
@@ -286,7 +300,7 @@ variance as the translocation speed increases.
   image("results/v8_r10_4k/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 93%, 4000kHz, R10, mostly linear weight distribution],
-)
+) <fig_growth_pore_chem>
 
 Similar results to the R9 chemistry. that little non-monotonicity of the model
 size here is interesting to remark.
@@ -307,7 +321,7 @@ low bracket that is straying.
   image("results/v8_r9_5k/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
-)
+) <fig_growth_high_sample>
 
 Now this is very interesting. We have seen moderately small dips in the
 previous experiments in the model size as accuracy is increasing but never
@@ -325,6 +339,40 @@ Again is the pattern of the change in variance of the accurcies sampled as
 translocation speed increases.
 
 = Discussion
+
+The hypothesis was incorrect. Translocation speed and compute required to
+basecall a single base are related, but their relationship is non-monotonic.
+It does seem to yet be convex though. 
+
+Rather than determining the particular function, we can instead just remember
+that our FLOPs per base is computed as the product of the model size and the
+samples per base. 
+
+With regards to the inconsistency of the samples/base in
+@fig_growth_high_sample compared to all the other experiments we should note
+that our samples / base are computed practically in each scenario on the
+actual data we had (i.e. we counted all of the samples and all of the bases
+and used that to measure the samples per base). It is very easy to
+theoretically derive this function, it is simply $"sample_rate" / "bps"$ and
+given that we hold sample rate constant within each experiment it makes sense
+that we see a graph. The discreptancy may be due to the fact that
+`--sample-rate` is listed as a developer option on the squigulator docs and
+"[is] not much tested." @squigulator_man
+
+Now the FLOPs per sample (model size) metric is fully determined by the data
+and the search, and thus it is strongly related to the loss surface defined by
+the model (which is what we're trying to leverange to our advantage). One would
+expect model size to grow nicely with the translocation speed but
+@fig_growth_high_sample (and to a much lesser extent @fig_growth_pore_chem and
+@fig_growth_moderate_acc) seem to suggest that moving too slowly through the
+pore is hard for the model. Upon furthur inspection this makes sense. The
+number of kernels in a convolutional layer is not the only thing to its
+parameterization, we must also supply the kernel sizes the stride. When
+processing samples drawn from a slowly translocating DNA molecule the samples
+affected by a single base span a much larger portion of the read.
+
+For that reason its hard to state for certain the model size does or doesn't
+monotonically increase with the translocation speed.
 
 = Conclusions
 
