@@ -1,8 +1,10 @@
 import argparse
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import polars as pl
 import seaborn as sns
-from pathlib import Path
+from matplotlib.ticker import PercentFormatter
 
 
 def input_file(arg: str) -> Path:
@@ -85,6 +87,7 @@ def bracket_uncertainty_plot(df, path: Path):
         )
 
     ax.set_xticks(df["bps"].to_list())
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
     ax.set(xlabel="Translocation speed (bps)", ylabel="Accuracy")
     ax.legend(title=None)
     fig.savefig(path.joinpath("bracket_accuracy.svg"))
