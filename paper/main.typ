@@ -198,23 +198,38 @@ tolerance of the target (though as stated this may or may not be possible).
   caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
 )
 
-The results here in the core experiment seem very much to suggest 
-
+Looking at the model size as we would expect the model size we need to achieve
+the 93% grows, and in fact it grows at a super-linear rate with respect to the
+translocation speed. Despite this, our metric of interest, the compute
+required to resolve a single base actually turns out to not be a monotonic
+function. It instead ends up convex, which is contrary to the hypothesis
+assuming that the FLOPs/base would be a monotonically increasing function of
+translocatoin speed.
 
 #figure(
   image("results/v3_base/bracket_accuracy.svg"),
   placement: none,
   caption: [Accuracy Uncertainty for each translocation speed],
-)
+) <core_bracket>
 
+@core_bracket shows us the mean accuracies achieved by each of the straddling
+models we use for interpolation to determine the model size which achieves the
+target accruacy exactly. In addition to showing the mean accuracy of all 12
+seeds for the model the plot also shows the 95% confidence interval to denote
+our uncertainty. Remark the gradual change in certainty despite the fact that
+we sample the same number of seeds for each model.
 
-Experiemnt 87%, , r9
+== Moderate Accuracy Level
 
 #figure(
   image("results/v7_acc87/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 87%, 4000kHz, R9, mostly linear weight distribution],
 )
+
+The non-linear relationship seems to roughly hold for a small drop in the
+target accuracy. It is much more pronounced here that compute per base is not
+necessarily positively correlated with the translocation speed.
 
 
 #figure(
@@ -223,14 +238,20 @@ Experiemnt 87%, , r9
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-Experiment 82%
+We again see the trend where the confidence about the mean accuracy for a
+model of fixed size increases along the translocation speed. It appears to be
+a less pronounced narrowing than for the core 93% trial. The menas for the
+high bracket for the 350 bps and 400 bps speeds is noticeably furthur from the
+target than the others.
 
+== Low Accuracy Level
 #figure(
   image("results/v7_acc82/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 82%, 4000kHz, R9, mostly linear weight distribution],
 )
 
+The relationship is practically the same as the previous two experiments.
 
 #figure(
   image("results/v7_acc82/bracket_accuracy.svg"),
@@ -238,14 +259,18 @@ Experiment 82%
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-Experiemnt exp distr, r9
+The uncertainty with regards to the accuracy estimates shrinks much less
+siginificantly with translocation speed this time.
 
+== Alternative Weight Distribution
 #figure(
   image("results/v7_exp/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 93%, 4000kHz, R9, exp like weight distribution],
 )
 
+The relationship appear the same as all the other experiments, though is most
+similar to the 93% experiment.
 
 #figure(
   image("results/v7_exp/bracket_accuracy.svg"),
@@ -253,14 +278,18 @@ Experiemnt exp distr, r9
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-Experiment r10
+Back up at 93% we see our brackets again showing that strong downward trend in
+variance as the translocation speed increases.
 
+== Different Pore Chemistry
 #figure(
   image("results/v8_r10_4k/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 93%, 4000kHz, R10, mostly linear weight distribution],
 )
 
+Similar results to the R9 chemistry. that little non-monotonicity of the model
+size here is interesting to remark.
 
 #figure(
   image("results/v8_r10_4k/bracket_accuracy.svg"),
@@ -268,14 +297,23 @@ Experiment r10
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-Experiment. 5000kHz sample rate.
+We have much lower variance in the model accuracies yielded here than for the
+original 83% run. We do see some of those mean accuracies deviating quite a
+bit from the target but unlike the medium accuracy experiment, here it is the
+low bracket that is straying.
 
+== Higher Sample Rate
 #figure(
   image("results/v8_r9_5k/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
 )
 
+Now this is very interesting. We have seen moderately small dips in the
+previous experiments in the model size as accuracy is increasing but never
+anything this dramatic. Additionally the samples per base is not monotonic
+here, which is certainly not expected. This is notably different from all the
+other graphs.
 
 #figure(
   image("results/v8_r9_5k/bracket_accuracy.svg"),
@@ -283,7 +321,8 @@ Experiment. 5000kHz sample rate.
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-
+Again is the pattern of the change in variance of the accurcies sampled as
+translocation speed increases.
 
 = Discussion
 
