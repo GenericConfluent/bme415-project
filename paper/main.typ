@@ -176,27 +176,26 @@ the training loss for the CTC-CRF head.]. Then Viterbi is run over the lattice
 to find the most likely sequence (of transitions) which can be used to recover
 the DNA sequence.
 
-Onto data. As previously mentioned our data is synthetically generated, and
-this is done using a tool called squigulator (insert citation). We generated
-1000 reads for ONT's DNA R9.4.1 promethION sequencer (and additiona). 960 reads
-were used for training and 40 were used for validation. Now importantly, what
-we mean by accuracy in this paper. To compute the accuracy for a single read we
-first perform a local alignment using Smith-Waterman #footnote[For mostly
-correct reads it seems saner to use global alignment, but this accuracy
-function needs to work across lower accuracy models for some of the experiments
-and be fair. Consider for example a model that has a tendency to map a whole
-bunch of the initial and final transitions to being null emissions, in such a
-case we would want a local alignment done for fairest scoring.] to compare the
-sequences as fairly as possible. Once we have a local alignment of the
-reference (ground truth) and predicted sequence we can then count the number of
-matches for the read $m$ and consider the number (fixme when I figure out how I
-want to phrase this). Note that because we don't consider the unaligned ends in
-the read accuracy metric (read identity) it is possible for a basecaller
-predicting a subsequence of the reference and achieve 100% accuracy. To ensure
-this isn't happening we compute coverage (the ratio of the reference sequence
-accounted for by the predicted sequence). Our coverage for our runs was well
-into the interval $[0.95, 1.0]$ so it was non issue (NOTE: maybe this should be
-in results).
+Onto data. As previously mentioned our data is synthetically generated, and this
+is done using a tool called squigulator (insert citation). We generated 1000
+reads for ONT's DNA R9.4.1 promethION sequencer (and additiona). 960 reads were
+used for training and 40 were used for validation. Now importantly, what we mean
+by accuracy in this paper. We use a common basecaller accuracy metric
+@rang2018squiggle. To compute the accuracy for a single read we first perform a
+local alignment using Smith-Waterman #footnote[For mostly correct reads it seems
+saner to use global alignment, but this accuracy function needs to work across
+lower accuracy models for some of the experiments and be fair. Consider for
+example a model that has a tendency to map a whole bunch of the initial and
+final transitions to being null emissions, in such a case we would want a local
+alignment done for fairest scoring.] to compare the sequences as fairly as
+possible. Once we have a local alignment of the reference (ground truth) and
+predicted sequence we can then count the number of matches for the read $m$ and
+consider the ratio of correct bases compared to the insertions, deletions,
+incorrect bases, not including any loose ends. Note that because we don't
+consider the unaligned ends in the read accuracy metric (read identity) it is
+possible for a basecaller predicting a subsequence of the reference and achieve
+100% accuracy. To ensure this isn't happening we compute coverage: the ratio of
+the reference sequence accounted for by the predicted sequence. 
 
 There are two pieces to the computational side of the question in a time
 efficient manner that needed to be accounted for: the model and the search. We
@@ -282,6 +281,13 @@ physical hardware producing our signal data to provide us better grounds to
 claim a significant relationship.
 
 = Results
+
+This paper consumed roughly 160 hours of compute time on a 3060 TI in total for
+all runs. About 105 hours were required just the runs that went into computing
+the final experimental results.
+
+Our coverage for our runs was well into the interval $[0.95, 1.0]$ so it was non
+issue (NOTE: maybe this should be in results).
 
 == Core Experiment
 #figure(
