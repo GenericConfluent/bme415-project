@@ -126,7 +126,10 @@ def main():
 
     summary = []
     for bps in sorted(by_bps):
-        configs = sorted(by_bps[bps], key=lambda config: config["budget"])
+        configs = sorted(
+            (c for c in by_bps[bps] if c["seeds"] == 12),
+            key=lambda config: config["budget"],
+        )
         bounds = bracket(configs, argv.acc)
         if bounds is None:
             print(f"WARN: no bracket for {bps} bps arround acc {argv.acc}, will skip.")
