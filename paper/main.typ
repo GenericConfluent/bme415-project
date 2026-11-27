@@ -395,7 +395,7 @@ low bracket that is straying.
 #figure(
   image("results/v8_r9_5k/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 4000kHz, R9, mostly linear weight distribution],
+  caption: [Relative Growth at 93%, 5000kHz, R9, mostly linear weight distribution],
 ) <fig_growth_high_sample>
 
 Now this is very interesting. We have seen moderately small dips in the
@@ -415,9 +415,46 @@ translocation speed increases.
 
 = Discussion
 
+First we should go over the very clear limitations here. Notice that the 95%
+confidence intervals often intersect with the target accuracy. This is a
+significant limitation for this study because it means that the sample means
+for for each of the offending brackets may not actually properly bracket the
+target accuracy level. Thus there is a possibility (quantify) that we are
+significantly over or underestimating the model size at these points. Out of
+all the bracketing for all the experiments there is _only a singular_
+datapoint in @core_bracket where we can have a strong certainty the
+interpolation went well. This poses a significant barier to pulling any useful
+result out of this data, though is somewhat mitigated by the fact that we ran
+multiple experiments of the same variety and saw virtually the same outcome in
+each.
+
+A second problematic limitation is the experiment for higher sample rate. The
+results are different enough to be interesting but there are potential problems
+data generated for the higher sample rate because `--sample-rate` is listed as
+a developer option on the squigulator documentation and "[is] not much tested."
+@squigulator_man Remark again the sbp on @fig_growth_high_sample, we know
+theoretically that this curve should be $"Hz" / "bps"$ and our sample rate is
+constant within each experiment. $5000000/"bps"$ is a convex function but that
+doesn't show up clearly in the data, and the sbp graph appears nearly linear
+here as opposed to the gentle curve it has in the other experiments.
+
+Another limitation was the fact that only the convolutional layer size (i.e.
+the number of kernels) was varied accross model sizes. Kernel stride, kernel
+sizes, etc, were set as constants during all of the trials. And particularly as
+the information for a base begins to get spread across larger and larger number
+of samples a fixed kernel size can become a problem (though can be mitigated by
+additional convolutional layers). Note that both translocation speed and the
+sampling rate both clearly impact the spb (we already outlined the simple
+theoretical computation). So for @fig_growth_high_sample it could also possibly
+be the case that the simultaneous hike in the sample rate at the slow 250 bps
+translocation speed spreading the information across a large number of bases is
+what causes the model grow larger middle layers in order to fully integrate all
+the information for a single base over the course of additional layers.
+
+
 The hypothesis was incorrect. Translocation speed and compute required to
 basecall a single base are related, but their relationship is non-monotonic.
-It does seem to yet be convex though. 
+It does seem to yet be convex still. (FIXME: Justify with statistics)
 
 Rather than determining the particular function, we can instead just remember
 that our FLOPs per base is computed as the product of the model size and the
@@ -425,18 +462,16 @@ samples per base.
 
 With regards to the inconsistency of the samples/base in
 @fig_growth_high_sample compared to all the other experiments we should note
-that our samples / base are computed practically in each scenario on the
+that our samples per base are computed practically in each scenario on the
 actual data we had (i.e. we counted all of the samples and all of the bases
 and used that to measure the samples per base). It is very easy to
 theoretically derive this function, it is simply $"sample_rate" / "bps"$ and
 given that we hold sample rate constant within each experiment it makes sense
 that we see a graph. The discreptancy may be due to the fact that
-`--sample-rate` is listed as a developer option on the squigulator docs and
-"[is] not much tested." @squigulator_man
 
-Now the FLOPs per sample (model size) metric is fully determined by the data
-and the search, and thus it is strongly related to the loss surface defined by
-the model (which is what we're trying to leverange to our advantage). One would
+The FLOPs per sample (model size) metric is fully determined by the data and
+the search, and thus it is strongly related to the loss surface defined by the
+model (which is what we're trying to leverange to our advantage). One would
 expect model size to grow nicely with the translocation speed but
 @fig_growth_high_sample (and to a much lesser extent @fig_growth_pore_chem and
 @fig_growth_moderate_acc) seem to suggest that moving too slowly through the
@@ -444,10 +479,13 @@ pore is hard for the model. Upon furthur inspection this makes sense. The
 number of kernels in a convolutional layer is not the only thing to its
 parameterization, we must also supply the kernel sizes the stride. When
 processing samples drawn from a slowly translocating DNA molecule the samples
-affected by a single base span a much larger portion of the read.
-
-For that reason its hard to state for certain the model size does or doesn't
+affected by a single base span a much larger portion of the read. For that
+reason its hard to be certain certain the model size does or doesn't
 monotonically increase with the translocation speed.
+
+While it is evident that translocation speed and compute per base are related,
+it is difficult to say what exactly that relationship is. It is difficult even
+to know wether or not 
 
 = Conclusions
 
