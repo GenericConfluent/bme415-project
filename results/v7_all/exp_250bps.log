@@ -35,3 +35,13 @@
 2026-11-25 16:04:53   queued budget 3991 seeds [11]
 2026-11-25 16:18:31   exp_neg_last5 budget     3991  widths [17, 12, 8, 6, 5]          params    34731  FLOPs/base    2.1e+05  acc 0.9334 sem 0.0016 ci [0.9304, 0.9365] n=12 above  cov 0.997
 2026-11-25 16:18:31   queued budget 3737 seeds [0, 1, 2]
+2026-11-25 16:31:51   queued budget 3737 seeds [3, 4]
+2026-11-25 16:41:35   queued budget 3737 seeds [5, 6]
+2026-11-25 16:53:09   queued budget 3737 seeds [7, 8]
+2026-11-25 17:05:19   queued budget 3737 seeds [9, 10]
+2026-11-25 17:19:34   queued budget 3737 seeds [11]
+2026-11-25 17:26:14   exp_neg_last5 budget     3737  widths [17, 11, 8, 6, 5]          params    34471  FLOPs/base   2.08e+05  acc 0.9155 sem 0.0083 ci [0.8993, 0.9317] n=12 unresolved  cov 0.997
+2026-11-25 17:26:14   exp_neg_last5 budget     3737  widths [17, 11, 8, 6, 5]          params    34471  FLOPs/base   2.08e+05  acc 0.9155 sem 0.0083 ci [0.8993, 0.9317] n=12 unresolved  cov 0.997
+2026-11-25 17:26:14   exp_neg_last5 budget     3991  widths [17, 12, 8, 6, 5]          params    34731  FLOPs/base    2.1e+05  acc 0.9334 sem 0.0016 ci [0.9304, 0.9365] n=12 above  cov 0.997
+2026-11-25 17:26:14   exp_neg_last5: target 0.93 crossed between budgets 3737 (0.9155) and 3991 (0.9334): FLOPs/base 2.095e+05 [95% 2.081e+05, 2.097e+05]
+2026-11-25 17:26:14 [250 bps] DONE: budget 3941 widths [17, 12, 8, 6, 5] acc 0.9300 ± 0.0000 (n=24, interpolated, converged=True) FLOPs/base 2.095e+05

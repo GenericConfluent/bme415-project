@@ -1,0 +1,4 @@
+2026-11-25 23:21:44 [400 bps] searching 'linear_neg_last5' for accuracy >= 0.82 (platform dna-r10-prom-4k, start 2000, tol 0.001, bracket True, interpolate True)
+2026-11-25 23:21:44 [400 bps] grid probe 'linear_neg_last5' platform dna-r10-prom-4k: budgets [10000, 30000] x seeds [0, 1, 2]
+2026-11-25 23:48:17   linear_neg_last5 budget    10000  widths [22, 19, 16, 12, 5]          FLOPs/base   1.56e+05  acc 0.8068 sem 0.0087 range [0.7894, 0.8171] n=3
+2026-11-25 23:51:17   linear_neg_last5 budget    30000  widths [39, 34, 28, 21, 5]          FLOPs/base   2.38e+05  acc 0.8338 sem 0.0013 range [0.8313, 0.8358] n=3

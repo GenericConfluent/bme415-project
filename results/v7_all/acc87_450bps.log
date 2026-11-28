@@ -22,3 +22,21 @@
 2026-11-25 15:52:25   queued budget 10678 seeds [3, 4]
 2026-11-25 16:04:33   queued budget 10678 seeds [5, 6]
 2026-11-25 16:16:42   queued budget 10678 seeds [7, 8]
+2026-11-25 16:28:49   queued budget 10678 seeds [9, 10]
+2026-11-25 16:41:00   queued budget 10678 seeds [11]
+2026-11-25 16:47:07   linear_neg_last4 budget    10678  widths [23, 20, 17, 12, 4]        params    36271  FLOPs/base   1.25e+05  acc 0.8679 sem 0.0048 ci [0.8584, 0.8774] n=12 unresolved  cov 0.997
+2026-11-25 16:47:07   queued budget 11034 seeds [0, 1, 2]
+2026-11-25 17:02:01   queued budget 11034 seeds [3, 4]
+2026-11-25 17:16:39   queued budget 11034 seeds [5, 6]
+2026-11-25 17:23:04   linear_neg_last4 budget    11034  widths [23, 20, 17, 13, 4]        params    36461  FLOPs/base   1.26e+05  acc 0.8581 sem 0.0061 ci [0.8462, 0.8699] n=7  below  cov 0.997
+2026-11-25 17:23:04   queued budget 11216 seeds [0, 1, 2]
+2026-11-25 17:33:30   queued budget 11216 seeds [3, 4]
+2026-11-25 17:38:47   queued budget 11216 seeds [5, 6]
+2026-11-25 17:44:54   queued budget 11216 seeds [7, 8]
+2026-11-25 17:57:11   queued budget 11216 seeds [9, 10]
+2026-11-25 18:02:30   queued budget 11216 seeds [11]
+2026-11-25 18:05:58   linear_neg_last4 budget    11216  widths [23, 21, 17, 13, 4]        params    36868  FLOPs/base   1.27e+05  acc 0.8697 sem 0.0047 ci [0.8606, 0.8789] n=12 unresolved  cov 0.997
+2026-11-25 18:05:58   linear_neg_last4 budget    11216  widths [23, 21, 17, 13, 4]        params    36868  FLOPs/base   1.27e+05  acc 0.8697 sem 0.0047 ci [0.8606, 0.8789] n=12 unresolved  cov 0.997
+2026-11-25 18:05:58   linear_neg_last4 budget    11402  widths [24, 21, 17, 13, 4]        params    37109  FLOPs/base   1.28e+05  acc 0.8718 sem 0.0035 ci [0.8650, 0.8787] n=12 unresolved  cov 0.997
+2026-11-25 18:05:58   linear_neg_last4: target 0.87 crossed between budgets 11216 (0.8697) and 11402 (0.8718): FLOPs/base 1.273e+05 [95% 1.272e+05, 1.282e+05]
+2026-11-25 18:05:58 [450 bps] DONE: budget 11238 widths [24, 21, 17, 13, 4] acc 0.8700 ± 0.0000 (n=24, interpolated, converged=True) FLOPs/base 1.273e+05

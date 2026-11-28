@@ -26,3 +26,33 @@
 2026-11-25 15:55:21   queued budget 33416 seeds [11]
 2026-11-25 16:07:35   exp_neg_last5 budget    33416  widths [51, 36, 25, 17, 5]        params    64199  FLOPs/base   2.55e+05  acc 0.9278 sem 0.0011 ci [0.9255, 0.9300] n=12 unresolved  cov 0.997
 2026-11-25 16:07:35   queued budget 43441 seeds [0, 1, 2]
+2026-11-25 16:19:47   exp_neg_last5 budget    43441  widths [59, 41, 28, 20, 5]        params    74285  FLOPs/base   2.96e+05  acc 0.9338 sem 0.0012 ci [0.9314, 0.9362] n=3  above  cov 0.997
+2026-11-25 16:19:47   queued budget 38101 seeds [0, 1, 2]
+2026-11-25 16:42:26   queued budget 38101 seeds [3, 4]
+2026-11-25 16:53:12   queued budget 38101 seeds [5, 6]
+2026-11-25 17:14:40   queued budget 38101 seeds [7, 8]
+2026-11-25 17:26:38   queued budget 38101 seeds [9, 10]
+2026-11-25 17:32:44   queued budget 38101 seeds [11]
+2026-11-25 17:35:48   exp_neg_last5 budget    38101  widths [55, 38, 27, 18, 5]        params    68766  FLOPs/base   2.73e+05  acc 0.9284 sem 0.0012 ci [0.9261, 0.9307] n=12 unresolved  cov 0.997
+2026-11-25 17:35:48   queued budget 40683 seeds [0, 1, 2]
+2026-11-25 17:41:55   queued budget 40683 seeds [3, 4]
+2026-11-25 17:47:58   queued budget 40683 seeds [5, 6]
+2026-11-25 17:56:01   exp_neg_last5 budget    40683  widths [57, 40, 27, 19, 5]        params    71653  FLOPs/base   2.85e+05  acc 0.9333 sem 0.0015 ci [0.9303, 0.9363] n=7  above  cov 0.997
+2026-11-25 17:56:01   queued budget 39371 seeds [0, 1, 2]
+2026-11-25 18:00:18   queued budget 39371 seeds [3, 4]
+2026-11-25 18:06:22   queued budget 39371 seeds [5, 6]
+2026-11-25 18:09:33   queued budget 39371 seeds [8]
+2026-11-25 18:12:35   queued budget 39371 seeds [9, 10]
+2026-11-25 18:15:40   queued budget 39371 seeds [11]
+2026-11-25 18:16:44   exp_neg_last5 budget    39371  widths [56, 39, 27, 18, 5]        params    70054  FLOPs/base   2.79e+05  acc 0.9298 sem 0.0015 ci [0.9268, 0.9327] n=12 unresolved  cov 0.997
+2026-11-25 18:16:44   queued budget 40022 seeds [0, 1, 2]
+2026-11-25 18:21:50   exp_neg_last5 budget    40022  widths [57, 39, 27, 19, 5]        params    70782  FLOPs/base   2.82e+05  acc 0.9340 sem 0.0011 ci [0.9318, 0.9362] n=3  above  cov 0.997
+2026-11-25 18:21:50   queued budget 39695 seeds [0, 1, 2]
+2026-11-25 18:27:18   queued budget 39695 seeds [3, 4]
+2026-11-25 18:29:36   queued budget 39695 seeds [5, 6]
+2026-11-25 18:34:19   exp_neg_last5 budget    39695  widths [56, 39, 27, 19, 5]        params    70343  FLOPs/base    2.8e+05  acc 0.9331 sem 0.0015 ci [0.9301, 0.9361] n=7  above  cov 0.997
+2026-11-25 18:34:19   exp_neg_last5 budget    39371  widths [56, 39, 27, 18, 5]        params    70054  FLOPs/base   2.79e+05  acc 0.9298 sem 0.0015 ci [0.9268, 0.9327] n=12 unresolved  cov 0.997
+2026-11-25 18:34:19   queued budget 39695 seeds [8, 9, 10, 11]
+2026-11-25 18:40:16   exp_neg_last5 budget    39695  widths [56, 39, 27, 19, 5]        params    70343  FLOPs/base    2.8e+05  acc 0.9322 sem 0.0012 ci [0.9298, 0.9346] n=12 unresolved  cov 0.997
+2026-11-25 18:40:16   exp_neg_last5: target 0.93 crossed between budgets 39371 (0.9298) and 39695 (0.9322): FLOPs/base 2.788e+05 [95% 2.787e+05, 2.798e+05]
+2026-11-25 18:40:16 [400 bps] DONE: budget 39399 widths [56, 39, 27, 19, 5] acc 0.9300 ± 0.0000 (n=24, interpolated, converged=True) FLOPs/base 2.788e+05

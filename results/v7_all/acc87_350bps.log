@@ -26,3 +26,12 @@
 2026-11-25 16:01:27   linear_neg_last4 budget     3278  widths [12, 11, 9, 7, 4]          params    28913  FLOPs/base   1.18e+05  acc 0.8802 sem 0.0050 ci [0.8704, 0.8901] n=4  above  cov 0.997
 2026-11-25 16:01:27   queued budget 3172 seeds [0, 1, 2]
 2026-11-25 16:10:37   queued budget 3172 seeds [3, 4]
+2026-11-25 16:19:45   queued budget 3172 seeds [5, 6]
+2026-11-25 16:31:25   queued budget 3172 seeds [7, 8]
+2026-11-25 16:44:56   queued budget 3172 seeds [9, 10]
+2026-11-25 16:55:07   queued budget 3172 seeds [11]
+2026-11-25 17:04:37   linear_neg_last4 budget     3172  widths [12, 11, 9, 6, 4]          params    28795  FLOPs/base   1.17e+05  acc 0.8736 sem 0.0040 ci [0.8658, 0.8814] n=12 unresolved  cov 0.997
+2026-11-25 17:04:37   linear_neg_last4 budget     3070  widths [12, 10, 9, 6, 4]          params    28581  FLOPs/base   1.16e+05  acc 0.8648 sem 0.0050 ci [0.8550, 0.8746] n=12 unresolved  cov 0.997
+2026-11-25 17:04:37   linear_neg_last4 budget     3172  widths [12, 11, 9, 6, 4]          params    28795  FLOPs/base   1.17e+05  acc 0.8736 sem 0.0040 ci [0.8658, 0.8814] n=12 unresolved  cov 0.997
+2026-11-25 17:04:37   linear_neg_last4: target 0.87 crossed between budgets 3070 (0.8648) and 3172 (0.8736): FLOPs/base 1.17e+05 [95% 1.165e+05, 1.174e+05]
+2026-11-25 17:04:37 [350 bps] DONE: budget 3130 widths [12, 11, 9, 6, 4] acc 0.8700 ± 0.0000 (n=24, interpolated, converged=True) FLOPs/base 1.17e+05
