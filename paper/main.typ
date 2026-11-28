@@ -140,13 +140,13 @@ Size is a scalar value, and to fully parameterize a network from a scalar we
 need to impose some additional assumptions to constrain the model in a way that
 allows us to cleanly map a single scalar to a single model topology. We solve
 this problem by adopting a fixed number of convolutional layers and then
-choosing some distribution function keept constant across all translocation
+choosing some distribution function kept constant across all translocation
 speeds that specifies how parameters should be allocated across the model.
 
 With that problem solved we needed to figure out what the network should output
 and how it ought to be trained. Fortunately, Oxford Nanopore Technologies
 (ONT), the company that produces the nanopores our synthetic data is generated
-for, provides a python training framework called Bonito with many utilities and
+for, provides a Python training framework called Bonito with many utilities and
 some base models. The model is a simplified version of Bonito's provided
 models, in that it removes the sequence model (LSTM/Transformer) in the middle
 of the layer stack #footnote[More similar to the LSTM based models since the
@@ -160,7 +160,7 @@ out of the CTC-CRF head. The encoder is trained as a function to map from a
 vector of chunk/window of samples to a state lattice. The original array of
 samples (the ionic current values sampled at a particular rate from the
 nanopore sequencer as the DNA strand translocates through the pore) is sliced
-up into many overlapping chunks and each of those chunks is then fed to the the
+up into many overlapping chunks and each of those chunks is then fed to the
 model and becomes the weights for a layer in the state lattice describing the
 possible sequences the read could correspond to. Conceptually each state in the
 layer is bijectively mapped to a 5-mer (so we have $4^5$ states per layer), and
@@ -203,20 +203,20 @@ have already accounted for the model, which gives us a framework for computing
 the FLOPs/sample for a particular model size on a set of data. It introduces a
 new problem though because we need our accuracy to be consistent across all our
 translocation speeds and our model sizes may be different from speed to speed.
-This becomes much more of a problem when considering the fact that we need
+This becomes much more of a problem when considering the fact that we need to
 *find* a model that hits the target accuracy, and after training a model what
 we ultimately end up with is in fact not the actual accuracy of a model for
 that size but only a sample of the accuracy. Accuracy here is a stochastic
 process of the model size, and for a different initialization of the weights we
 could have obtained different accuracy for that same size. This coupled with
-the fact training a basecaller is a relatively expensive operation (on the
+the fact that training a basecaller is a relatively expensive operation (on the
 order of minutes even with GPU acceleration) our search starts to become a very
-expensive endevour. How can we go about it efficiently?
+expensive endeavour. How can we go about it efficiently?
 
 Consider the model a blackbox for the moment, we have a way to construct a
 model from a scalar size input and then compute accuracy for it using our data.
 For a model of a given size each accuracy we sample is going to be expensive so
-a linear search over model size is not desireable. To address this we can take
+a linear search over model size is not desirable. To address this we can take
 advantage of a nice property of model size: increasing the model size will not
 reduce the accuracy achievable on the model. (Technically in the classical
 regime this is not exactly true since once you hit a certain point in training
@@ -226,8 +226,8 @@ achievable on the evaluation set.) The monotonicity of accuracy as a function
 of model size means we may leverage the bisection method (binary search in
 continuous domain) to find the model size which achieves a particular accuracy.
 Of course to initialize a bisection two bounds on the continuous domain are
-required. Its easy to find a lower bound parameter budget that cannot achieve
-the target accuracy, we can then take that and grow iteratively grow it by some
+required. It is easy to find a lower bound parameter budget that cannot achieve
+the target accuracy, we can then take that and grow it iteratively by some
 factor (exponentially) to quickly find a model size that is able to overshoot
 the target accuracy. Then once this initial bracketing is done we can perform
 the bisection search stopping when the sampled accuracy is within some
@@ -243,42 +243,42 @@ in the bracketing stage a model could get unlucky and sample an unusually high
 accuracy which a model of that particular size would not on average be able to
 achieve causing many bisection iterations to be run.) The method we use to
 mitigate this issue is to compute a 95% confidence interval over our multiple
-accuracy samples ensure that when terminating bracketing or the bisection that
+accuracy samples and ensure that when terminating bracketing or the bisection that
 the target accuracy lies outside of the confidence interval. In fact this
 approach also gives us a nice way to sample a variable number of accuracies
 when searching. #footnote[The intuition for this being that if the model size yields an
   accuracy of 40% and the target is 90%, one could be confident the target is not
   achievable by the model size in question.]
 
-There is another fundamental limitation of our search which that even when
-accuracy is a nice strictly increasing function of the model size when we are
-sampling. Consider first that $s in ZZ^+$, it adopts a finite number of values
-and must change in discrete steps. There is no guarantee that there exists an
-$s$ such that $E[A] = t$. Perhaps there are model sizes which can get
-reasonably close to the target, but ideally we don't want any error with
-regards to our estimate of the model size. To resolve this issue we can turn to
-interpolation. Rather than needing to train a model of size $s$ of accuracy
-exactly $t$ within some tolerance we can instead get reasonably close to the
-target from either side and then linearly interpolate between the two values
-#footnote[Here we could have opted to observe the curve of accuracy with
-  respect to model size, but given miniscule scale over which we are operating
-  any resonably smooth curve can be more than fairly approximated linearly.]
-Interpolation can also help offset the computational burden quite a bit because
-models the search doesn't need to sample as many times to get within a minicule
-tolerance of the target (though as stated this may or may not be possible).
+Another trouble encountered by the search is accuracy is not a nice strictly
+increasing function of the model size when we are sampling. Consider first that
+$s in ZZ^+$, it adopts a finite number of values and must change in discrete
+steps. There is no guarantee that there exists an $s$ such that $E[A] = t$.
+Perhaps there are model sizes which can get reasonably close to the target, but
+ideally we don't want any error with regards to our estimate of the model size.
+To resolve this issue we can turn to interpolation. Rather than needing to train
+a model of size $s$ of accuracy exactly $t$ within some tolerance we can instead
+get reasonably close to the target from either side and then linearly
+interpolate between the two values #footnote[Here we could have opted to observe
+the curve of accuracy with respect to model size, but given miniscule scale over
+which we are operating any reasonably smooth curve can be more than fairly
+approximated linearly.] Interpolation can also help offset the computational
+burden quite a bit because models the search doesn't need to sample as many
+times to get within a tolerance of the target (though as stated this
+may or may not be possible).
 
 Finally if we were only to investigate one particular model configuration and
 setup we would have grounds to claim any consistent relationship between
 translocation speed and basecaller compute. Thus in addition to to the core
 experiment (which the previous paragraphs assumed when explaining methodology)
-we perfrom additional sweeps changing one additional parameter to verify
-wether or not we have a relationship only under particular conditions.
-Specifically we test two additional target accuracies, an alternative method
-of distributing weights throughout the conv layers (according to a normalized
-graph of $e^(-x)$), a different underlying pore chemistry, and a higher
-sampling rate. These cover both aspects of the computational model and of the
-physical hardware producing our signal data to provide us better grounds to
-claim a significant relationship.
+we perform additional sweeps changing one additional parameter to verify whether
+or not we have a relationship only under particular conditions. Specifically we
+test two additional target accuracies, an alternative method of distributing
+weights throughout the conv layers (according to a normalized graph of
+$e^(-x)$), a different underlying pore chemistry, and a higher sampling rate.
+These cover both aspects of the computational model and of the physical hardware
+producing our signal data to provide us better grounds to claim a significant
+relationship.
 
 = Results
 
