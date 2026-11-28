@@ -7,7 +7,7 @@ name = "basecaller"
 version = "0.1.0"
 description = "Systematic measurement of compute required for generic basecaller by size"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     # Basecaller and plotting
     "ont-bonito>=1.1.0",
@@ -17,8 +17,15 @@ dependencies = [
     # Orchestrator
     "fastapi>=0.165.0",
     "pydantic>=2.14.4",
-    "uvicorn>=0.54.0"
+    "uvicorn>=0.54.0",
+    "requests>=2.32",
+    "polars>=1.44.2",
 ]
+
+[tool.uv]
+# bonito pins ont-koi (ONT's CUDA kernels), which only ships Linux x86_64 wheels.
+# Elsewhere (e.g. Apple Silicon) basecaller.crf_torch stands in for it.
+override-dependencies = ["ont-koi==0.6.5; sys_platform == 'linux'"]
 
 [dependency-groups]
 test = ["pytest>=8.0"]

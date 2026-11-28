@@ -145,6 +145,8 @@ network-based basecaller is trained and tested on the generated data. The model 
 speed to approach a consistent target accuracy, and the computational cost is estimated in terms of FLOPs.
 The FLOPs per base are then compared across the different speeds to evaluate their correlation.
 
+The code for this project may be acessed at #link("https://github.com/GenericConfluent/bme415-project")
+
 = Methodology
 
 From this point onwards _spb_ is a abbreviation for samples per base, _fps_
@@ -640,5 +642,4 @@ data we may be more certain brackets the target accuracy.
 #acks[ Used Claude Code for writing code and for the purposes of monitoring and
   dispatching training runs. ]
 
-= References
 #bibliography("nanopore.bib")
