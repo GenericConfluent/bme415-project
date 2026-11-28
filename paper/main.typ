@@ -37,9 +37,30 @@
     ),
   ),
   abstract: [
-    This guide shows how to write an ACM-style paper with faithful-acmart.
-    It explains the document settings and demonstrates headings, figures, tables, equations, citations, and theorems.
-    Open its source file, main.typ, to copy or change an example.
+    Nanopore sequencing produces raw electrical signals, which
+    must be transformed into DNA sequences in a computational
+    process known as basecalling.
+    Because DNA translocates through the nanopore at different
+    speeds, the number of measurements per base varies. This
+    may change the amount of computation required for obtaining
+    a fixed basecalling accuracy.
+    In this study, we investigate the impact of DNA translocation
+    speed on computational cost. Specifically, we analyse the
+    relationship between the speed of the DNA strand through
+    the pore and the computation required to basecall a single
+    base, in FLOPs, at a fixed level of accuracy.
+    We use Squigulator to generate nanopore signals from E. coli
+    at five different translocation speeds, between 250 and
+    450 bp/s. We build a neural network basecaller and train it
+    on each speed and fix its model size to reach target
+    accuracy levels of 93%, 87%, and 82%.
+    The results show that compute per base does not scale
+    linearly with translocation speed. On the other hand,
+    changing the sampling rate generates a different pattern.
+    The basecalling computational cost is therefore affected
+    not only by translocation speed, but also by other factors
+    such as sampling rate, target basecalling accuracy and
+    the choice of basecalling model.
   ],
   keywords: ("Scaling", "Basecalling", "Translocation Speed", "Compute"),
 )
@@ -255,14 +276,14 @@ causing many bisection iterations to be run.) The method we use to mitigate this
 issue is to compute a 95% confidence interval over our multiple accuracy samples
 and ensure that when terminating bracketing or the bisection that the target
 accuracy lies between the means of each bracket #footnote[In retrospect, we
-should have kept sampling seeds until the confidence interval did not intersect
-with the target accuracy and used non-intersection as a criteria for stopping.
-The negative consequences of not doing this will be noted later on.]. In fact
+  should have kept sampling seeds until the confidence interval did not intersect
+  with the target accuracy and used non-intersection as a criteria for stopping.
+  The negative consequences of not doing this will be noted later on.]. In fact
 this approach also gives us a nice way to sample a variable number of accuracies
 when doing the initial search so as not to waste on measuring the accuracy of
 models very far from the target. #footnote[The intuition for this being that if
-the model size yields an accuracy of 40% and the target is 90%, one could be
-confident the target is not achievable by the model size in question.]
+  the model size yields an accuracy of 40% and the target is 90%, one could be
+  confident the target is not achievable by the model size in question.]
 
 Another trouble encountered by the search is accuracy is not a nice strictly
 increasing function of the model size when we are sampling. Consider first that
@@ -422,7 +443,7 @@ This experiment reduced the fixed last layer to 3.
   image("results/v7_acc82/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 82%, 4 kHz, R9, mostly linear weight
-  distribution],
+    distribution],
 )
 #coverage-table(
   "results/v7_acc82/summary.csv",
