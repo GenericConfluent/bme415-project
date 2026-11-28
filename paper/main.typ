@@ -126,16 +126,17 @@ The FLOPs per base are then compared across the different speeds to evaluate the
 In order to determine the relationship between DNA translocation speed through
 the nanopore and the compute required to resolve each base from a read we first
 need a good way to address the fundamental hurdle that is parameterizing a
-basecalling algorithm on size. Obviously there is not going to be a clean way
-to do this for discrete algorithms (name-non ML basecalling algorithms here),
-but with in neural networks we find a clean solution. Most production
-basecallers are deep-neural networks at the moments (including additionaly
-components like transformers) (insert citation, just look at the ONT lineup),
-and so both in terms of result applicability and computational efficiency
-(compared to say trying to do something with program synthesis) using a neural
-network parameterized on size is the most natural research direction. So to
-begin we have a neural network parameterized on size which we expect to yield a
-given accuracy level.
+basecalling algorithm on size. There are a number of basecalling algorithms
+#cite(<hammad2025nanopore>, <timp2012dna>) but there is not going to be a clean
+way to get the all to perform at some target accuracy and modify their compute
+accross various translocation speeds. In neural networks we find a clean
+solution. Most production basecallers are deep-neural networks at the moments
+(including additionaly components like transformers) (insert citation, just look
+at the ONT lineup), and so both in terms of result applicability and
+computational efficiency (compared to say trying to do something with program
+synthesis) using a neural network parameterized on size is the most natural
+research direction. So to begin we have a neural network parameterized on size
+which we expect to yield a given accuracy level.
 
 Size is a scalar value, and to fully parameterize a network from a scalar we
 need to impose some additional assumptions to constrain the model in a way that
@@ -286,7 +287,7 @@ This paper consumed roughly 160 hours of compute time on a 3060 TI in total for
 all runs. About 105 hours were required just the runs that went into computing
 the final experimental results. In total 12 seeds were sampled to estimate the
 accuracy for each of the models (i.e. we randomly initialized and re-trained 12
-times for our accuracy estimate.)
+times for our accuracy estimate.) 
 
 For each of the experiments we provide a graph to show the fpb breakdown by
 component (i.e. spb and fps) in addition to the 95% confidence intervals for
@@ -294,18 +295,53 @@ the two models bracketing our target model. Then in tabular form we provide the
 coverage metric used to show that the models were not gaming the accuracy
 metric.
 
+#let fmt-pct(s, digits: 2) = {
+  let v = calc.round(float(s) * 100, digits: digits)
+  let (whole, ..frac) = str(v).split(".")
+  let frac = frac.at(0, default: "")
+  whole + "." + frac + "0" * (digits - frac.len())
+}
+#let coverage-table(path, caption) = {
+  let rows = csv(path, row-type: dictionary)
+  figure(
+    tabular(
+      columns: 5,
+      header-rows: 2,
+      align: (left,) + (right,) * 4,
+      toprule(),
+      table.cell(rowspan: 2, align: horizon)[Speed (bps)],
+      table.cell(colspan: 2, align: center)[Low bracket],
+      table.cell(colspan: 2, align: center)[High bracket],
+      midrule(start: 1, end: 3),
+      midrule(start: 3, end: 5),
+      [Min], [Max], [Min], [Max],
+      midrule(),
+      ..rows
+        .map(r => (
+          r.bps,
+          fmt-pct(r.lo_min_coverage),
+          fmt-pct(r.lo_max_coverage),
+          fmt-pct(r.hi_min_coverage),
+          fmt-pct(r.hi_max_coverage),
+        ))
+        .flatten(),
+      bottomrule(),
+    ),
+    placement: none,
+    caption: caption,
+  )
+}
+
 == Core Experiment
 #figure(
   image("results/v3_base/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 4 kHz, R9, mostly linear weight distribution],
-)
-#let core_data = csv("results/v3_base/summary.csv")
-#table(
-  columns: core_data.first().len(),
-  ..core_data.flatten()
-)
+  caption: [Relative growth of model size, base information spread, and compute
+  per base (93% 4 kHz, R9, mostly linear weight distribution)],
+) <fig_core_growth>
 
+#coverage-table("results/v3_base/summary.csv")[Min and max coverage across
+seeds for the bracketing models (93%, 4 kHz, R9, mostly linear weights).] <tab_core_covs>
 
 Looking at the model size as we would expect the model size we need to achieve
 the 93% grows, and in fact it grows at a super-linear rate with respect to the
@@ -319,9 +355,9 @@ translocatoin speed.
   image("results/v3_base/bracket_accuracy.svg"),
   placement: none,
   caption: [Accuracy Uncertainty for each translocation speed],
-) <core_bracket>
+) <fig_core_bracket>
 
-@core_bracket shows us the mean accuracies achieved by each of the straddling
+@fig_core_bracket shows us the mean accuracies achieved by each of the straddling
 models we use for interpolation to determine the model size which achieves the
 target accruacy exactly. In addition to showing the mean accuracy of all 12
 seeds for the model the plot also shows the 95% confidence interval to denote
@@ -335,11 +371,10 @@ we sample the same number of seeds for each model.
   placement: none,
   caption: [Relative Growth at 87%, 4 kHz, R9, mostly linear weight distribution],
 ) <fig_growth_moderate_acc>
-#let moderate_acc_data = csv("results/v7_acc87/summary.csv")
-#table(
-  columns: moderate_acc_data.first().len(),
-  ..moderate_acc_data.flatten()
-)
+
+#coverage-table("results/v7_acc87/summary.csv")[Min and max coverage across
+seeds for the bracketing models (87%, 4 kHz, R9, mostly linear weights).]
+<tab_covs_moderate_acc>
 
 The non-linear relationship seems to roughly hold for a small drop in the
 target accuracy. It is much more pronounced here that compute per base is not
@@ -364,11 +399,7 @@ target than the others.
   placement: none,
   caption: [Relative Growth at 82%, 4 kHz, R9, mostly linear weight distribution across 3 conv layers],
 )
-#let low_acc_data = csv("results/v7_acc82/summary.csv")
-#table(
-  columns: low_acc_data.first().len(),
-  ..low_acc_data.flatten()
-)
+#coverage-table("results/v7_acc82/summary.csv")[Min and max coverage across seeds for the bracketing models (82%, 4 kHz, R9, mostly linear weights).] <tab_cov_v7_acc82>
 
 The relationship is practically the same as the previous two experiments.
 
@@ -387,11 +418,7 @@ siginificantly with translocation speed this time.
   placement: none,
   caption: [Relative Growth at 93%, 4 kHz, R9, exp like weight distribution],
 )
-#let alt_weight_data = csv("results/v7_exp/summary.csv")
-#table(
-  columns: alt_weight_data.first().len(),
-  ..alt_weight_data.flatten()
-)
+#coverage-table("results/v7_exp/summary.csv")[Min and max coverage across seeds for the bracketing models (93%, 4 kHz, R9, exp-like weights).] <tab_cov_v7_exp>
 
 The relationship appear the same as all the other experiments, though is most
 similar to the 93% experiment.
@@ -409,14 +436,11 @@ variance as the translocation speed increases.
 #figure(
   image("results/v8_r10_4k/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 4 kHz, R10, mostly linear weight distribution],
+  caption: [Relative Growth at 82%, 4 kHz, R10, mostly linear weight distribution],
 ) <fig_growth_pore_chem>
 
-#let pore_chem_data = csv("results/v8_r10_4k/summary.csv")
-#table(
-  columns: pore_chem_data.first().len(),
-  ..pore_chem_data.flatten()
-)
+#coverage-table("results/v8_r10_4k/summary.csv")[Min and max coverage across
+seeds for the bracketing models (82%, 4 kHz, R10, mostly linear weights).] <tab_cov_v8_r10_4k>
 
 Similar results to the R9 chemistry. that little non-monotonicity of the model
 size here is interesting to remark.
@@ -438,17 +462,12 @@ low bracket that is straying.
   placement: none,
   caption: [Relative Growth at 93%, 5kHz, R9, mostly linear weight distribution],
 ) <fig_growth_high_sample>
-#let high_sample_data = csv("results/v8_r9_5k/summary.csv")
-#table(
-  columns: high_sample_data.first().len(),
-  ..high_sample_data.flatten()
-)
+#coverage-table("results/v8_r9_5k/summary.csv")[Min and max coverage across seeds for the bracketing models (93%, 5 kHz, R9, mostly linear weights).] <tab_cov_v8_r9_5k>
 
-Now this is very interesting. We have seen moderately small dips in the
-previous experiments in the model size as translocation speed is increasing but
-never anything this dramatic. Additionally the samples per base is not
-monotonic here, which is certainly not expected. This is notably different from
-all the other graphs.
+Now this is very interesting. We have seen moderately small dips in the previous
+experiments in the model size as translocation speed is increasing but never
+anything this dramatic. Additionally the derivative of samples per base is
+strangely nearly linear here, a notable difference from all the other graphs.
 
 #figure(
   image("results/v8_r9_5k/bracket_accuracy.svg"),
@@ -468,7 +487,7 @@ for for each of the offending brackets may not actually properly bracket the
 target accuracy level. Thus there is a possibility (quantify) that we are
 significantly over or underestimating the model size at these points. Out of
 all the bracketing for all the experiments there is _only a singular_
-datapoint in @core_bracket where we can have a strong certainty the
+datapoint in @fig_core_bracket where we can have a strong certainty the
 interpolation went well. This poses a significant barier to pulling any useful
 result out of this data, though is somewhat mitigated by the fact that we ran
 multiple experiments of the same variety and saw virtually the same outcome in
@@ -511,17 +530,23 @@ have been better to generate more reads, say 10000, for a larger eval set. This
 would have perhaps also helped with the granularity of the accuracy function
 aswell.
 
-Our hypothesis was that for a fixed accuracy level the fpb would monotonically
-increase with translocation speed (which implicitly states that fps and bps are
-related to eachother). We can be certain the hypothesis was not correct in
-claiming monotonicity of fpb with respect to the translocation speed, that
-fails to take into account that $"fpb" = "fps" dot "spb"$ and we know
-theoretically $"spb"$ is sharply L-shaped in bps for a fixed sampling rate and
-able to spread arbitrarily far as bps goes to zero. We can also be reasonably
-confident that there exits a point at which model size increases with
-translocation speed. These two facts coupled indicate "fpb" has a minimum value
-which indicates it is possible to minimize the amount of computation needed to
-call a single base.
+Now onto the actual interesting part. Coverage is above 99% in every case for
+the final models for the brackets in all the experiements so we can know the
+accuracies sampled are reliably communicating the accuracy of each model.
+#footnote[If you end up looking through the repository jsonl files you may note
+a "min_coverage" field which is 0.0 for all the models. This is a configuration
+value for thresholding being echoed into output in likeness to the step count,
+it is not a measurement.]. Our hypothesis was that for a fixed accuracy level
+the fpb would monotonically increase with translocation speed (which implicitly
+states that fps and bps are related to eachother). We can be certain the
+hypothesis was not correct in claiming monotonicity of fpb with respect to the
+translocation speed, that fails to take into account that $"fpb" = "fps" dot
+"spb"$ and we know theoretically $"spb"$ is sharply L-shaped in bps for a fixed
+sampling rate and able to spread arbitrarily far as bps goes to zero. We can
+also be reasonably confident that there exits a point at which model size
+increases with translocation speed. These two facts coupled indicate "fpb" has a
+minimum value which indicates it is possible to minimize the amount of
+computation needed to call a single base.
 
 Recall the confidence interval shrinking trend throughout the accuracy plots.
 This is most likely due to the fact that smaller models have higher variance
@@ -541,165 +566,24 @@ target accuracy.
 
 = Conclusions
 
+We have some evidence to believe the compute required to basecall a single base
+is related to the choice of translocation speed for a nanopore sequencer. In
+fact it appears to be a metric with a clear minimum. Despite this, changing
+particular attributes of the basecalling setup in either basecalling hardware or
+in the model used to perform basecalling appear to change the positioning of the
+minimum.
+
+The result is somewhat applicable. Given a particular basecalling setup with
+translocation speed yet unbound as a design parameter.
+
+Future research directions include experimentally verifying the exact particular
+relationship between translocation speed with model size, understanding to what
+degree these results generalize to basecallers which do not have the internal
+sequence mdoel removed, and reproducing the results of this experiement with
+data we may be more certain brackets the target accuracy.
+
+#acks[ Used Claude Code for writing code and for the purposes of monitoring and
+dispatching training runs. ]
+
 = References
-
-
-= Reference of things we can do (delete at end)
-= Start your paper
-
-Typst compiles a `.typ` text file into a PDF.
-The faithful-acmart package supplies ACM journal and conference layouts, including author information, captions, and bibliography styles based on LaTeX acmart.
-
-Edit the settings at the top of `main.typ`, then replace the text below them with your paper.
-The companion file `refs.bib` holds bibliography entries.
-Run `typst compile main.typ` to build the PDF with the command-line compiler.
-
-Use Typst 0.14 or later and install the fonts listed in the #link("https://github.com/fzaiser/faithful-acmart")[package README] before compiling.
-
-== The import and show rule
-
-The first line imports the package; keep `*` to include its citation and bibliography functions.
-The `#show: acmart.with(...)` rule applies the layout.
-Keep one such rule and put your settings inside its parentheses.
-
-In Typst, `#` introduces a function call or other code.
-Use quotes for plain text, as in `title: "My paper"`, and square brackets for content that can include formatting, as in `abstract: [My summary.]`.
-
-== Choose a format and add authors
-
-Choose the format requested by your venue; @formats lists common choices.
-This guide uses `format: "acmsmall"`.
-If you omit `format`, the package uses `"manuscript"`.
-
-Replace the sample names, email addresses, and affiliations in `authors`.
-Every affiliation you supply needs a `country`.
-The authors of this guide share an affiliation: in a journal title block, put it on the last author in the group.
-Identical `note` values share a footnote mark.
-Set `corresponding: true` on at most one author.
-
-= Write the body
-
-Write paragraphs as ordinary text, with a blank line between them.
-Start a line with `=`, `==`, or `===` for a section, subsection, or third-level heading.
-The package supplies the numbering, fonts, and spacing for the chosen format.
-
-== Figures and references
-
-Use `figure` to add a caption and number to an image or diagram, as in @compilation.
-
-#figure(
-  stack(
-    dir: ltr,
-    spacing: 8pt,
-    box(inset: 6pt, stroke: 0.5pt)[main.typ],
-    [→],
-    box(inset: 6pt, stroke: 0.5pt)[Typst],
-    [→],
-    box(inset: 6pt, stroke: 0.5pt)[main.pdf],
-  ),
-  placement: none,
-  caption: [Compiling a Typst source file produces a PDF.],
-) <compilation>
-
-Replace the diagram with `image("plot.png", width: 6cm)` to use your own image file.
-The label `<compilation>` after the figure lets `@compilation` insert its number in the text.
-Use the same label-and-reference pattern for tables and theorems.
-
-=== Placing figures
-Set `placement: none` to keep a figure with its explanation, as above, or `placement: top` to let it float to the top of a page or column.
-This paragraph also demonstrates a third-level heading: to let the heading share a line with its paragraph, leave no blank line between them in the source.
-
-== Tables
-
-Use `tabular` inside `figure` for a numbered table with its caption above, as in @formats.
-
-#figure(
-  tabular(
-    columns: 3,
-    toprule(),
-    [Format],
-    [Columns],
-    [Typical use],
-    midrule(),
-    [`manuscript`],
-    [1],
-    [Review manuscript],
-    [`acmsmall`],
-    [1],
-    [Journal article],
-    [`sigconf`],
-    [2],
-    [Conference paper],
-    bottomrule(),
-  ),
-  placement: none,
-  caption: [Three commonly used formats; the README lists all supported formats.],
-) <formats>
-
-Read the cells in the source from left to right, with three cells per row.
-The rule helpers add horizontal lines and the spacing used by booktabs tables.
-Pass `columns` directly to `tabular` so it can identify the header row.
-
-== Equations, theorems, and proofs
-
-Put math between dollar signs: `$n + 1$` produces $n + 1$.
-Add spaces inside the dollar signs for a displayed equation; the proof below contains one.
-Use `theorem` for a numbered statement and `proof` for its proof; the optional `name` gives the statement a name.
-
-#theorem(name: "Sum of consecutive integers")[
-  For every positive integer $n$, the sum of the integers from $1$ to $n$ is $n(n + 1) / 2$.
-] <sum-theorem>
-
-#proof[
-  Let $S = 1 + 2 + dots + n$.
-  Add this sum to the same terms in reverse order, pairing each term with its counterpart:
-  $ 2S = (1 + n) + (2 + (n - 1)) + dots + (n + 1) = n(n + 1). $
-  Divide by two.
-]
-
-Writing `@sum-theorem` produces @sum-theorem.
-Numbers update when you insert or move statements and restart in each section.
-Lemmas, definitions, and the other numbered theorem environments share the same counter.
-
-= Cite sources
-
-Replace the two example articles in `refs.bib` with your sources.
-Each entry has a key, such as `Kahn1962`, that connects citations to the reference list.
-
-Here are three ways to cite those entries:
-
-- `@mackenzie2023nanopore` gives a single citation: @mackenzie2023nanopore
-- `@Kahn1962[p. 558]` adds a page number: @mackenzie2023nanopore[p. 558].
-- `#cite(<Kahn1962>, <Tarjan1972>)` groups sources: #cite(<mackenzie2023nanopore>, <goenka2022accelerated>).
-
-When an author's name belongs in the sentence, use `cite-text`.
-For example, `#cite-text(<Kahn1962>)` produces #cite-text(<mackenzie2023nanopore>).
-The reference list at the end of this guide comes from `#bibliography("refs.bib")`.
-Keep that call after the body of your paper.
-
-References use ACM's BibTeX style by default.
-Set `cite-style: "author-year"` on the show rule if your venue requests author–year citations.
-
-= Prepare a submission
-
-Use your venue's instructions to choose the format and review settings.
-These options have separate effects:
-
-- `anonymous: true` hides authors in the title and PDF author metadata, and suppresses content inside `acks`.
-  Wrap identifying passages in `anon` to replace them in anonymous mode; other body text remains visible.
-- `review: true` adds line and page numbers and uses acmart's review list spacing.
-
-For example, `#anon[Our project website]` becomes “ANONYMIZED” in anonymous mode.
-
-Replace the sample journal, volume, issue, article number, DOI, and copyright settings with the values supplied for your paper.
-For conference papers, use `conference` and `booktitle` to describe the proceedings.
-Set `nonacm: true` while trying the layout if you want to suppress ACM publication notices.
-
-The README links to the full reference, including ACM classification concepts, translated abstracts, and publication notices.
-Check your PDF after changing formats; TeX and Typst can produce different line and page breaks.
-
-#acks[
-  Put acknowledgments inside `acks`, as this paragraph is, so the package can omit them in anonymous mode.
-]
-
 #bibliography("nanopore.bib")
