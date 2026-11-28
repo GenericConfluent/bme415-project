@@ -361,7 +361,7 @@ Looking at the model size as we would expect the model size we need to achieve
 the 93% grows, and in fact it grows at a super-linear rate with respect to the
 translocation speed. Despite this, our metric of interest, the compute
 required to resolve a single base actually turns out to not be a monotonic
-function. It instead ends up convex, which is contrary to the hypothesis
+function. It instead ends up U-shaped, which is contrary to the hypothesis
 assuming that the FLOPs/base would be a monotonically increasing function of
 translocatoin speed.
 
@@ -371,12 +371,12 @@ translocatoin speed.
   caption: [Accuracy Uncertainty for each translocation speed],
 ) <fig_core_bracket>
 
-@fig_core_bracket shows us the mean accuracies achieved by each of the straddling
-models we use for interpolation to determine the model size which achieves the
-target accruacy exactly. In addition to showing the mean accuracy of all 12
-seeds for the model the plot also shows the 95% confidence interval to denote
-our uncertainty. Remark the gradual change in certainty despite the fact that
-we sample the same number of seeds for each model.
+@fig_core_bracket shows us the mean accuracies achieved by each of the
+straddling models we use for interpolation to determine the model size which
+achieves the target accuracy exactly. In addition to showing the mean accuracy
+of all 12 seeds for the model the plot also shows the 95% confidence interval to
+denote our uncertainty. Remark the gradual change in certainty despite the fact
+that we sample the same number of seeds for each model.
 
 == Moderate Accuracy Level
 
@@ -485,7 +485,7 @@ low bracket that is straying.
 #figure(
   image("results/v8_r9_5k/relative_growth.svg"),
   placement: none,
-  caption: [Relative Growth at 93%, 5kHz, R9, mostly linear weight distribution],
+  caption: [Relative Growth at 93%, 5 kHz, R9, mostly linear weight distribution],
 ) <fig_growth_high_sample>
 #coverage-table(
   "results/v8_r9_5k/summary.csv",
@@ -502,7 +502,7 @@ strangely nearly linear here, a notable difference from all the other graphs.
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-Again is the pattern of the change in variance of the accurcies sampled as
+Again is the pattern of the change in variance of the accuracies sampled as
 translocation speed increases.
 
 = Discussion
@@ -522,17 +522,17 @@ variety and saw virtually the same outcome in each.
 
 A second problematic limitation is the experiment for higher sample rate. The
 results are different enough to be interesting but there are potential problems
-data generated for the higher sample rate because `--sample-rate` is listed as
-a developer option on the squigulator documentation and "[is] not much tested."
-@squigulator_man Remark again the sbp on @fig_growth_high_sample, we know
-theoretically that this curve should be $"Hz" / "bps"$ and our sample rate is
-constant within each experiment. $5000/"bps"$ is a convex function but that
+with the data generated for the higher sample rate because `--sample-rate` is
+listed as a developer option on the squigulator documentation and "[is] not much
+tested." @squigulator_man Remark again the spb on @fig_growth_high_sample, we
+know theoretically that this curve should be $"Hz" / "bps"$ and our sample rate
+is constant within each experiment. $5000/"bps"$ is a convex function but that
 doesn't show up clearly in the data, and the sbp graph appears nearly linear
 here as opposed to the gentle curve it has in the other experiments.
 
 Another limitation was the fact that only the convolutional layer size (i.e. the
-number of kernels) was varied across model sizes. Kernel stride, kernel sizes,
-etc, were set as constants during all of the trials. And particularly as the
+number of kernels) was varied across model sizes. (Kernel stride, kernel sizes,
+etc, were set as constants during all of the trials.) And particularly as the
 information for a base begins to get spread across larger and larger number of
 samples a fixed kernel size can become a problem (though can be mitigated by
 additional convolutional layers). Note that both translocation speed and the
@@ -540,18 +540,18 @@ sampling rate both clearly impact the spb (we already outlined the simple
 theoretical computation). So for @fig_growth_high_sample it could also possibly
 be the case that the simultaneous hike in the sample rate at the slow 250 bps
 translocation speed spreading the information across a large number of samples
-is what causes the model grow larger middle layers in order to fully integrate
-all the information for a single base over the course of additional layers and
-so it would make sense for the model size to grow as translocation speed
-decreases for this particular parameterization strategy.
+is what causes the model to grow larger middle layers in order to fully
+integrate all the information for a single base over the course of additional
+layers and so it would make sense for the model size to grow as translocation
+speed decreases for this particular parameterization strategy.
 
 Another limitation is that while we tested what a model architecture that was
-essentially the layers common to some of the internal bonito basecalling models
+essentially the layers common to some of the internal Bonito basecalling models
 we removed the sequence model. There is reason to believe the behaviour we have
 noted would apply to ONT's production basecallers but we have no cause for
 certainty in the matter.
 
-Limitation: 40 reads in the test set could be fairly called a realtively small
+Limitation: 40 reads in the test set could be fairly called a relatively small
 test set. While there are many bases within each read to evaluate on it would
 have been better to generate more reads, say 10000, for a larger eval set. This
 would have perhaps also helped with the granularity of the accuracy function as
@@ -561,16 +561,16 @@ Now onto the actual interesting part. Coverage is above 99% in every case for
 the final models for the brackets in all the experiements so we can know the
 accuracies sampled are reliably communicating the accuracy of each model.
 #footnote[If you end up looking through the repository jsonl files you may note
-  a "min_coverage" field which is 0.0 for all the models. This is a configuration
-  value for thresholding being echoed into output in likeness to the step count,
-  it is not a measurement.]. Our hypothesis was that for a fixed accuracy level
+a "min_coverage" field which is 0.0 for all the models. This is a configuration
+value for thresholding being echoed into output in likeness to the step count,
+it is not a measurement.]. Our hypothesis was that for a fixed accuracy level
 the fpb would monotonically increase with translocation speed (which implicitly
 states that fps and bps are related to each other). We can be certain the
 hypothesis was not correct in claiming monotonicity of fpb with respect to the
 translocation speed, that fails to take into account that $"fpb" = "fps" dot
 "spb"$ and we know theoretically $"spb"$ is sharply L-shaped in bps for a fixed
 sampling rate and able to spread arbitrarily far as bps goes to zero. We can
-also be reasonably confident that there exits a point at which model size
+also be reasonably confident that there exists a point at which model size
 increases with translocation speed. These two facts coupled indicate "fpb" has a
 minimum value which indicates it is possible to minimize the amount of
 computation needed to call a single base.
@@ -609,7 +609,7 @@ sample though additional investigation into the topic is required.
 Future research directions include experimentally verifying the exact
 relationship between translocation speed with model size, understanding to what
 degree these results generalize to basecallers which do not have the internal
-sequence model removed, and reproducing the results of this experiement with
+sequence model removed, and reproducing the results of this experiment with
 data we may be more certain brackets the target accuracy.
 
 #acks[ Used Claude Code for writing code and for the purposes of monitoring and
