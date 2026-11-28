@@ -122,6 +122,10 @@ The FLOPs per base are then compared across the different speeds to evaluate the
 
 = Methodology
 
+From this point onwards we _spb_ is a abbreviation for samples per base, _fps_
+means FLOPs per sample, _fbp_ means FLOPs per base, and _bps_ may be used as a
+noun to refer to the translocation speed.
+
 In order to determine the relationship between DNA translocation speed through
 the nanopore and the compute required to resolve each base from a read we first
 need a good way to address the fundamental hurdle that is parameterizing a
@@ -179,7 +183,7 @@ Onto data. As previously mentioned our data is synthetically generated, and this
 is done using a tool called squigulator @gamaarachchi2023squigulator. We
 generated 1000 reads for ONT's DNA R9.4.1 PromethION sequencer at a 4 kHz sample
 rate (and additional datasets for a higher 5 kHz sample rate and another for the
-R10 platform). 960 reads were used for training and 40 were used for validation.
+R10 platform). 960 reads were used for training and 40 were used for testing.
 Now importantly, what we mean by accuracy in this paper. We use a common
 basecaller accuracy metric @rang2018squiggle. To compute the accuracy for a
 single read we first perform a local alignment using Smith-Waterman
@@ -236,20 +240,20 @@ tolerance (we went within 0.01 percentage points) of the target.
 
 Now some care needs to be taken when working with these accuracies because the
 accuracy for a particular model is a random variable because each training run
-the model is randomly initialized with a different set of parameters. Hence
-when measuring for a single model size it is necessary to retrain the model
-multiple times to deal with the stochasticity. Additionally it can be a
-complicating factor for the bracketing and bisection (e.g. it is possible that
-in the bracketing stage a model could get unlucky and sample an unusually high
-accuracy which a model of that particular size would not on average be able to
-achieve causing many bisection iterations to be run.) The method we use to
-mitigate this issue is to compute a 95% confidence interval over our multiple
-accuracy samples and ensure that when terminating bracketing or the bisection that
-the target accuracy lies outside of the confidence interval. In fact this
-approach also gives us a nice way to sample a variable number of accuracies
-when searching. #footnote[The intuition for this being that if the model size yields an
-  accuracy of 40% and the target is 90%, one could be confident the target is not
-  achievable by the model size in question.]
+the model is randomly initialized with a different set of parameters. Hence when
+measuring for a single model size it is necessary to retrain the model multiple
+times to deal with the stochasticity. Additionally it can be a complicating
+factor for the bracketing and bisection (e.g. it is possible that in the
+bracketing stage a model could get unlucky and sample an unusually high accuracy
+which a model of that particular size would not on average be able to achieve
+causing many bisection iterations to be run.) The method we use to mitigate this
+issue is to compute a 95% confidence interval over our multiple accuracy samples
+and ensure that when terminating bracketing or the bisection that the target
+accuracy lies between the means of each bracket. In fact this approach also
+gives us a nice way to sample a variable number of accuracies when searching.
+#footnote[The intuition for this being that if the model size yields an accuracy
+of 40% and the target is 90%, one could be confident the target is not
+achievable by the model size in question.]
 
 Another trouble encountered by the search is accuracy is not a nice strictly
 increasing function of the model size when we are sampling. Consider first that
@@ -260,7 +264,7 @@ ideally we don't want any error with regards to our estimate of the model size.
 To resolve this issue we can turn to interpolation. Rather than needing to train
 a model of size $s$ of accuracy exactly $t$ within some tolerance we can instead
 get reasonably close to the target from either side and then linearly
-interpolate between the two values #footnote[Here we could have opted to observe
+interpolate (in log space) between the two values #footnote[Here we could have opted to observe
   the curve of accuracy with respect to model size, but given miniscule scale over
   which we are operating any reasonably smooth curve can be more than fairly
   approximated linearly.] Interpolation can also help offset the computational
@@ -283,11 +287,11 @@ relationship.
 
 = Results
 
-This paper consumed roughly 160 hours of compute time on a 3060 TI in total for
-all runs. About 105 hours were required just the runs that went into computing
-the final experimental results. In total 12 seeds were sampled to estimate the
-accuracy for each of the models (i.e. we randomly initialized and re-trained 12
-times for our accuracy estimate.)
+This paper consumed roughly 160 hours of compute time on a GTX 3060 TI, Mac
+Mini, and GTX 5090 in total for all runs. About 105 hours were required just the
+runs that went into computing the final experimental results. 12 seeds were
+sampled to estimate the accuracy for each of the models (i.e. we randomly
+initialized and re-trained 12 times for our accuracy estimate.)
 
 For each of the experiments we provide a graph to show the fpb breakdown by
 component (i.e. spb and fps) in addition to the 95% confidence intervals for
@@ -339,7 +343,8 @@ metric.
 #figure(
   image("results/v3_base/relative_growth.svg"),
   placement: none,
-  caption: [Relative growth of model size, base information spread, and compute
+  caption: [Relative growth of model size, number of samples a bases
+  information is spread across, and compute
     per base (93% 4 kHz, R9, mostly linear weight distribution)],
 ) <fig_core_growth>
 
@@ -497,7 +502,8 @@ translocation speed increases.
 = Discussion
 
 First we should go over the very clear limitations here. Notice that the 95%
-confidence intervals often intersect with the target accuracy. This is a
+confidence intervals often intersect with the target accuracy.
+Generally This is a
 significant limitation for this study because it means that the sample means for
 for each of the offending brackets may not actually properly bracket the target
 accuracy level. Thus there is a possibility that we are significantly over or
