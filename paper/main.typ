@@ -177,25 +177,26 @@ the DNA sequence.
 
 Onto data. As previously mentioned our data is synthetically generated, and this
 is done using a tool called squigulator @gamaarachchi2023squigulator. We
-generated 1000 reads for ONT's DNA R9.4.1 promethION sequencer (and additional
-datasets for higher sample rates and the R10 platform). 960 reads were used for
-training and 40 were used for validation. Now importantly, what we mean by
-accuracy in this paper. We use a common basecaller accuracy metric
-@rang2018squiggle. To compute the accuracy for a single read we first perform a
-local alignment using Smith-Waterman #footnote[For mostly correct reads it seems
-saner to use global alignment, but this accuracy function needs to work across
-lower accuracy models for some of the experiments and be fair. Consider for
-example a model that has a tendency to map a whole bunch of the initial and
-final transitions to being null emissions, in such a case we would want a local
-alignment done for fairest scoring.] to compare the sequences as fairly as
-possible. Once we have a local alignment of the reference (ground truth) and
-predicted sequence we can then count the number of matches for the read $m$ and
-consider the ratio of correct bases compared to the insertions, deletions,
-incorrect bases, not including any loose ends. Note that because we don't
-consider the unaligned ends in the read accuracy metric (read identity) it is
-possible for a basecaller predicting a subsequence of the reference and achieve
-100% accuracy. To ensure this isn't happening we compute coverage: the ratio of
-the reference sequence accounted for by the predicted sequence.
+generated 1000 reads for ONT's DNA R9.4.1 PromethION sequencer at a 4 kHz sample
+rate (and additional datasets for a higher 5 kHz sample rate and another for the
+R10 platform). 960 reads were used for training and 40 were used for validation.
+Now importantly, what we mean by accuracy in this paper. We use a common
+basecaller accuracy metric @rang2018squiggle. To compute the accuracy for a
+single read we first perform a local alignment using Smith-Waterman
+#footnote[For mostly correct reads it seems saner to use global alignment, but
+this accuracy function needs to work across lower accuracy models for some of
+the experiments and be fair. Consider for example a model that has a tendency to
+map a whole bunch of the initial and final transitions to being null emissions,
+in such a case we would want a local alignment done for fairest scoring.] to
+compare the sequences as fairly as possible. Once we have a local alignment of
+the reference (ground truth) and predicted sequence we can then count the number
+of matches for the read $m$ and consider the ratio of correct bases compared to
+the insertions, deletions, incorrect bases, not including any loose ends. Note
+that because we don't consider the unaligned ends in the read accuracy metric
+(read identity) it is possible for a basecaller predicting a subsequence of the
+reference and achieve 100% accuracy. To ensure this isn't happening we compute
+coverage: the ratio of the reference sequence accounted for by the predicted
+sequence.
 
 There are two pieces to the computational side of the question in a time
 efficient manner that needed to be accounted for: the model and the search. We
@@ -260,9 +261,9 @@ To resolve this issue we can turn to interpolation. Rather than needing to train
 a model of size $s$ of accuracy exactly $t$ within some tolerance we can instead
 get reasonably close to the target from either side and then linearly
 interpolate between the two values #footnote[Here we could have opted to observe
-the curve of accuracy with respect to model size, but given miniscule scale over
-which we are operating any reasonably smooth curve can be more than fairly
-approximated linearly.] Interpolation can also help offset the computational
+  the curve of accuracy with respect to model size, but given miniscule scale over
+  which we are operating any reasonably smooth curve can be more than fairly
+  approximated linearly.] Interpolation can also help offset the computational
 burden quite a bit because models the search doesn't need to sample as many
 times to get within a tolerance of the target (though as stated this
 may or may not be possible).
@@ -393,10 +394,10 @@ necessarily positively correlated with the translocation speed.
   caption: [Accuracy Uncertainty for each translocation speed],
 )
 
-We again see the trend where the confidence about the mean accuracy for a
-model of fixed size increases along the translocation speed. It appears to be
-a less pronounced narrowing than for the core 93% trial. The menas for the
-high bracket for the 350 bps and 400 bps speeds is noticeably furthur from the
+We again see the trend where the confidence about the mean accuracy for a model
+of fixed size increases with the translocation speed. It appears to be a less
+pronounced narrowing than for the core 93% trial. The means fmenas or the high
+bracket for the 350 bps and 400 bps speeds are noticeably further from the
 target than the others.
 
 == Low Accuracy Level
@@ -421,7 +422,7 @@ The relationship is practically the same as the previous two experiments.
 )
 
 The uncertainty with regards to the accuracy estimates shrinks much less
-siginificantly with translocation speed this time.
+significantly with translocation speed this time.
 
 == Alternative Weight Distribution
 #figure(
@@ -503,7 +504,7 @@ accuracy level. Thus there is a possibility that we are significantly over or
 underestimating the model size at these points. Out of all the bracketing for
 all the experiments there is _only a singular_ datapoint in @fig_core_bracket
 where we can have a strong certainty the interpolation went well. This poses a
-significant barier to pulling any useful result out of this data, though is
+significant barrier to pulling any useful result out of this data, though is
 somewhat mitigated by the fact that we ran multiple experiments of the same
 variety and saw virtually the same outcome in each.
 
@@ -517,32 +518,32 @@ constant within each experiment. $5000/"bps"$ is a convex function but that
 doesn't show up clearly in the data, and the sbp graph appears nearly linear
 here as opposed to the gentle curve it has in the other experiments.
 
-Another limitation was the fact that only the convolutional layer size (i.e.
-the number of kernels) was varied accross model sizes. Kernel stride, kernel
-sizes, etc, were set as constants during all of the trials. And particularly as
-the information for a base begins to get spread across larger and larger number
-of samples a fixed kernel size can become a problem (though can be mitigated by
+Another limitation was the fact that only the convolutional layer size (i.e. the
+number of kernels) was varied across model sizes. Kernel stride, kernel sizes,
+etc, were set as constants during all of the trials. And particularly as the
+information for a base begins to get spread across larger and larger number of
+samples a fixed kernel size can become a problem (though can be mitigated by
 additional convolutional layers). Note that both translocation speed and the
 sampling rate both clearly impact the spb (we already outlined the simple
 theoretical computation). So for @fig_growth_high_sample it could also possibly
 be the case that the simultaneous hike in the sample rate at the slow 250 bps
-translocation speed spreading the information across a large number of bases is
-what causes the model grow larger middle layers in order to fully integrate all
-the information for a single base over the course of additional layers and so
-it would make sense for the model size to grow as translocation speed decreases
-for this particular parameterization strategy.
+translocation speed spreading the information across a large number of samples
+is what causes the model grow larger middle layers in order to fully integrate
+all the information for a single base over the course of additional layers and
+so it would make sense for the model size to grow as translocation speed
+decreases for this particular parameterization strategy.
 
 Another limitation is that while we tested what a model architecture that was
 essentially the layers common to some of the internal bonito basecalling models
 we removed the sequence model. There is reason to believe the behaviour we have
-noted would apply to ONTs production basecallers but we have no cause for
+noted would apply to ONT's production basecallers but we have no cause for
 certainty in the matter.
 
 Limitation: 40 reads in the test set could be fairly called a realtively small
-test set. While there are many bases witnin each read to evaluate on it would
+test set. While there are many bases within each read to evaluate on it would
 have been better to generate more reads, say 10000, for a larger eval set. This
-would have perhaps also helped with the granularity of the accuracy function
-aswell.
+would have perhaps also helped with the granularity of the accuracy function as
+well.
 
 Now onto the actual interesting part. Coverage is above 99% in every case for
 the final models for the brackets in all the experiements so we can know the
@@ -552,7 +553,7 @@ accuracies sampled are reliably communicating the accuracy of each model.
   value for thresholding being echoed into output in likeness to the step count,
   it is not a measurement.]. Our hypothesis was that for a fixed accuracy level
 the fpb would monotonically increase with translocation speed (which implicitly
-states that fps and bps are related to eachother). We can be certain the
+states that fps and bps are related to each other). We can be certain the
 hypothesis was not correct in claiming monotonicity of fpb with respect to the
 translocation speed, that fails to take into account that $"fpb" = "fps" dot
 "spb"$ and we know theoretically $"spb"$ is sharply L-shaped in bps for a fixed
@@ -569,11 +570,11 @@ which is consistent with some previous general ML domain research.
 width." While @bordelon2023dynamics noted both bias and variance are increased
 for smaller networks. In light of this it would have been better to adjust the
 number of seeds per sample point to get the variance down to a constant rather
-than having a constant seed cound and variable variance.
+than having a constant seed count and variable variance.
 
 Our results are insufficient to determine the exact relationship between model
 size and translocation speed (though providing us the ability to conclude there
-is such a thing). Furthur work in this area could perhaps focus on producing
+is such a thing). Further work in this area could perhaps focus on producing
 better model parameterizations and taking larger seed counts per model to
 shrink the confidence intervals (and normalize) so that they don't contain the
 target accuracy.
@@ -593,14 +594,14 @@ speed which can be chosen such that minimizes the compute per base. The results
 also provide a reason to suspect there is likewise an minima for the compute per
 sample though additional investigation into the topic is required.
 
-Future research directions include experimentally verifying the exact particular
+Future research directions include experimentally verifying the exact
 relationship between translocation speed with model size, understanding to what
 degree these results generalize to basecallers which do not have the internal
-sequence mdoel removed, and reproducing the results of this experiement with
+sequence model removed, and reproducing the results of this experiement with
 data we may be more certain brackets the target accuracy.
 
 #acks[ Used Claude Code for writing code and for the purposes of monitoring and
-dispatching training runs. ]
+  dispatching training runs. ]
 
 = References
 #bibliography("nanopore.bib")
