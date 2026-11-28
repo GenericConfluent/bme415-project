@@ -21,3 +21,4 @@ htmlcov/
 # Local Data
 *.rar
 data/
+.direnv/
