@@ -62,10 +62,9 @@ It has to be converted into a sequence of nucleotide bases (e.g. A,T,C and G), i
 called basecalling. This procedure is really challenging because the measured current is not associated with
 one individual nucleotide and they are also affected by a number of neighboring nucleotides in the
 nanopore. Furthermore, noise and other variations in DNA speed also contribute to this challenge
-#cite(<mao2018modelsinformationtheoreticboundsnanopore>, <pagesgallego2023comprehensive>, 
-<delahaye2021sequencing>, <fragasso2020noise>). Also, the basecalling algorithms need to recognize the patterns 
-of the current signals and define which nucleotide sequence most likely produced those patterns. 
-One of the common methods for basecalling is using neural network algorithms, since they are capable of learning 
+#cite(<mao2018modelsinformationtheoreticboundsnanopore>, <pagesgallego2023comprehensive>, <delahaye2021sequencing>, <fragasso2020noise>). Also, the basecalling algorithms need to recognize the patterns
+of the current signals and define which nucleotide sequence most likely produced those patterns.
+One of the common methods for basecalling is using neural network algorithms, since they are capable of learning
 the non-linear relationships between raw electrical signals and actual DNA sequence
 #cite(<wick2019performance>, <pagesgallego2023comprehensive>).
 
@@ -131,8 +130,7 @@ basecalling algorithm on size. There are a number of basecalling algorithms
 way to get the all to perform at some target accuracy and modify their compute
 accross various translocation speeds. In neural networks we find a clean
 solution. Most production basecallers are deep-neural networks at the moments
-(including additionaly components like transformers) (insert citation, just look
-at the ONT lineup), and so both in terms of result applicability and
+(including additionaly components like transformers) @wick2019performance, and so both in terms of result applicability and
 computational efficiency (compared to say trying to do something with program
 synthesis) using a neural network parameterized on size is the most natural
 research direction. So to begin we have a neural network parameterized on size
@@ -143,7 +141,7 @@ need to impose some additional assumptions to constrain the model in a way that
 allows us to cleanly map a single scalar to a single model topology. We solve
 this problem by adopting a fixed number of convolutional layers and then
 choosing some distribution function keept constant across all translocation
-speeds that specifies how parameters should be allocated across the model. 
+speeds that specifies how parameters should be allocated across the model.
 
 With that problem solved we needed to figure out what the network should output
 and how it ought to be trained. Fortunately, Oxford Nanopore Technologies
@@ -152,7 +150,7 @@ for, provides a python training framework called Bonito with many utilities and
 some base models. The model is a simplified version of Bonito's provided
 models, in that it removes the sequence model (LSTM/Transformer) in the middle
 of the layer stack #footnote[More similar to the LSTM based models since the
-Transformer-based model only has a single convolutional layer]. So we end up
+  Transformer-based model only has a single convolutional layer]. So we end up
 with some number of convolutional layers we distribute parameters across, a
 dense layer, and at the end a CTC-CRF head. Thus the model has two pieces: an
 encoder (the convolutional stack and the dense layer), and the CTC-CRF head.
@@ -171,17 +169,18 @@ means we emit no new base) from itself to the next layer. The encoder does not
 output probabilities for these transitions, so the CTC-CRF head runs forward
 and backwards algorithms over the state lattice to compute the marginal
 probabilities for each state #footnote[Note that we only require the marginal
-probabilities when training the model, we can of course perform Viterbi on the
-raw scores if all we needed to do was decoding. The probabilities a part of
-the training loss for the CTC-CRF head.]. Then Viterbi is run over the lattice
+  probabilities when training the model, we can of course perform Viterbi on the
+  raw scores if all we needed to do was decoding. The probabilities a part of
+  the training loss for the CTC-CRF head.]. Then Viterbi is run over the lattice
 to find the most likely sequence (of transitions) which can be used to recover
 the DNA sequence.
 
 Onto data. As previously mentioned our data is synthetically generated, and this
-is done using a tool called squigulator (insert citation). We generated 1000
-reads for ONT's DNA R9.4.1 promethION sequencer (and additiona). 960 reads were
-used for training and 40 were used for validation. Now importantly, what we mean
-by accuracy in this paper. We use a common basecaller accuracy metric
+is done using a tool called squigulator @gamaarachchi2023squigulator. We
+generated 1000 reads for ONT's DNA R9.4.1 promethION sequencer (and additional
+datasets for higher sample rates and the R10 platform). 960 reads were used for
+training and 40 were used for validation. Now importantly, what we mean by
+accuracy in this paper. We use a common basecaller accuracy metric
 @rang2018squiggle. To compute the accuracy for a single read we first perform a
 local alignment using Smith-Waterman #footnote[For mostly correct reads it seems
 saner to use global alignment, but this accuracy function needs to work across
@@ -196,7 +195,7 @@ incorrect bases, not including any loose ends. Note that because we don't
 consider the unaligned ends in the read accuracy metric (read identity) it is
 possible for a basecaller predicting a subsequence of the reference and achieve
 100% accuracy. To ensure this isn't happening we compute coverage: the ratio of
-the reference sequence accounted for by the predicted sequence. 
+the reference sequence accounted for by the predicted sequence.
 
 There are two pieces to the computational side of the question in a time
 efficient manner that needed to be accounted for: the model and the search. We
@@ -248,8 +247,8 @@ accuracy samples ensure that when terminating bracketing or the bisection that
 the target accuracy lies outside of the confidence interval. In fact this
 approach also gives us a nice way to sample a variable number of accuracies
 when searching. #footnote[The intuition for this being that if the model size yields an
-accuracy of 40% and the target is 90%, one could be confident the target is not
-achievable by the model size in question.]
+  accuracy of 40% and the target is 90%, one could be confident the target is not
+  achievable by the model size in question.]
 
 There is another fundamental limitation of our search which that even when
 accuracy is a nice strictly increasing function of the model size when we are
@@ -262,8 +261,8 @@ interpolation. Rather than needing to train a model of size $s$ of accuracy
 exactly $t$ within some tolerance we can instead get reasonably close to the
 target from either side and then linearly interpolate between the two values
 #footnote[Here we could have opted to observe the curve of accuracy with
-respect to model size, but given miniscule scale over which we are operating
-any resonably smooth curve can be more than fairly approximated linearly.]
+  respect to model size, but given miniscule scale over which we are operating
+  any resonably smooth curve can be more than fairly approximated linearly.]
 Interpolation can also help offset the computational burden quite a bit because
 models the search doesn't need to sample as many times to get within a minicule
 tolerance of the target (though as stated this may or may not be possible).
@@ -287,7 +286,7 @@ This paper consumed roughly 160 hours of compute time on a 3060 TI in total for
 all runs. About 105 hours were required just the runs that went into computing
 the final experimental results. In total 12 seeds were sampled to estimate the
 accuracy for each of the models (i.e. we randomly initialized and re-trained 12
-times for our accuracy estimate.) 
+times for our accuracy estimate.)
 
 For each of the experiments we provide a graph to show the fpb breakdown by
 component (i.e. spb and fps) in addition to the 95% confidence intervals for
@@ -314,7 +313,10 @@ metric.
       table.cell(colspan: 2, align: center)[High bracket],
       midrule(start: 1, end: 3),
       midrule(start: 3, end: 5),
-      [Min], [Max], [Min], [Max],
+      [Min],
+      [Max],
+      [Min],
+      [Max],
       midrule(),
       ..rows
         .map(r => (
@@ -337,11 +339,11 @@ metric.
   image("results/v3_base/relative_growth.svg"),
   placement: none,
   caption: [Relative growth of model size, base information spread, and compute
-  per base (93% 4 kHz, R9, mostly linear weight distribution)],
+    per base (93% 4 kHz, R9, mostly linear weight distribution)],
 ) <fig_core_growth>
 
 #coverage-table("results/v3_base/summary.csv")[Min and max coverage across
-seeds for the bracketing models (93%, 4 kHz, R9, mostly linear weights).] <tab_core_covs>
+  seeds for the bracketing models (93%, 4 kHz, R9, mostly linear weights).] <tab_core_covs>
 
 Looking at the model size as we would expect the model size we need to achieve
 the 93% grows, and in fact it grows at a super-linear rate with respect to the
@@ -366,6 +368,10 @@ we sample the same number of seeds for each model.
 
 == Moderate Accuracy Level
 
+This experiment reduced the size of the fixed last layer to 4, because at 5 the
+model was reaching overshooting the 87% target too easily. Note that the size of
+the dense layer is determined by the size of the last convolutional layer.
+
 #figure(
   image("results/v7_acc87/relative_growth.svg"),
   placement: none,
@@ -373,7 +379,7 @@ we sample the same number of seeds for each model.
 ) <fig_growth_moderate_acc>
 
 #coverage-table("results/v7_acc87/summary.csv")[Min and max coverage across
-seeds for the bracketing models (87%, 4 kHz, R9, mostly linear weights).]
+  seeds for the bracketing models (87%, 4 kHz, R9, mostly linear weights).]
 <tab_covs_moderate_acc>
 
 The non-linear relationship seems to roughly hold for a small drop in the
@@ -394,12 +400,17 @@ high bracket for the 350 bps and 400 bps speeds is noticeably furthur from the
 target than the others.
 
 == Low Accuracy Level
+
+This experiment reduced the fixed last layer to 3.
+
 #figure(
   image("results/v7_acc82/relative_growth.svg"),
   placement: none,
   caption: [Relative Growth at 82%, 4 kHz, R9, mostly linear weight distribution across 3 conv layers],
 )
-#coverage-table("results/v7_acc82/summary.csv")[Min and max coverage across seeds for the bracketing models (82%, 4 kHz, R9, mostly linear weights).] <tab_cov_v7_acc82>
+#coverage-table(
+  "results/v7_acc82/summary.csv",
+)[Min and max coverage across seeds for the bracketing models (82%, 4 kHz, R9, mostly linear weights).] <tab_cov_v7_acc82>
 
 The relationship is practically the same as the previous two experiments.
 
@@ -418,7 +429,9 @@ siginificantly with translocation speed this time.
   placement: none,
   caption: [Relative Growth at 93%, 4 kHz, R9, exp like weight distribution],
 )
-#coverage-table("results/v7_exp/summary.csv")[Min and max coverage across seeds for the bracketing models (93%, 4 kHz, R9, exp-like weights).] <tab_cov_v7_exp>
+#coverage-table(
+  "results/v7_exp/summary.csv",
+)[Min and max coverage across seeds for the bracketing models (93%, 4 kHz, R9, exp-like weights).] <tab_cov_v7_exp>
 
 The relationship appear the same as all the other experiments, though is most
 similar to the 93% experiment.
@@ -440,7 +453,7 @@ variance as the translocation speed increases.
 ) <fig_growth_pore_chem>
 
 #coverage-table("results/v8_r10_4k/summary.csv")[Min and max coverage across
-seeds for the bracketing models (82%, 4 kHz, R10, mostly linear weights).] <tab_cov_v8_r10_4k>
+  seeds for the bracketing models (82%, 4 kHz, R10, mostly linear weights).] <tab_cov_v8_r10_4k>
 
 Similar results to the R9 chemistry. that little non-monotonicity of the model
 size here is interesting to remark.
@@ -462,7 +475,9 @@ low bracket that is straying.
   placement: none,
   caption: [Relative Growth at 93%, 5kHz, R9, mostly linear weight distribution],
 ) <fig_growth_high_sample>
-#coverage-table("results/v8_r9_5k/summary.csv")[Min and max coverage across seeds for the bracketing models (93%, 5 kHz, R9, mostly linear weights).] <tab_cov_v8_r9_5k>
+#coverage-table(
+  "results/v8_r9_5k/summary.csv",
+)[Min and max coverage across seeds for the bracketing models (93%, 5 kHz, R9, mostly linear weights).] <tab_cov_v8_r9_5k>
 
 Now this is very interesting. We have seen moderately small dips in the previous
 experiments in the model size as translocation speed is increasing but never
@@ -482,16 +497,15 @@ translocation speed increases.
 
 First we should go over the very clear limitations here. Notice that the 95%
 confidence intervals often intersect with the target accuracy. This is a
-significant limitation for this study because it means that the sample means
-for for each of the offending brackets may not actually properly bracket the
-target accuracy level. Thus there is a possibility (quantify) that we are
-significantly over or underestimating the model size at these points. Out of
-all the bracketing for all the experiments there is _only a singular_
-datapoint in @fig_core_bracket where we can have a strong certainty the
-interpolation went well. This poses a significant barier to pulling any useful
-result out of this data, though is somewhat mitigated by the fact that we ran
-multiple experiments of the same variety and saw virtually the same outcome in
-each.
+significant limitation for this study because it means that the sample means for
+for each of the offending brackets may not actually properly bracket the target
+accuracy level. Thus there is a possibility that we are significantly over or
+underestimating the model size at these points. Out of all the bracketing for
+all the experiments there is _only a singular_ datapoint in @fig_core_bracket
+where we can have a strong certainty the interpolation went well. This poses a
+significant barier to pulling any useful result out of this data, though is
+somewhat mitigated by the fact that we ran multiple experiments of the same
+variety and saw virtually the same outcome in each.
 
 A second problematic limitation is the experiment for higher sample rate. The
 results are different enough to be interesting but there are potential problems
@@ -534,9 +548,9 @@ Now onto the actual interesting part. Coverage is above 99% in every case for
 the final models for the brackets in all the experiements so we can know the
 accuracies sampled are reliably communicating the accuracy of each model.
 #footnote[If you end up looking through the repository jsonl files you may note
-a "min_coverage" field which is 0.0 for all the models. This is a configuration
-value for thresholding being echoed into output in likeness to the step count,
-it is not a measurement.]. Our hypothesis was that for a fixed accuracy level
+  a "min_coverage" field which is 0.0 for all the models. This is a configuration
+  value for thresholding being echoed into output in likeness to the step count,
+  it is not a measurement.]. Our hypothesis was that for a fixed accuracy level
 the fpb would monotonically increase with translocation speed (which implicitly
 states that fps and bps are related to eachother). We can be certain the
 hypothesis was not correct in claiming monotonicity of fpb with respect to the
@@ -574,7 +588,10 @@ in the model used to perform basecalling appear to change the positioning of the
 minimum.
 
 The result is somewhat applicable. Given a particular basecalling setup with
-translocation speed yet unbound as a design parameter.
+translocation speed yet unbound as a design parameter, there is translocation
+speed which can be chosen such that minimizes the compute per base. The results
+also provide a reason to suspect there is likewise an minima for the compute per
+sample though additional investigation into the topic is required.
 
 Future research directions include experimentally verifying the exact particular
 relationship between translocation speed with model size, understanding to what
