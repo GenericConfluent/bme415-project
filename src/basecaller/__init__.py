@@ -1,4 +1,8 @@
-from bonito.crf.model import CTC_CRF, SeqdistModel
+from basecaller import crf_torch
+
+crf_torch.install()  # before bonito.crf: works without koi, and off CUDA
+
+from bonito.crf.model import CTC_CRF, SeqdistModel  # noqa: E402
 
 from basecaller.encoder import EncoderSpec, build, spec_for_budget
 

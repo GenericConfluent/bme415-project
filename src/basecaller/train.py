@@ -45,7 +45,9 @@ def train_on_chunks(
     seed: int = 0,
     device: str = "cuda",
     log_every: int = 0,
+    progress=None,
 ) -> dict:
+    """Train ``model`` for ``steps`` batches. ``progress(step, loss)`` is called every 50 steps."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     model.to(device).train()
@@ -65,6 +67,8 @@ def train_on_chunks(
         x = signal[idx][:, None].to(device, non_blocking=True)
         y = targets[idx][:, : int(lens.max())].to(device, non_blocking=True)
         losses.append(_step(model, opt, sched, x, y, lens.to(device)))
+        if progress is not None and (step + 1) % 50 == 0:
+            progress(step + 1, float(np.mean(losses[-50:])))
         if log_every and (step + 1) % log_every == 0:
             print(
                 f"    step {step + 1}/{steps} loss {np.mean(losses[-log_every:]):.4f}",

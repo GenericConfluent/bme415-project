@@ -17,6 +17,23 @@ import numpy as np
 # (signal samples per base). Read from BLOW5.
 PAF_ROOT = "data/squigulator_paf"
 KMER = 6  # squigulator dna-r9-prom pore model
+
+# Simulated platforms (squigulator -x profile). Same E. coli reference, 1000 reads, 10 kb
+# mean length, seed 42 for each; see each directory's *.log for the exact command.
+#   kmer: pore-model k (PAF dwells are per k-mer); sample_rate: squigulator's default for
+#   the profile; paf_root: generated data; cache: subdirectory of --cache-dir ("" = top level).
+PLATFORMS = {
+    "dna-r9-prom": dict(kmer=6, sample_rate=4000, paf_root=PAF_ROOT, cache=""),
+    "dna-r10-prom": dict(kmer=9, sample_rate=5000, paf_root="data/squigulator_paf_r10",
+                         cache="r10"),
+    # Same squigulator profiles with the sampling rate swapped (--sample-rate), to separate
+    # the pore model from the sampling rate: R9 at R10's 5 kHz and R10 at R9's 4 kHz.
+    "dna-r9-prom-5k": dict(kmer=6, sample_rate=5000, paf_root="data/squigulator_paf_r9_5k",
+                           cache="r9_5k"),
+    "dna-r10-prom-4k": dict(kmer=9, sample_rate=4000, paf_root="data/squigulator_paf_r10_4k",
+                            cache="r10_4k"),
+}
+DEFAULT_PLATFORM = "dna-r9-prom"
 BASE_TO_INT = {b: i + 1 for i, b in enumerate("ACGT")}  # 0 is the CTC blank / padding
 
 
@@ -65,7 +82,8 @@ def read_paf_dwells(path: str) -> dict[str, np.ndarray]:
 
 
 def load_reads_paf(
-    bps: int, root: str = PAF_ROOT, min_bases: int = 500, max_bases: int = 4000
+    bps: int, root: str = PAF_ROOT, min_bases: int = 500, max_bases: int = 4000,
+    kmer: int = KMER,
 ) -> list[Read]:
     import pyslow5
 
@@ -85,7 +103,7 @@ def load_reads_paf(
             continue
         sig = np.asarray(rec["signal"], dtype=np.float32)
         k = len(seq) - len(dwell) + 1
-        if k != KMER or dwell.sum() != len(sig):
+        if k != kmer or dwell.sum() != len(sig):
             raise ValueError(f"PAF dwell does not match read {rid} (k={k})")
         # give each k-mer's samples to its centre base; the k-1 edge bases get none
         per_base = np.zeros(len(seq), dtype=np.int64)

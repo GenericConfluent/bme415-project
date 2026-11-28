@@ -52,16 +52,50 @@ def linear_distribution(n_layers: int, slope: float) -> np.ndarray:
     return d / d.sum()
 
 
+def exp_distribution(n_layers: int, ratio: float = 19.0) -> np.ndarray:
+    """Exponential decay ``d(x) = exp(-x)`` over the layer index, x in [0, ln(ratio)].
+
+    The first layer gets ``ratio`` times the last layer's share. With the default 19
+    this has the same end-to-end ratio as ``linear_neg`` (slope -1.8), so the two
+    differ only in shape: exponential decay front-loads more of the budget.
+    """
+    x = np.linspace(0.0, np.log(ratio), n_layers)
+    d = np.exp(-x)
+    return d / d.sum()
+
+
 DISTRIBUTIONS = {
     "normal": lambda n: normal_distribution(n),
     "linear_pos": lambda n: linear_distribution(n, slope=1.8),
     "linear_neg": lambda n: linear_distribution(n, slope=-1.8),
     "uniform": lambda n: np.full(n, 1.0 / n),
+    # linear_neg taper on layers 1..n-1 with the last layer held at FIXED_LAST width.
+    # The last width sets the size of the dense CRF head, and one step in it is a
+    # large jump in params and accuracy; fixing it lets the budget move in small
+    # steps through the earlier layers instead.
+    "linear_neg_last8": lambda n: linear_distribution(n, slope=-1.8)[:-1],
+    "linear_neg_last5": lambda n: linear_distribution(n, slope=-1.8)[:-1],
+    # Same taper with a 3-wide head input: the low-accuracy targets (87%, 82%). With a
+    # 5-wide head even tiny conv stacks stay near 89%, so those targets need a smaller head.
+    "linear_neg_last3": lambda n: linear_distribution(n, slope=-1.8)[:-1],
+    # 4-wide head input for the 87% target: a 3-wide head plateaus near 85% at 350+ bps.
+    "linear_neg_last4": lambda n: linear_distribution(n, slope=-1.8)[:-1],
+    # exp_distribution on layers 1..n-1 (same 19:1 range as linear_neg), last width fixed.
+    "exp_neg_last5": lambda n: exp_distribution(n)[:-1],
 }
+
+# Distributions whose last conv layer has a fixed width. Their vector covers only
+# the layers before it (length n_layers - 1).
+FIXED_LAST = {"linear_neg_last8": 8, "linear_neg_last5": 5, "linear_neg_last3": 3, "linear_neg_last4": 4,
+              "exp_neg_last5": 5}
 
 
 def get_distribution(name: str, n_layers: int) -> np.ndarray:
     return DISTRIBUTIONS[name](n_layers)
+
+
+def fixed_last_width(name: str) -> int | None:
+    return FIXED_LAST.get(name)
 
 
 # --------------------------------------------------------------------------
@@ -141,16 +175,25 @@ def spec_for_budget(
     kernel: int = 9,
     stride_layer: int = 1,
     min_width: int = 2,
+    fixed_last: int | None = None,
 ) -> EncoderSpec:
-    """Choose conv widths so the conv stack uses ~``param_budget`` params, shaped by ``distribution``."""
+    """Choose conv widths so the conv stack uses ~``param_budget`` params, shaped by ``distribution``.
+
+    With ``fixed_last``, the stack gets one more layer than ``distribution`` has
+    entries: ``distribution`` shapes the layers before it, and the last layer is held
+    at ``fixed_last`` channels. Its params still count towards the budget.
+    """
     d = np.asarray(distribution, dtype=float)
     if d.ndim != 1 or len(d) < 2 or np.any(d <= 0):
         raise ValueError("distribution must be a 1-D vector of >=2 positive entries")
     d = d / d.sum()
-    ks, ss = default_layout(len(d), stride=stride, kernel=kernel, stride_layer=stride_layer)
+    n_layers = len(d) + (fixed_last is not None)
+    ks, ss = default_layout(n_layers, stride=stride, kernel=kernel, stride_layer=stride_layer)
     shape = np.sqrt(d)
 
     def widths(alpha):
+        if fixed_last is not None:
+            return tuple(max(min_width, int(round(alpha * s))) for s in shape) + (fixed_last,)
         return tuple(max(min_width, int(round(alpha * s))) for s in shape)
 
     lo, hi = 0.0, 1.0
@@ -166,7 +209,8 @@ def spec_for_budget(
     w = min((widths(lo), widths(hi)), key=lambda w: abs(_conv_params(1, w, ks) - param_budget))
     return EncoderSpec(
         widths=w, kernel_sizes=ks, strides=ss, state_len=state_len,
-        meta={"param_budget": float(param_budget), "distribution": d.tolist()},
+        meta={"param_budget": float(param_budget), "distribution": d.tolist(),
+              "fixed_last": fixed_last},
     )
 
 
